@@ -1,0 +1,269 @@
+{
+"title": "Algoritma dan Gambaran Besar AI",
+"sub": "Berpikir dengan langkah, dan peta AI",
+"goal": [
+"Menjelaskan apa itu algoritma dengan contoh sehari-hari",
+"Menjelaskan bahwa masalah yang sama bisa diselesaikan lebih cepat atau lambat tergantung langkahnya",
+"Menjelaskan hubungan AI, pembelajaran mesin, pembelajaran mendalam, dan AI generatif"
+],
+"sec": [
+{
+"h": "Algoritma adalah prosedur",
+"p": [
+"Algoritma adalah langkah-langkah untuk menyelesaikan masalah. Resep kari dan petunjuk jalan ke stasiun juga termasuk algoritma.",
+"Komputer tidak berpikir dan bergerak sendiri. Komputer menjalankan langkah yang ditentukan manusia, dengan sangat cepat dan tanpa salah.",
+"Semua prosedur bisa ditulis dengan tiga bagian: \"urutan\" (maju dari atas ke bawah), \"percabangan\" (jalan berbeda tergantung syarat: jika…), dan \"perulangan\" (melakukan hal yang sama berkali-kali)."
+]
+},
+{
+"h": "Ganti langkah, kecepatan pun berubah",
+"p": [
+"Misalnya kita menebak angka rahasia dari 1 sampai 100. Kalau bertanya 1, 2, 3… berurutan, kalau sial butuh 100 kali.",
+"Tapi kalau pertama bertanya 50 lalu dijawab \"lebih besar\", 1–50 tidak perlu diperiksa lagi. Cara selalu bertanya angka tengah dan memotong setengah disebut \"pencarian biner\".",
+"Dengan pencarian biner, 1–100 paling banyak 7 kali. 10.000 data pun hanya 14 kali, dan 1.000.000 data 20 kali. Makin banyak data, makin besar perbedaan karena langkahnya."
+],
+"tool": [
+"search"
+]
+},
+{
+"h": "Algoritma pengurutan",
+"p": [
+"Menyusun data dari kecil ke besar atau menurut nama disebut \"mengurutkan\" (sorting). Ini salah satu pekerjaan yang paling sering dilakukan komputer. Pencarian biner bisa dipakai karena datanya sudah urut.",
+"\"Bubble sort\" membandingkan dua yang bersebelahan lalu menukarnya. \"Selection sort\" mencari yang terkecil dari sisanya lalu memindahkannya ke depan.",
+"Keduanya mengurutkan dengan benar, tetapi jumlah perbandingan dan pertukarannya berbeda. Untuk data yang banyak, dipakai cara yang lebih cepat seperti quicksort."
+],
+"tool": [
+"sort"
+]
+},
+{
+"h": "Menulis aturan, atau belajar dari data?",
+"p": [
+"Misalnya kita membuat program yang mengenali email spam. Cara pertama: manusia menulis aturan, misalnya \"jika ada kata 'pemenang', itu spam\".",
+"Tetapi aturan selalu punya celah, dan menulis semua aturan dengan tangan itu sangat sulit.",
+"Cara kedua: tunjukkan banyak contoh email spam dan email biasa, lalu biarkan komputer belajar membedakannya. Inilah \"pembelajaran mesin\".",
+"Langkah-langkah untuk belajar juga merupakan algoritma. AI juga dibangun di atas algoritma."
+]
+},
+{
+"h": "Gambaran besar AI",
+"p": [
+"\"AI\" adalah kata yang sangat luas. Di dalamnya ada \"pembelajaran mesin\", dan di dalam pembelajaran mesin ada \"pembelajaran mendalam\".",
+"\"AI generatif\" seperti ChatGPT adalah AI yang terutama dibuat dengan pembelajaran mendalam, yang membuat teks dan gambar baru.",
+"Kalau mendengar \"AI\" di berita, coba pikirkan bagian mana yang dibicarakan. Beritanya jadi lebih mudah dipahami."
+],
+"tool": [
+"nest"
+]
+},
+{
+"h": "Tiga hal yang bisa dilakukan AI",
+"p": [
+"Mengenali (mengklasifikasi): di foto itu anjing atau kucing? Apakah email ini spam?",
+"Memprediksi: penjualan besok, seberapa penuh kereta, video yang ingin kamu tonton berikutnya.",
+"Membuat (menghasilkan): teks, gambar, musik, program.",
+"Di pertemuan berikutnya kita akan melihat isi pembelajaran mesin, lalu pembelajaran mendalam, lalu AI generatif."
+]
+}
+],
+"summary": [
+"Algoritma adalah langkah untuk menyelesaikan masalah: urutan, percabangan, dan perulangan",
+"Masalah yang sama bisa memakan waktu sangat berbeda tergantung langkahnya (contoh: pencarian biner)",
+"Pembelajaran mesin belajar pola dari data, bukan dari aturan yang ditulis manusia",
+"AI ⊃ pembelajaran mesin ⊃ pembelajaran mendalam. AI generatif terutama dibuat dengan pembelajaran mendalam"
+],
+"quiz": [
+{
+"q": "Mana penjelasan algoritma yang benar?",
+"o": [
+"Langkah-langkah untuk menyelesaikan masalah",
+"Nama suku cadang komputer",
+"Kata khusus yang hanya dipakai AI",
+"Kecepatan internet"
+],
+"a": 0,
+"e": "Algoritma adalah langkah-langkah untuk menyelesaikan masalah. Resep masakan juga algoritma."
+},
+{
+"q": "Langkah yang jalannya bercabang karena syarat, seperti \"jika hujan, bawa payung\", disebut apa?",
+"o": [
+"Urutan",
+"Percabangan",
+"Perulangan",
+"Pencarian"
+],
+"a": 1,
+"e": "Kalau jalannya bergantung pada syarat, itu \"percabangan\"."
+},
+{
+"q": "Menebak angka 1–100 dengan pencarian biner (selalu bertanya angka tengah), paling banyak berapa kali?",
+"o": [
+"7",
+"10",
+"50",
+"100"
+],
+"a": 0,
+"e": "Rentangnya selalu terbagi dua: 100→50→25→13→7→4→2→1, jadi paling banyak 7 kali."
+},
+{
+"q": "Apa yang dibutuhkan pencarian biner?",
+"o": [
+"Datanya sudah urut",
+"Datanya 100 atau kurang",
+"Datanya berupa gambar",
+"Terhubung ke internet"
+],
+"a": 0,
+"e": "Setengah bisa dibuang dengan \"lebih besar/lebih kecil\" karena datanya urut."
+},
+{
+"q": "Mana penjelasan pembelajaran mesin yang benar?",
+"o": [
+"Manusia menulis semua aturan",
+"Belajar pola dari banyak contoh (data)",
+"Mencegah salah hitung",
+"Membuat internet lebih cepat"
+],
+"a": 1,
+"e": "Pembelajaran mesin menemukan pola dari data, bukan dari aturan yang ditulis manusia."
+},
+{
+"q": "Mana yang benar tentang hubungan AI, pembelajaran mesin, dan pembelajaran mendalam?",
+"o": [
+"AI ada di dalam pembelajaran mesin",
+"Pembelajaran mesin ada di dalam AI, dan pembelajaran mendalam ada di dalam pembelajaran mesin",
+"Ketiganya sama sekali terpisah",
+"AI ada di dalam pembelajaran mendalam"
+],
+"a": 1,
+"e": "AI paling luas; pembelajaran mesin ada di dalamnya, dan pembelajaran mendalam ada di dalam pembelajaran mesin."
+},
+{
+"q": "Mana contoh AI generatif?",
+"o": [
+"Kalkulator",
+"AI percakapan yang menuliskan teks",
+"Pengatur waktu lampu lalu lintas",
+"Jam di ponsel"
+],
+"a": 1,
+"e": "AI generatif membuat hal baru seperti teks dan gambar."
+}
+],
+"next": "9 Desember (pertemuan 8): Cara kerja pembelajaran mesin: menemukan pola dari contoh",
+"more": [
+[
+"https://www.csunplugged.org/en/topics/searching-algorithms/",
+"CS Unplugged: Searching Algorithms",
+"Kegiatan dan permainan (seperti tebak angka) untuk mengenal algoritma pencarian (bahasa Inggris)"
+],
+[
+"https://visualgo.net/sorting",
+"VisuAlgo: Sorting",
+"Situs yang menampilkan banyak algoritma pengurutan sebagai animasi (bahasa Inggris)"
+],
+[
+"https://www.elementsofai.com/",
+"Elements of AI",
+"Kursus online gratis yang menjelaskan gambaran besar AI tanpa rumus"
+]
+],
+"slides": [
+{
+"kind": "title"
+},
+{
+"t": "Tujuan hari ini",
+"b": [
+"Algoritma = langkah menyelesaikan masalah",
+"Langkah mengubah kecepatan",
+"Memahami gambaran besar AI"
+]
+},
+{
+"t": "Algoritma = prosedur",
+"b": [
+"Resep dan petunjuk jalan juga algoritma",
+"Komputer menjalankan langkah manusia dengan cepat dan tepat",
+"Langkah = urutan, percabangan, perulangan"
+]
+},
+{
+"t": "Tebak angka",
+"b": [
+"Bertanya urut dari 1: sampai 100 kali",
+"Tanya tengah, potong setengah = pencarian biner",
+"Pencarian biner: paling banyak 7 kali"
+],
+"tool": "search"
+},
+{
+"t": "Kalau datanya bertambah…",
+"b": [
+"Urut dari 1: 100 data → 100, 1 juta → 1 juta",
+"Pencarian biner: 100 data → 7, 1 juta → 20"
+],
+"big": "Langkah berbeda = kecepatan berbeda"
+},
+{
+"t": "Pengurutan",
+"b": [
+"Bubble sort: bandingkan yang bersebelahan",
+"Selection sort: cari yang terkecil",
+"Bandingkan jumlah perbandingan dan pertukaran"
+],
+"tool": "sort"
+},
+{
+"t": "Tulis aturan? Belajar dari data?",
+"b": [
+"Manusia menulis aturan: \"pemenang\" → spam",
+"Tapi celahnya di mana-mana",
+"Tunjukkan banyak contoh = pembelajaran mesin"
+]
+},
+{
+"t": "Gambaran besar AI",
+"b": [
+"AI ⊃ pembelajaran mesin ⊃ pembelajaran mendalam",
+"AI generatif terutama dibuat dengan pembelajaran mendalam",
+"\"AI\" di berita itu bagian yang mana?"
+],
+"tool": "nest"
+},
+{
+"t": "Tiga hal yang bisa dilakukan AI",
+"b": [
+"Mengenali: anjing? kucing? spam?",
+"Memprediksi: penjualan, kepadatan, rekomendasi",
+"Membuat: teks, gambar, musik, program"
+]
+},
+{
+"t": "Coba pikirkan",
+"b": [
+"Sebutkan tiga AI di sekitarmu",
+"Mengenali, memprediksi, atau membuat?",
+"Mengikuti aturan atau belajar dari data?"
+]
+},
+{
+"t": "Ringkasan",
+"b": [
+"Algoritma = langkah: urutan, percabangan, perulangan",
+"Langkah sangat mengubah kecepatan",
+"Pembelajaran mesin = belajar pola dari data",
+"AI ⊃ pembelajaran mesin ⊃ pembelajaran mendalam"
+]
+},
+{
+"t": "Kuis",
+"b": [
+"Kuis ada di akhir halaman bacaan",
+"Berikutnya: cara kerja pembelajaran mesin"
+]
+}
+]
+}

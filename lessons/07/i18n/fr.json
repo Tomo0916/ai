@@ -1,0 +1,269 @@
+{
+"title": "Les algorithmes et la vue d'ensemble de l'IA",
+"sub": "Penser par étapes, et une carte de l'IA",
+"goal": [
+"Expliquer ce qu'est un algorithme avec des exemples du quotidien",
+"Expliquer qu'un même problème se résout plus ou moins vite selon les étapes",
+"Expliquer les liens entre IA, apprentissage automatique, apprentissage profond et IA générative"
+],
+"sec": [
+{
+"h": "Un algorithme, c'est une procédure",
+"p": [
+"Un algorithme est une suite d'étapes pour résoudre un problème. Une recette de curry ou un itinéraire jusqu'à la gare sont aussi des algorithmes.",
+"Un ordinateur ne réfléchit pas tout seul. Il exécute les étapes décidées par des personnes, très vite et sans se tromper.",
+"Toute procédure s'écrit avec trois briques : la « séquence » (avancer dans l'ordre), le « choix » (le chemin change selon une condition : si…) et la « répétition » (refaire la même chose plusieurs fois)."
+]
+},
+{
+"h": "Changer les étapes, c'est changer la vitesse",
+"p": [
+"Imagine qu'il faut deviner un nombre caché entre 1 et 100. Si tu demandes 1, 2, 3… dans l'ordre, il faut 100 essais dans le pire des cas.",
+"Mais si tu demandes d'abord 50 et qu'on te répond « plus grand », tu n'as plus besoin de vérifier 1 à 50. Toujours demander le milieu et couper en deux s'appelle la « recherche dichotomique ».",
+"Avec la recherche dichotomique, 1 à 100 demande au plus 7 essais. Même 10 000 éléments en demandent 14, et 1 000 000 en demandent 20. Plus il y a de données, plus la différence est grande."
+],
+"tool": [
+"search"
+]
+},
+{
+"h": "Les algorithmes de tri",
+"p": [
+"Ranger des données de la plus petite à la plus grande, ou par nom, s'appelle « trier ». C'est l'un des travaux les plus fréquents d'un ordinateur. La recherche dichotomique ne marche que parce que les données sont rangées.",
+"Le « tri à bulles » compare des voisines et les échange. Le « tri par sélection » cherche la plus petite parmi le reste et la place devant.",
+"Les deux trient correctement, mais avec un nombre différent de comparaisons et d'échanges. Pour beaucoup de données, on utilise des méthodes plus rapides comme le tri rapide (quicksort)."
+],
+"tool": [
+"sort"
+]
+},
+{
+"h": "Écrire les règles, ou apprendre des données ?",
+"p": [
+"Imaginons un programme qui repère les courriels indésirables (spam). Première façon : des personnes écrivent des règles, par exemple « s'il contient le mot \"gagnant\", c'est du spam ».",
+"Mais les règles ont toujours des failles, et tout écrire à la main est très difficile.",
+"Deuxième façon : montrer à l'ordinateur beaucoup d'exemples de spams et de courriels normaux, et le laisser apprendre à les distinguer. C'est l'« apprentissage automatique ».",
+"Les étapes de l'apprentissage sont elles aussi un algorithme. L'IA repose sur des algorithmes."
+]
+},
+{
+"h": "La vue d'ensemble de l'IA",
+"p": [
+"« IA » est un mot très large. À l'intérieur se trouve l'« apprentissage automatique », et à l'intérieur de celui-ci, l'« apprentissage profond ».",
+"L'« IA générative », comme ChatGPT, est une IA faite surtout avec l'apprentissage profond, qui crée de nouveaux textes et images.",
+"Quand tu entends « IA » aux informations, demande-toi de quelle partie on parle. C'est plus facile à comprendre."
+],
+"tool": [
+"nest"
+]
+},
+{
+"h": "Trois choses que l'IA sait faire",
+"p": [
+"Reconnaître (classer) : est-ce un chien ou un chat sur la photo ? Ce courriel est-il un spam ?",
+"Prévoir : les ventes de demain, l'affluence dans le train, la prochaine vidéo que tu voudras voir.",
+"Créer (générer) : textes, images, musique, programmes.",
+"Dans les prochains cours, nous verrons de l'intérieur l'apprentissage automatique, puis l'apprentissage profond, puis l'IA générative."
+]
+}
+],
+"summary": [
+"Un algorithme est une suite d'étapes pour résoudre un problème : séquence, choix et répétition",
+"Un même problème prend un temps très différent selon les étapes (ex. : recherche dichotomique)",
+"L'apprentissage automatique apprend des régularités à partir de données au lieu de règles écrites par des personnes",
+"IA ⊃ apprentissage automatique ⊃ apprentissage profond. L'IA générative est faite surtout avec l'apprentissage profond"
+],
+"quiz": [
+{
+"q": "Quelle phrase décrit un algorithme ?",
+"o": [
+"Les étapes pour résoudre un problème",
+"Le nom d'une pièce d'ordinateur",
+"Un mot spécial utilisé seulement par l'IA",
+"La vitesse d'Internet"
+],
+"a": 0,
+"e": "Un algorithme est une suite d'étapes pour résoudre un problème. Une recette de cuisine en est un."
+},
+{
+"q": "Comment appelle-t-on des étapes où le chemin change selon une condition, comme « s'il pleut, prends un parapluie » ?",
+"o": [
+"Séquence",
+"Choix",
+"Répétition",
+"Recherche"
+],
+"a": 1,
+"e": "Quand le chemin dépend d'une condition, c'est un « choix » (branchement)."
+},
+{
+"q": "Pour deviner un nombre entre 1 et 100 par recherche dichotomique (toujours demander le milieu), combien d'essais au maximum ?",
+"o": [
+"7",
+"10",
+"50",
+"100"
+],
+"a": 0,
+"e": "L'intervalle est divisé par deux à chaque fois : 100→50→25→13→7→4→2→1, donc 7 essais au maximum."
+},
+{
+"q": "De quoi la recherche dichotomique a-t-elle besoin ?",
+"o": [
+"Que les données soient rangées dans l'ordre",
+"Qu'il y ait 100 éléments ou moins",
+"Que les données soient des images",
+"D'une connexion Internet"
+],
+"a": 0,
+"e": "On peut éliminer la moitié avec « plus grand / plus petit » seulement parce que les données sont rangées."
+},
+{
+"q": "Quelle phrase décrit l'apprentissage automatique ?",
+"o": [
+"Des personnes écrivent toutes les règles",
+"Il apprend des régularités à partir de nombreux exemples (données)",
+"Il évite les erreurs de calcul",
+"Il rend Internet plus rapide"
+],
+"a": 1,
+"e": "L'apprentissage automatique trouve des régularités dans les données au lieu de règles écrites à la main."
+},
+{
+"q": "Quelle phrase montre bien le lien entre IA, apprentissage automatique et apprentissage profond ?",
+"o": [
+"L'IA est à l'intérieur de l'apprentissage automatique",
+"L'apprentissage automatique est dans l'IA, et l'apprentissage profond est dans l'apprentissage automatique",
+"Ce sont trois choses totalement séparées",
+"L'IA est à l'intérieur de l'apprentissage profond"
+],
+"a": 1,
+"e": "L'IA est le plus large ; l'apprentissage automatique est dedans, et l'apprentissage profond est dans l'apprentissage automatique."
+},
+{
+"q": "Lequel est un exemple d'IA générative ?",
+"o": [
+"Une calculatrice",
+"Une IA de conversation qui écrit des textes",
+"La minuterie d'un feu de circulation",
+"L'horloge d'un téléphone"
+],
+"a": 1,
+"e": "L'IA générative crée des choses nouvelles comme des textes et des images."
+}
+],
+"next": "9 décembre (cours 8) : comment fonctionne l'apprentissage automatique : trouver des régularités à partir d'exemples",
+"more": [
+[
+"https://www.csunplugged.org/en/topics/searching-algorithms/",
+"CS Unplugged: Searching Algorithms",
+"Des activités et des jeux (comme deviner un nombre) pour découvrir les algorithmes de recherche (en anglais)"
+],
+[
+"https://visualgo.net/sorting",
+"VisuAlgo: Sorting",
+"Un site qui montre de nombreux algorithmes de tri en animation (en anglais)"
+],
+[
+"https://www.elementsofai.com/",
+"Elements of AI",
+"Un cours en ligne gratuit qui explique l'IA dans son ensemble, sans mathématiques"
+]
+],
+"slides": [
+{
+"kind": "title"
+},
+{
+"t": "Objectifs du jour",
+"b": [
+"Algorithme = étapes pour résoudre un problème",
+"Les étapes changent la vitesse",
+"Avoir une vue d'ensemble de l'IA"
+]
+},
+{
+"t": "Algorithme = procédure",
+"b": [
+"Recettes et itinéraires sont des algorithmes",
+"L'ordinateur suit les étapes des personnes, vite et sans erreur",
+"Étapes = séquence, choix, répétition"
+]
+},
+{
+"t": "Devine le nombre",
+"b": [
+"Dans l'ordre depuis 1 : jusqu'à 100 essais",
+"Demander le milieu, couper en deux = recherche dichotomique",
+"Recherche dichotomique : 7 essais au maximum"
+],
+"tool": "search"
+},
+{
+"t": "Quand les données augmentent…",
+"b": [
+"Dans l'ordre : 100 éléments → 100, 1 million → 1 million",
+"Dichotomique : 100 éléments → 7, 1 million → 20"
+],
+"big": "Étapes différentes = vitesse différente"
+},
+{
+"t": "Le tri",
+"b": [
+"Tri à bulles : comparer les voisines",
+"Tri par sélection : chercher la plus petite",
+"Comparer les comparaisons et les échanges"
+],
+"tool": "sort"
+},
+{
+"t": "Écrire des règles ? Apprendre des données ?",
+"b": [
+"Des personnes écrivent : \"gagnant\" → spam",
+"Mais il y a des failles partout",
+"Montrer beaucoup d'exemples = apprentissage automatique"
+]
+},
+{
+"t": "Vue d'ensemble de l'IA",
+"b": [
+"IA ⊃ apprentissage automatique ⊃ apprentissage profond",
+"L'IA générative est faite surtout avec l'apprentissage profond",
+"De quelle partie parlent les informations ?"
+],
+"tool": "nest"
+},
+{
+"t": "Trois choses que l'IA sait faire",
+"b": [
+"Reconnaître : chien ? chat ? spam ?",
+"Prévoir : ventes, affluence, recommandations",
+"Créer : textes, images, musique, programmes"
+]
+},
+{
+"t": "Réfléchissons",
+"b": [
+"Cite trois IA autour de toi",
+"Reconnaissent-elles, prévoient-elles ou créent-elles ?",
+"Suivent-elles des règles ou apprennent-elles des données ?"
+]
+},
+{
+"t": "Résumé",
+"b": [
+"Algorithme = étapes : séquence, choix, répétition",
+"Les étapes changent beaucoup la vitesse",
+"Apprentissage automatique = apprendre des régularités dans les données",
+"IA ⊃ apprentissage automatique ⊃ apprentissage profond"
+]
+},
+{
+"t": "Quiz de vérification",
+"b": [
+"Le quiz est à la fin de la page de lecture",
+"Prochain cours : l'apprentissage automatique"
+]
+}
+]
+}

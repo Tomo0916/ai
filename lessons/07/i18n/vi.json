@@ -1,0 +1,269 @@
+{
+"title": "Thuật toán và bức tranh tổng thể về AI",
+"sub": "Tư duy theo từng bước, và bản đồ AI",
+"goal": [
+"Giải thích thuật toán là gì bằng ví dụ đời thường",
+"Giải thích rằng cùng một bài toán có thể nhanh hay chậm tùy theo các bước",
+"Giải thích mối quan hệ giữa AI, học máy, học sâu và AI tạo sinh"
+],
+"sec": [
+{
+"h": "Thuật toán là một quy trình",
+"p": [
+"Thuật toán là các bước để giải một bài toán. Công thức nấu cà ri hay chỉ đường đến nhà ga cũng là thuật toán.",
+"Máy tính không tự suy nghĩ và hành động. Máy tính thực hiện các bước do con người quyết định, rất nhanh và không sai.",
+"Mọi quy trình đều viết được bằng ba phần: \"tuần tự\" (đi lần lượt từ trên xuống), \"rẽ nhánh\" (đường đi thay đổi theo điều kiện: nếu…) và \"lặp\" (làm lại cùng một việc nhiều lần)."
+]
+},
+{
+"h": "Đổi các bước, tốc độ cũng đổi",
+"p": [
+"Giả sử phải đoán một số bí mật từ 1 đến 100. Nếu hỏi lần lượt 1, 2, 3…, không may thì mất 100 lần.",
+"Nhưng nếu hỏi 50 trước và được trả lời \"lớn hơn\", thì không cần xét 1–50 nữa. Cách luôn hỏi số ở giữa và chia đôi phạm vi gọi là \"tìm kiếm nhị phân\".",
+"Với tìm kiếm nhị phân, 1–100 tối đa 7 lần. 10.000 phần tử chỉ 14 lần, 1.000.000 phần tử chỉ 20 lần. Dữ liệu càng nhiều, khác biệt do các bước càng lớn."
+],
+"tool": [
+"search"
+]
+},
+{
+"h": "Thuật toán sắp xếp",
+"p": [
+"Xếp dữ liệu từ nhỏ đến lớn hoặc theo tên gọi là \"sắp xếp\". Đây là một trong những việc máy tính làm nhiều nhất. Tìm kiếm nhị phân dùng được vì dữ liệu đã được xếp.",
+"\"Sắp xếp nổi bọt\" so sánh hai phần tử cạnh nhau rồi đổi chỗ. \"Sắp xếp chọn\" tìm phần tử nhỏ nhất trong phần còn lại rồi đưa lên trước.",
+"Cả hai đều xếp đúng, nhưng số lần so sánh và đổi chỗ khác nhau. Khi dữ liệu nhiều, người ta dùng cách nhanh hơn như quicksort."
+],
+"tool": [
+"sort"
+]
+},
+{
+"h": "Viết quy tắc, hay học từ dữ liệu?",
+"p": [
+"Giả sử làm chương trình nhận ra thư rác. Cách thứ nhất: con người viết quy tắc, ví dụ \"nếu có chữ 'trúng thưởng' thì là thư rác\".",
+"Nhưng quy tắc luôn có lỗ hổng, và viết hết bằng tay thì rất vất vả.",
+"Cách thứ hai: cho máy tính xem thật nhiều ví dụ thư rác và thư thường, rồi để nó tự học cách phân biệt. Đó là \"học máy\".",
+"Các bước để học cũng là thuật toán. AI cũng được xây dựng trên thuật toán."
+]
+},
+{
+"h": "Bức tranh tổng thể về AI",
+"p": [
+"\"AI\" là một từ rất rộng. Bên trong có \"học máy\", và bên trong học máy có \"học sâu\".",
+"\"AI tạo sinh\" như ChatGPT là AI chủ yếu được làm bằng học sâu, tạo ra văn bản và hình ảnh mới.",
+"Khi nghe \"AI\" trên tin tức, hãy nghĩ xem đó là phần nào. Như vậy sẽ dễ hiểu hơn."
+],
+"tool": [
+"nest"
+]
+},
+{
+"h": "Ba việc AI làm được",
+"p": [
+"Nhận biết (phân loại): trong ảnh là chó hay mèo? Thư này có phải thư rác không?",
+"Dự đoán: doanh số ngày mai, tàu đông đến mức nào, video bạn muốn xem tiếp theo.",
+"Tạo ra (tạo sinh): văn bản, hình ảnh, âm nhạc, chương trình.",
+"Trong các buổi tới, chúng ta sẽ xem bên trong học máy, rồi học sâu, rồi AI tạo sinh."
+]
+}
+],
+"summary": [
+"Thuật toán là các bước giải bài toán, gồm tuần tự, rẽ nhánh và lặp",
+"Cùng một bài toán, thời gian có thể rất khác tùy các bước (ví dụ: tìm kiếm nhị phân)",
+"Học máy học quy luật từ dữ liệu thay vì con người viết quy tắc",
+"AI ⊃ học máy ⊃ học sâu. AI tạo sinh chủ yếu được làm bằng học sâu"
+],
+"quiz": [
+{
+"q": "Câu nào mô tả đúng thuật toán?",
+"o": [
+"Các bước để giải một bài toán",
+"Tên một bộ phận máy tính",
+"Từ đặc biệt chỉ AI dùng",
+"Tốc độ Internet"
+],
+"a": 0,
+"e": "Thuật toán là các bước để giải bài toán. Công thức nấu ăn cũng là thuật toán."
+},
+{
+"q": "Các bước mà đường đi tách ra theo điều kiện, như \"nếu mưa thì mang ô\", gọi là gì?",
+"o": [
+"Tuần tự",
+"Rẽ nhánh",
+"Lặp",
+"Tìm kiếm"
+],
+"a": 1,
+"e": "Khi đường đi phụ thuộc vào điều kiện, đó là \"rẽ nhánh\"."
+},
+{
+"q": "Đoán số 1–100 bằng tìm kiếm nhị phân (luôn hỏi số ở giữa), tối đa cần mấy lần?",
+"o": [
+"7",
+"10",
+"50",
+"100"
+],
+"a": 0,
+"e": "Phạm vi giảm một nửa mỗi lần: 100→50→25→13→7→4→2→1, nên tối đa 7 lần."
+},
+{
+"q": "Tìm kiếm nhị phân cần điều gì?",
+"o": [
+"Dữ liệu đã được xếp theo thứ tự",
+"Có 100 phần tử trở xuống",
+"Dữ liệu là hình ảnh",
+"Kết nối Internet"
+],
+"a": 0,
+"e": "Có thể bỏ một nửa nhờ \"lớn hơn/nhỏ hơn\" là vì dữ liệu đã xếp theo thứ tự."
+},
+{
+"q": "Câu nào mô tả đúng học máy?",
+"o": [
+"Con người viết mọi quy tắc",
+"Học quy luật từ nhiều ví dụ (dữ liệu)",
+"Giúp không tính sai",
+"Làm Internet nhanh hơn"
+],
+"a": 1,
+"e": "Học máy tìm quy luật từ dữ liệu thay vì con người viết quy tắc."
+},
+{
+"q": "Câu nào đúng về quan hệ giữa AI, học máy và học sâu?",
+"o": [
+"AI nằm trong học máy",
+"Học máy nằm trong AI, và học sâu nằm trong học máy",
+"Ba thứ hoàn toàn riêng biệt",
+"AI nằm trong học sâu"
+],
+"a": 1,
+"e": "AI rộng nhất; học máy nằm trong AI, học sâu nằm trong học máy."
+},
+{
+"q": "Đâu là ví dụ về AI tạo sinh?",
+"o": [
+"Máy tính bỏ túi",
+"AI trò chuyện viết văn bản giúp bạn",
+"Bộ hẹn giờ đèn giao thông",
+"Đồng hồ điện thoại"
+],
+"a": 1,
+"e": "AI tạo sinh tạo ra cái mới như văn bản và hình ảnh."
+}
+],
+"next": "Ngày 9/12 (buổi 8): Học máy hoạt động thế nào: tìm quy luật từ ví dụ",
+"more": [
+[
+"https://www.csunplugged.org/en/topics/searching-algorithms/",
+"CS Unplugged: Searching Algorithms",
+"Hoạt động và trò chơi (như đoán số) để tìm hiểu thuật toán tìm kiếm (tiếng Anh)"
+],
+[
+"https://visualgo.net/sorting",
+"VisuAlgo: Sorting",
+"Trang web cho xem nhiều thuật toán sắp xếp bằng hoạt hình (tiếng Anh)"
+],
+[
+"https://www.elementsofai.com/",
+"Elements of AI",
+"Khóa học trực tuyến miễn phí giải thích tổng thể về AI mà không cần công thức"
+]
+],
+"slides": [
+{
+"kind": "title"
+},
+{
+"t": "Mục tiêu hôm nay",
+"b": [
+"Thuật toán = các bước giải bài toán",
+"Các bước làm thay đổi tốc độ",
+"Nắm bức tranh tổng thể về AI"
+]
+},
+{
+"t": "Thuật toán = quy trình",
+"b": [
+"Công thức nấu ăn, chỉ đường cũng là thuật toán",
+"Máy tính làm theo các bước của con người, nhanh và chính xác",
+"Các bước = tuần tự, rẽ nhánh, lặp"
+]
+},
+{
+"t": "Đoán số",
+"b": [
+"Hỏi lần lượt từ 1: đến 100 lần",
+"Hỏi số giữa, chia đôi = tìm kiếm nhị phân",
+"Tìm kiếm nhị phân: tối đa 7 lần"
+],
+"tool": "search"
+},
+{
+"t": "Khi dữ liệu tăng lên…",
+"b": [
+"Lần lượt từ 1: 100 phần tử → 100, 1 triệu → 1 triệu",
+"Nhị phân: 100 phần tử → 7, 1 triệu → 20"
+],
+"big": "Các bước khác = tốc độ khác"
+},
+{
+"t": "Sắp xếp",
+"b": [
+"Sắp xếp nổi bọt: so sánh hai cái cạnh nhau",
+"Sắp xếp chọn: tìm cái nhỏ nhất",
+"So sánh số lần so sánh và đổi chỗ"
+],
+"tool": "sort"
+},
+{
+"t": "Viết quy tắc? Học từ dữ liệu?",
+"b": [
+"Con người viết quy tắc: \"trúng thưởng\" → thư rác",
+"Nhưng lỗ hổng ở khắp nơi",
+"Cho xem nhiều ví dụ để học = học máy"
+]
+},
+{
+"t": "Bức tranh tổng thể về AI",
+"b": [
+"AI ⊃ học máy ⊃ học sâu",
+"AI tạo sinh chủ yếu làm bằng học sâu",
+"\"AI\" trên tin tức là phần nào?"
+],
+"tool": "nest"
+},
+{
+"t": "Ba việc AI làm được",
+"b": [
+"Nhận biết: chó? mèo? thư rác?",
+"Dự đoán: doanh số, độ đông, gợi ý",
+"Tạo ra: văn bản, hình ảnh, âm nhạc, chương trình"
+]
+},
+{
+"t": "Hãy suy nghĩ",
+"b": [
+"Kể ba AI quanh bạn",
+"Chúng nhận biết, dự đoán hay tạo ra?",
+"Chúng theo quy tắc hay học từ dữ liệu?"
+]
+},
+{
+"t": "Tóm tắt",
+"b": [
+"Thuật toán = các bước: tuần tự, rẽ nhánh, lặp",
+"Các bước làm tốc độ khác nhau rất nhiều",
+"Học máy = học quy luật từ dữ liệu",
+"AI ⊃ học máy ⊃ học sâu"
+]
+},
+{
+"t": "Câu hỏi kiểm tra",
+"b": [
+"Câu hỏi ở cuối trang đọc",
+"Buổi sau: học máy hoạt động thế nào"
+]
+}
+]
+}
