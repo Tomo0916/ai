@@ -112,3 +112,32 @@ footer{padding:24px 0 40px;font-size:14px;color:var(--sub)}
 .orow.fav{outline:2px solid var(--acc)}
 .osum{margin-top:10px;font-size:15px}
 @media(max-width:560px){.orow{grid-template-columns:minmax(0,1fr) 5.4em 4.6em;}.orow input{grid-column:1/-1;grid-row:2}.orow .ob{display:none}}
+/* search (1-100) */
+.srgrid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+.srgrid button{min-height:36px;border:1px solid var(--rule);border-radius:6px;background:var(--card);color:var(--ink);font:inherit;font-size:14px;font-variant-numeric:tabular-nums;cursor:pointer;padding:0}
+.srgrid button:hover:not(:disabled){border-color:var(--ink)}
+.srgrid button.out{opacity:.22;cursor:default}
+.srgrid button.tried{background:var(--ink);color:var(--bg);opacity:.55}
+.srgrid button.hit{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700;opacity:1}
+.o-msg{font-size:16px}
+/* sort */
+.bars{display:flex;align-items:flex-end;gap:6px;height:180px;background:var(--card);border-radius:12px;padding:10px}
+.bars i{flex:1;background:var(--sub);border-radius:6px 6px 2px 2px;position:relative;transition:height .2s,background .2s}
+.bars i span{position:absolute;left:0;right:0;top:-1.5em;text-align:center;font-style:normal;font-size:13px;color:var(--sub);font-variant-numeric:tabular-nums}
+.bars i.cm{background:var(--ink)}
+.bars i.sw{background:var(--acc)}
+.bars{padding-top:28px}
+/* AI rings */
+.nestwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.nest .ring{border:3px solid var(--line);border-radius:22px;padding:34px 14px 14px;position:relative;cursor:pointer;background:var(--card);text-align:center}
+.nest .ring .ring{margin-top:6px}
+.nest .r1{border-color:#2a7de1}.nest .r2{border-color:#2a9d3a}.nest .r3{border-color:var(--acc);padding:36px 10px}
+.nest .rn{position:absolute;left:0;right:0;top:6px;font-weight:700;font-size:15px}
+.nest .ring[aria-pressed=true]{background:var(--accsoft)}
+.nest .ring[aria-pressed=true]>.rn{color:var(--acctext)}
+.nest .ring:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.nestinfo{background:var(--card);border-radius:12px;padding:12px 16px}
+.nestinfo h4{margin:4px 0 6px;font-size:18px}
+.nestinfo p{margin:6px 0}
+@media(max-width:620px){.nestwrap{grid-template-columns:minmax(0,1fr)}.srgrid button{min-height:32px;font-size:12px}}
+.readout .o-msg b{font-size:18px}

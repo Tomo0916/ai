@@ -316,7 +316,119 @@ window.Tools = (function () {
     draw();
   }
 
-  const all = { binary, text, pixel, color, wave, enc, moji, photo, card, odds };
+  /* ---------- search: guess a number from 1 to 100 (one by one, or cut in half) ---------- */
+  function search(el, u) {
+    const N = 100;
+    let target, lo, hi, tries, tried, timer = null, done;
+    el.innerHTML = `<h3>${rb(u.srTitle)}</h3><p class="help">${rb(u.srHelp)}</p>
+      <div class="srgrid" role="group" aria-label="1-100">${Array.from({ length: N }, (_, i) => `<button type="button" data-n="${i + 1}">${i + 1}</button>`).join("")}</div>
+      <div class="readout"><span>${rb(u.srTries)}: <b class="o-tries">0</b></span><span class="o-msg" aria-live="polite"></span></div>
+      <div class="challenge"><button type="button" class="btn o-lin">${rb(u.srLinear)}</button><button type="button" class="btn o-bin">${rb(u.srBinary)}</button><button type="button" class="btn o-new">${rb(u.srNew)}</button></div>
+      <p class="note">${rb(u.srNote)}</p>`;
+    const cells = [...el.querySelectorAll(".srgrid button")], msg = el.querySelector(".o-msg");
+    const stop = () => { if (timer) { clearInterval(timer); timer = null; } };
+    const reset = () => { stop(); target = 1 + Math.floor(Math.random() * N); lo = 1; hi = N; tries = 0; tried = new Set(); done = false; draw(""); };
+    const draw = m => {
+      cells.forEach((b, i) => {
+        const n = i + 1;
+        b.className = done && n === target ? "hit" : tried.has(n) ? "tried" : n < lo || n > hi ? "out" : "";
+        b.disabled = done || n < lo || n > hi || tried.has(n);
+      });
+      el.querySelector(".o-tries").textContent = tries;
+      msg.innerHTML = m;
+    };
+    const guess = n => {
+      if (done || n < lo || n > hi) return;
+      tries++; tried.add(n);
+      if (n === target) { done = true; stop(); return draw(`<b class="okmsg">${rb(fill(u.srHit, { n: target, t: tries }))}</b>`); }
+      if (n < target) lo = n + 1; else hi = n - 1;
+      draw(rb(fill(n < target ? u.srUp : u.srDown, { n })));
+    };
+    const auto = pick => { reset(); timer = setInterval(() => { if (done) return stop(); guess(pick()); }, 450); };
+    cells.forEach(b => b.addEventListener("click", () => { stop(); guess(+b.dataset.n); }));
+    el.querySelector(".o-lin").addEventListener("click", () => auto(() => lo));
+    el.querySelector(".o-bin").addEventListener("click", () => auto(() => Math.floor((lo + hi) / 2)));
+    el.querySelector(".o-new").addEventListener("click", reset);
+    reset();
+  }
+
+  /* ---------- sort: bubble sort / selection sort, one comparison at a time ---------- */
+  function sort(el, u) {
+    const N = 10;
+    let a, steps, k, cmp, swp, timer = null;
+    el.innerHTML = `<h3>${rb(u.soTitle)}</h3><p class="help">${rb(u.soHelp)}</p>
+      <label class="langsel" style="margin-bottom:10px">${rb(u.soAlgo)} <select class="o-algo"><option value="bubble">${esc(AI.plain(u.soBubble))}</option><option value="select">${esc(AI.plain(u.soSelect))}</option></select></label>
+      <div class="bars" aria-hidden="true"></div>
+      <div class="readout"><span>${rb(u.soCmp)}: <b class="o-cmp">0</b></span><span>${rb(u.soSwap)}: <b class="o-swp">0</b></span><span class="o-msg okmsg" aria-live="polite"></span></div>
+      <div class="challenge"><button type="button" class="btn o-step">${rb(u.soStep)}</button><button type="button" class="btn primary o-auto">${rb(u.soAuto)}</button><button type="button" class="btn o-mix">${rb(u.soShuffle)}</button></div>
+      <p class="note">${rb(u.soNote)}</p>`;
+    const bars = el.querySelector(".bars"), algo = el.querySelector(".o-algo"), autoB = el.querySelector(".o-auto");
+    // the whole run as a list of steps: [kind, i, j, array after]
+    const plan = (src, how) => {
+      const x = src.slice(), out = [];
+      if (how === "bubble") {
+        for (let e = x.length - 1; e > 0; e--) for (let i = 0; i < e; i++) {
+          out.push(["c", i, i + 1, x.slice()]);
+          if (x[i] > x[i + 1]) { [x[i], x[i + 1]] = [x[i + 1], x[i]]; out.push(["s", i, i + 1, x.slice()]); }
+        }
+      } else {
+        for (let i = 0; i < x.length - 1; i++) {
+          let m = i;
+          for (let j = i + 1; j < x.length; j++) { out.push(["c", m, j, x.slice()]); if (x[j] < x[m]) m = j; }
+          if (m !== i) { [x[i], x[m]] = [x[m], x[i]]; out.push(["s", i, m, x.slice()]); }
+        }
+      }
+      return out;
+    };
+    const draw = (hl = [], kind = "") => {
+      const max = Math.max(...a);
+      bars.innerHTML = a.map((v, i) => `<i class="${hl.includes(i) ? (kind === "s" ? "sw" : "cm") : ""}" style="height:${12 + v / max * 88}%"><span>${v}</span></i>`).join("");
+      el.querySelector(".o-cmp").textContent = cmp; el.querySelector(".o-swp").textContent = swp;
+      el.querySelector(".o-msg").innerHTML = k >= steps.length ? rb(u.soDone) : "";
+      el.querySelector(".o-step").disabled = k >= steps.length;
+    };
+    const stop = () => { if (timer) { clearInterval(timer); timer = null; } autoB.innerHTML = rb(u.soAuto); };
+    const start = (fresh) => {
+      stop();
+      if (fresh || !a) { a = []; while (a.length < N) { const v = 1 + Math.floor(Math.random() * 30); if (!a.includes(v)) a.push(v); } }
+      if (a.orig) a = a.orig.slice();
+      const orig = a.slice(); steps = plan(a, algo.value); k = 0; cmp = 0; swp = 0; a.orig = orig; draw();
+    };
+    const step = () => {
+      if (k >= steps.length) return stop();
+      const [kind, i, j, after] = steps[k++];
+      if (kind === "c") cmp++; else swp++;
+      const orig = a.orig; a = after.slice(); a.orig = orig; draw([i, j], kind);
+      if (k >= steps.length) { stop(); draw(); }
+    };
+    el.querySelector(".o-step").addEventListener("click", () => { stop(); step(); });
+    autoB.addEventListener("click", () => { if (timer) return stop(); if (k >= steps.length) start(false); timer = setInterval(step, 260); autoB.innerHTML = rb(u.soStop); });
+    el.querySelector(".o-mix").addEventListener("click", () => { a = null; start(true); });
+    algo.addEventListener("change", () => start(false));
+    start(true);
+  }
+
+  /* ---------- the big picture of AI: rings inside rings ---------- */
+  function nest(el, u) {
+    const L = [["ai", u.neAI, u.neAId, u.neAIx], ["ml", u.neML, u.neMLd, u.neMLx], ["dl", u.neDL, u.neDLd, u.neDLx], ["gen", u.neGen, u.neGend, u.neGenx]];
+    let cur = 0;
+    el.innerHTML = `<h3>${rb(u.neTitle)}</h3><p class="help">${rb(u.neHelp)}</p>
+      <div class="nestwrap"><div class="nest">${L.reduceRight((inner, [k, name], i) => `<div class="ring r${i}" role="button" tabindex="0" data-i="${i}" aria-pressed="false"><span class="rn">${rb(name)}</span>${inner}</div>`, "")}</div>
+      <div class="nestinfo" aria-live="polite"></div></div>`;
+    const info = el.querySelector(".nestinfo"), rings = [...el.querySelectorAll(".ring")];
+    const draw = () => {
+      rings.forEach(r => r.setAttribute("aria-pressed", +r.dataset.i === cur));
+      const [, name, d, x] = L[cur];
+      info.innerHTML = `<h4>${rb(name)}</h4><p>${rb(d)}</p><p class="note"><b>${rb(u.neEx)}</b> ${rb(x)}</p>`;
+    };
+    rings.forEach(r => {
+      r.addEventListener("click", e => { e.stopPropagation(); cur = +r.dataset.i; draw(); });
+      r.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.stopPropagation(); cur = +r.dataset.i; draw(); } });
+    });
+    draw();
+  }
+
+  const all = { binary, text, pixel, color, wave, enc, moji, photo, card, odds, search, sort, nest };
   function mount(root, u) { root.querySelectorAll("[data-tool]").forEach(el => { const t = all[el.dataset.tool]; if (t) { el.classList.add("tool"); t(el, u); } }); }
   return { mount };
 })();
