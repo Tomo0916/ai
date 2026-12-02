@@ -230,7 +230,9 @@
 "m_skip": "{p} sudah dicoret → lewati",
 "m_prime": "{p} bilangan prima. Coret kelipatan {p}",
 "m_cross": "{k} kelipatan {p} → coret",
-"m_sieveDone": "{c} angka yang tersisa adalah bilangan prima!"
+"m_sieveDone": "{c} angka yang tersisa adalah bilangan prima!",
+"labBadT": "Masukkan angka yang dicari",
+"labSortedShort": "Posisi dihitung pada daftar yang sudah urut (mulai 0)"
 },
 "sessions": [
 "Komputer dan data: 0 dan 1, teks, gambar, suara",

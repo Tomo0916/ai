@@ -230,7 +230,9 @@
 "m_skip": "{p} est déjà barré → on passe",
 "m_prime": "{p} est premier. Barrer les multiples de {p}",
 "m_cross": "{k} est un multiple de {p} → barrer",
-"m_sieveDone": "Les {c} nombres restants sont premiers !"
+"m_sieveDone": "Les {c} nombres restants sont premiers !",
+"labBadT": "Entre le nombre à chercher",
+"labSortedShort": "Les positions sont comptées dans la liste triée (à partir de 0)"
 },
 "sessions": [
 "Ordinateurs et données : 0 et 1, texte, images et son",

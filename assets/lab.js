@@ -146,22 +146,23 @@ window.Lab = (function () {
     const all = n => { const c = {}; for (let i = 0; i < n; i++) c[i] = "ok"; return c; };
     snap(0, ["m_start"]);
     if (algo === "linear") {
+      const seen = (c = {}, upto) => { for (let k = 0; k < upto; k++) c[k] = c[k] || "dim"; return c; };
       for (let i = 0; i < a.length; i++) {
-        cmp++; snap(2, ["m_cmp", { a: a[i], b: x }], { [i]: "cm" });
-        if (a[i] === x) { snap(3, ["m_found", { i, x }], { [i]: "hit" }, { done: true }); return S; }
+        cmp++; snap(2, ["m_cmp", { a: a[i], b: x }], seen({ [i]: "cm" }, i), { ptr: { i } });
+        if (a[i] === x) { snap(3, ["m_found", { i, x }], seen({ [i]: "hit" }, i), { done: true, ptr: { i } }); return S; }
       }
-      snap(4, ["m_notfound", { x }], {}, { done: true });
+      snap(4, ["m_notfound", { x }], seen({}, a.length), { done: true });
     } else if (algo === "binary") {
       let lo = 0, hi = a.length - 1;
       const rng = (c = {}) => { for (let i = 0; i < a.length; i++) if (i < lo || i > hi) c[i] = "dim"; return c; };
-      snap(1, ["m_range", { lo, hi }], rng());
+      snap(1, ["m_range", { lo, hi }], rng(), { ptr: { lo, hi } });
       while (lo <= hi) {
         const mid = (lo + hi) >> 1;
-        snap(3, ["m_mid", { i: mid, v: a[mid] }], rng({ [mid]: "cm" }));
+        snap(3, ["m_mid", { i: mid, v: a[mid] }], rng({ [mid]: "cm" }), { ptr: { lo, hi, mid } });
         cmp++;
-        if (a[mid] === x) { snap(5, ["m_found", { i: mid, x }], rng({ [mid]: "hit" }), { done: true }); return S; }
-        if (a[mid] < x) { lo = mid + 1; snap(7, ["m_right", { v: a[mid], x }], rng()); }
-        else { hi = mid - 1; snap(9, ["m_left", { v: a[mid], x }], rng()); }
+        if (a[mid] === x) { snap(5, ["m_found", { i: mid, x }], rng({ [mid]: "hit" }), { done: true, ptr: { mid } }); return S; }
+        if (a[mid] < x) { lo = mid + 1; snap(7, ["m_right", { v: a[mid], x }], rng(), { ptr: { lo, hi } }); }
+        else { hi = mid - 1; snap(9, ["m_left", { v: a[mid], x }], rng(), { ptr: { lo, hi } }); }
       }
       snap(10, ["m_notfound", { x }], rng(), { done: true });
     } else if (algo === "bubble") {
@@ -304,7 +305,7 @@ window.Lab = (function () {
         const nums = String(f.get("nums") || "").normalize("NFKC").split(/[\s,、，;]+/).filter(Boolean).map(Number);
         if (nums.length < 2 || nums.length > 30 || nums.some(v => !Number.isFinite(v) || Math.abs(v) > 9999)) return bad("labBad");
         inp.nums = nums.map(v => Math.round(v));
-        if (kind === "search") { const t = Number(String(f.get("target")).normalize("NFKC")); if (!Number.isFinite(t)) return bad("labBad"); inp.target = Math.round(t); }
+        if (kind === "search") { const raw = String(f.get("target") || "").normalize("NFKC").trim(), t = Number(raw); if (raw === "" || !Number.isFinite(t)) return bad("labBadT"); inp.target = Math.round(t); }
       } else if (kind === "gcd") {
         const a = Math.round(+f.get("a")), b = Math.round(+f.get("b"));
         if (!(a >= 1 && b >= 1 && a <= 1e6 && b <= 1e6)) return bad("labBadAB");
@@ -318,8 +319,8 @@ window.Lab = (function () {
       stop();
       const data = Object.assign({}, inp);
       let note = "";
-      if (algo === "binary") { const s = inp.nums.slice().sort((p, q) => p - q); if (s.join() !== inp.nums.join()) note = T("labSortedNote"); data.nums = s; }
-      S = steps(algo, data); k = 0;
+      if (algo === "binary") { const s = inp.nums.slice().sort((p, q) => p - q); if (s.join() !== inp.nums.join()) { note = T("labSortedNote"); inp.nums = s; const f = form.querySelector("[name=nums]"); if (f) f.value = s.join(", "); } data.nums = s; }
+      S = steps(algo, data); S.x = data.target; k = 0;
       const n = (data.nums || []).length;
       $(".lab-cost").innerHTML = COST[algo] ? `${T("labCost")}: <b>${esc(COST_F[algo])}</b> → n = ${n} : ${T("labTimes", { v: Math.round(COST[algo](n)) })}${note ? `<br><span class="note">${note}</span>` : ""}` : (note || "");
       draw();
@@ -333,6 +334,12 @@ window.Lab = (function () {
         view.className = "lab-view sieve";
         const gone = new Set(s.gone), pr = new Set(s.primes);
         view.innerHTML = Array.from({ length: s.n - 1 }, (_, i) => i + 2).map(v => `<i class="${v === s.hit ? "hitx" : v === s.cur ? "cur" : pr.has(v) ? "pr" : gone.has(v) ? "gone" : ""}">${v}</i>`).join("");
+      } else if (kind === "search") {
+        view.className = "lab-view srch";
+        const p = s.ptr || {}, tag = i => ["lo", "mid", "hi", "i"].filter(n => p[n] === i).join(" / ");
+        view.innerHTML = `<p class="srch-x">${T("labTarget")}: <b>${S.x}</b></p>
+          <div class="srch-row" style="--n:${s.a.length}">${s.a.map((v, i) => `<div class="sb ${s.cls[i] || ""}"><small>${i}</small><b>${v}</b><em>${tag(i)}</em></div>`).join("")}</div>
+          ${algo === "binary" ? `<p class="note">${T("labSortedShort")}</p>` : ""}`;
       } else {
         view.className = "lab-view arr";
         const max = Math.max(...s.a.map(Math.abs), 1), neg = s.a.some(v => v < 0);
@@ -365,7 +372,7 @@ window.Lab = (function () {
       const d = b.dataset.do;
       if (d === "rand") {
         if (KIND[algo] === "gcd") { const g = 2 + Math.floor(Math.random() * 30); inp.a = g * (5 + Math.floor(Math.random() * 60)); inp.b = g * (3 + Math.floor(Math.random() * 40)); }
-        else { const n = 10, s = new Set(); while (s.size < n) s.add(1 + Math.floor(Math.random() * 99)); inp.nums = [...s]; inp.target = Math.random() < 0.8 ? inp.nums[Math.floor(Math.random() * n)] : 100; }
+        else { const n = 10, s = new Set(); while (s.size < n) s.add(1 + Math.floor(Math.random() * 99)); inp.nums = [...s]; if (Math.random() < 0.8) inp.target = inp.nums[Math.floor(Math.random() * n)]; else { let t; do { t = 1 + Math.floor(Math.random() * 99); } while (s.has(t)); inp.target = t; } }
         drawForm(); build(); return;
       }
       if (d === "reset") { stop(); k = 0; draw(); }

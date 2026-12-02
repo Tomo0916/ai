@@ -230,7 +230,9 @@
 "m_skip": "{p} đã bị gạch → bỏ qua",
 "m_prime": "{p} là số nguyên tố. Gạch các bội của {p}",
 "m_cross": "{k} là bội của {p} → gạch",
-"m_sieveDone": "{c} số còn lại là số nguyên tố!"
+"m_sieveDone": "{c} số còn lại là số nguyên tố!",
+"labBadT": "Hãy nhập số cần tìm",
+"labSortedShort": "Vị trí được đếm trong danh sách đã xếp (bắt đầu từ 0)"
 },
 "sessions": [
 "Máy tính và dữ liệu: 0 và 1, chữ, hình ảnh, âm thanh",

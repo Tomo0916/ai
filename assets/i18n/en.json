@@ -230,7 +230,9 @@
 "m_skip": "{p} is already crossed out → skip",
 "m_prime": "{p} is prime. Cross out the multiples of {p}",
 "m_cross": "{k} is a multiple of {p} → cross out",
-"m_sieveDone": "The {c} numbers left are primes!"
+"m_sieveDone": "The {c} numbers left are primes!",
+"labBadT": "Enter the number to find",
+"labSortedShort": "Positions are counted in the sorted list (from 0)"
 },
 "sessions": [
 "Computers and data: 0 and 1, text, images and sound",
