@@ -148,7 +148,9 @@
 "boardS": "窄",
 "boardM": "普通",
 "boardL": "宽",
-"boardDrag": "拖动虚线可以调整宽度（双击恢复）"
+"boardDrag": "拖动虚线可以调整宽度（双击恢复）",
+"tocHide": "收起目录",
+"tocShow": "展开目录"
 },
 "sessions": [
 "计算机与数据:0和1、文字、图像、声音",

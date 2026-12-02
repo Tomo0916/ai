@@ -148,7 +148,9 @@
 "boardS": "Hẹp",
 "boardM": "Vừa",
 "boardL": "Rộng",
-"boardDrag": "Kéo đường nét đứt để đổi độ rộng (nhấp đúp để trở lại)"
+"boardDrag": "Kéo đường nét đứt để đổi độ rộng (nhấp đúp để trở lại)",
+"tocHide": "Ẩn mục lục",
+"tocShow": "Hiện mục lục"
 },
 "sessions": [
 "Máy tính và dữ liệu: 0 và 1, chữ, hình ảnh, âm thanh",

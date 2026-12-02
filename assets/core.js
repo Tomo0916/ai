@@ -75,7 +75,13 @@ window.AI = (function () {
     if (!nav) return;
     const secs = [...main.querySelectorAll("section.card > h2")];
     secs.forEach((h, i) => { h.parentNode.id = "s" + (i + 1); });
-    nav.innerHTML = `<p class="toc-h">${rb(title || "")}</p><ol>${secs.map((h, i) => `<li><a href="#s${i + 1}">${h.innerHTML}</a></li>`).join("")}</ol>`;
+    const hide = plain(ui.tocHide || "Hide"), show = plain(ui.tocShow || "Show");
+    nav.innerHTML = `<div class="toc-top"><p class="toc-h">${rb(title || "")}</p><button type="button" class="toc-fold" aria-expanded="true" title="${esc(hide)}" aria-label="${esc(hide)}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button></div>
+      <button type="button" class="toc-open" title="${esc(show)}" aria-label="${esc(show)}"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
+      <ol>${secs.map((h, i) => `<li><a href="#s${i + 1}">${h.innerHTML}</a></li>`).join("")}</ol>`;
+    const setFold = off => { document.documentElement.classList.toggle("toc-off", off); try { localStorage.setItem("ai-class-toc", off ? "off" : "on"); } catch (e) {} window.dispatchEvent(new Event("resize")); };
+    nav.querySelector(".toc-fold").onclick = () => { setFold(true); nav.querySelector(".toc-open").focus(); };
+    nav.querySelector(".toc-open").onclick = () => { setFold(false); nav.querySelector(".toc-fold").focus(); };
     const links = [...nav.querySelectorAll("a")];
     if (tocObs) tocObs.disconnect();
     if (!("IntersectionObserver" in window)) return;
@@ -88,6 +94,7 @@ window.AI = (function () {
     secs.forEach(h => tocObs.observe(h.parentNode));
   }
   function uiSet(x) { ui = x; drawBoardMenus(); }
+  try { if (localStorage.getItem("ai-class-toc") === "off") document.documentElement.classList.add("toc-off"); } catch (e) {}
   /* Colours: auto (follow the device) → light → dark. Kept in this browser. */
   const svg = d => `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">${d}</svg>`;
   const TKEY = "ai-class-theme", ICON = {

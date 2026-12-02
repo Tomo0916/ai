@@ -148,7 +148,9 @@
 "boardS": "Sempit",
 "boardM": "Sedang",
 "boardL": "Lebar",
-"boardDrag": "Seret garis putus-putus untuk mengubah lebar (klik dua kali untuk kembali)"
+"boardDrag": "Seret garis putus-putus untuk mengubah lebar (klik dua kali untuk kembali)",
+"tocHide": "Sembunyikan daftar isi",
+"tocShow": "Tampilkan daftar isi"
 },
 "sessions": [
 "Komputer dan data: 0 dan 1, teks, gambar, suara",
