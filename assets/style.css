@@ -184,3 +184,4 @@ html{scroll-padding-top:16px}
 .flow[data-k=loop] .floop{background:var(--accsoft)}
 .toolbox .flow{padding:8px}.toolbox .fn{font-size:14px;padding:4px 10px}.toolbox .fa{height:14px}
 .toolbox .fa{height:20px}.toolbox .fa b{font-size:12px}
+@media(max-width:520px){.frow{flex-wrap:nowrap;gap:4px}.frow .fn{padding:5px 8px;font-size:14px}.fy{white-space:nowrap}}
