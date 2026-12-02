@@ -147,7 +147,8 @@
 "boardBoth": "Les deux",
 "boardS": "Étroit",
 "boardM": "Moyen",
-"boardL": "Large"
+"boardL": "Large",
+"boardDrag": "Fais glisser la ligne pointillée pour changer la largeur (double-clic pour revenir)"
 },
 "sessions": [
 "Ordinateurs et données : 0 et 1, texte, images et son",

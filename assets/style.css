@@ -226,3 +226,15 @@ html[data-board=right] body::after,html[data-board=both] body::after{right:var(-
 .bm-row button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .bm-row svg{flex:none}
 @media(max-width:760px){html[data-board] body{padding-left:0;padding-right:0}html[data-board] body::before,html[data-board] body::after{display:none}.boardmenu{display:none}}
+/* the dashed line can be dragged */
+.board-handle{position:fixed;top:0;bottom:0;width:18px;margin-left:-9px;z-index:40;cursor:col-resize;touch-action:none;display:flex;align-items:center;justify-content:center}
+.board-handle[hidden]{display:none}
+.board-handle.left{left:var(--bw)}
+.board-handle.right{left:auto;right:var(--bw);margin-left:0;margin-right:-9px}
+.board-handle i{display:block;width:8px;height:56px;border-radius:4px;background:var(--card);border:1px solid var(--rule);box-shadow:0 1px 4px rgba(0,0,0,.15);position:relative}
+.board-handle i::before{content:"";position:absolute;left:2px;right:2px;top:20px;bottom:20px;border-top:2px solid var(--sub);border-bottom:2px solid var(--sub)}
+.board-handle:hover i,.board-handle:focus-visible i,.board-dragging .board-handle i{background:var(--acc);border-color:var(--acc)}
+.board-handle:focus-visible{outline:none}
+.board-dragging,.board-dragging *{cursor:col-resize!important;user-select:none!important}
+.bm-tip{font-weight:400!important;font-size:12px!important;margin-top:8px!important;max-width:18em}
+@media(max-width:760px){.board-handle{display:none!important}}

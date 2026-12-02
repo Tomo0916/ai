@@ -147,7 +147,8 @@
 "boardBoth": "Both",
 "boardS": "Narrow",
 "boardM": "Medium",
-"boardL": "Wide"
+"boardL": "Wide",
+"boardDrag": "Drag the dashed line to change the width (double-click to reset)"
 },
 "sessions": [
 "Computers and data: 0 and 1, text, images and sound",

@@ -147,7 +147,8 @@
 "boardBoth": "Kedua sisi",
 "boardS": "Sempit",
 "boardM": "Sedang",
-"boardL": "Lebar"
+"boardL": "Lebar",
+"boardDrag": "Seret garis putus-putus untuk mengubah lebar (klik dua kali untuk kembali)"
 },
 "sessions": [
 "Komputer dan data: 0 dan 1, teks, gambar, suara",

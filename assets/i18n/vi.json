@@ -147,7 +147,8 @@
 "boardBoth": "Hai bên",
 "boardS": "Hẹp",
 "boardM": "Vừa",
-"boardL": "Rộng"
+"boardL": "Rộng",
+"boardDrag": "Kéo đường nét đứt để đổi độ rộng (nhấp đúp để trở lại)"
 },
 "sessions": [
 "Máy tính và dữ liệu: 0 và 1, chữ, hình ảnh, âm thanh",

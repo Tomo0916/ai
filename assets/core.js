@@ -104,13 +104,16 @@ window.AI = (function () {
   }
   setTheme(getTheme());
   /* 板書スペース (writing space beside the page): none / left / right / both, and its width. Kept in this browser. */
-  const BKEY = "ai-class-board", POS = ["none", "left", "right", "both"], WID = ["s", "m", "l"];
+  const BKEY = "ai-class-board", POS = ["none", "left", "right", "both"], WID = ["s", "m", "l", "c"];
+  const clampW = v => Math.min(48, Math.max(6, Math.round(v * 10) / 10));   // custom width, in % of the window
   let ui = {};
-  function getBoard() { try { const b = JSON.parse(localStorage.getItem(BKEY) || "{}"); return { pos: POS.includes(b.pos) ? b.pos : "none", w: WID.includes(b.w) ? b.w : "m" }; } catch (e) { return { pos: "none", w: "m" }; } }
+  function getBoard() { try { const b = JSON.parse(localStorage.getItem(BKEY) || "{}"); return { pos: POS.includes(b.pos) ? b.pos : "none", w: WID.includes(b.w) ? b.w : "m", cw: clampW(+b.cw || 25) }; } catch (e) { return { pos: "none", w: "m", cw: 25 }; } }
   function setBoard(b) {
     const r = document.documentElement;
     if (b.pos === "none") { r.removeAttribute("data-board"); r.removeAttribute("data-board-w"); } else { r.setAttribute("data-board", b.pos); r.setAttribute("data-board-w", b.w); }
+    if (b.pos !== "none" && b.w === "c") r.style.setProperty("--bw", b.cw + "vw"); else r.style.removeProperty("--bw");
     try { localStorage.setItem(BKEY, JSON.stringify(b)); } catch (e) {}
+    placeHandles(b);
     drawBoardMenus();
     window.dispatchEvent(new Event("resize"));
   }
@@ -119,15 +122,48 @@ window.AI = (function () {
     return `<svg viewBox="0 0 24 18" width="22" height="16" aria-hidden="true"><rect x="1" y="1" width="22" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/>${L ? '<rect x="2.5" y="2.5" width="5" height="13" fill="currentColor" opacity=".35"/>' : ""}${R ? '<rect x="16.5" y="2.5" width="5" height="13" fill="currentColor" opacity=".35"/>' : ""}<path d="M${L ? 10 : 5} 6h${L && R ? 4 : 9}M${L ? 10 : 5} 9h${L && R ? 4 : 9}M${L ? 10 : 5} 12h${L && R ? 3 : 7}" stroke="currentColor" stroke-width="1.4"/></svg>`;
   };
   function drawBoardMenus() {
-    const b = getBoard(), t = k => esc(plain(ui[k] || ({ board: "Board space", boardPos: "Where", boardWidth: "Width", boardNone: "None", boardLeft: "Left", boardRight: "Right", boardBoth: "Both", boardS: "S", boardM: "M", boardL: "L" })[k]));
+    const b = getBoard(), t = k => esc(plain(ui[k] || ({ board: "Board space", boardDrag: "Drag the dashed line to change the width", boardPos: "Where", boardWidth: "Width", boardNone: "None", boardLeft: "Left", boardRight: "Right", boardBoth: "Both", boardS: "S", boardM: "M", boardL: "L" })[k]));
     document.querySelectorAll(".boardmenu").forEach(m => {
       m.querySelector("summary").innerHTML = boardIcon(b.pos === "none" ? "left" : b.pos);
       m.querySelector("summary").title = plain(ui.board || "Board space") + " (B)";
       m.querySelector("summary").setAttribute("aria-label", plain(ui.board || "Board space"));
       m.querySelector(".bm-pop").innerHTML = `<p>${t("board")}</p><div class="bm-row">${POS.map(p => `<button type="button" data-bpos="${p}" aria-pressed="${b.pos === p}">${p === "none" ? "" : boardIcon(p)}${t("board" + p[0].toUpperCase() + p.slice(1))}</button>`).join("")}</div>
-        <p>${t("boardWidth")}</p><div class="bm-row">${WID.map(w => `<button type="button" data-bw="${w}" aria-pressed="${b.w === w}" ${b.pos === "none" ? "disabled" : ""}>${t("board" + w.toUpperCase())}</button>`).join("")}</div>`;
+        <p>${t("boardWidth")}</p><div class="bm-row">${WID.filter(w => w !== "c").map(w => `<button type="button" data-bw="${w}" aria-pressed="${b.w === w}" ${b.pos === "none" ? "disabled" : ""}>${t("board" + w.toUpperCase())}</button>`).join("")}</div>${b.pos === "none" ? "" : `<p class="bm-tip">${t("boardDrag")}</p>`}`;
     });
   }
+  /* Drag the dashed line to change the width (double-click: back to medium). */
+  let handles = null;
+  function placeHandles(b) {
+    if (!document.body) return;
+    if (!handles) {
+      handles = ["left", "right"].map(side => {
+        const h = document.createElement("div"); h.className = "board-handle " + side; h.dataset.side = side;
+        h.setAttribute("role", "separator"); h.setAttribute("aria-orientation", "vertical"); h.tabIndex = 0;
+        h.innerHTML = "<i></i>";
+        h.addEventListener("pointerdown", e => {
+          e.preventDefault(); h.setPointerCapture(e.pointerId); document.documentElement.classList.add("board-dragging");
+          let raf = 0;
+          const move = ev => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => {
+            const px = side === "left" ? ev.clientX : window.innerWidth - ev.clientX, x = getBoard();
+            x.w = "c"; x.cw = clampW(px / window.innerWidth * 100); setBoard(x);
+          }); };
+          const up = () => { h.removeEventListener("pointermove", move); h.removeEventListener("pointerup", up); h.removeEventListener("pointercancel", up); document.documentElement.classList.remove("board-dragging"); drawBoardMenus(); };
+          h.addEventListener("pointermove", move); h.addEventListener("pointerup", up); h.addEventListener("pointercancel", up);
+        });
+        h.addEventListener("dblclick", () => { const x = getBoard(); x.w = "m"; setBoard(x); });
+        h.addEventListener("keydown", e => {
+          if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+          e.preventDefault(); const x = getBoard(), cur = x.w === "c" ? x.cw : { s: 15, m: 25, l: 35 }[x.w];
+          const grow = (e.key === "ArrowRight") === (side === "left");
+          x.w = "c"; x.cw = clampW(cur + (grow ? 1 : -1)); setBoard(x);
+        });
+        document.body.appendChild(h); return h;
+      });
+    }
+    const t = plain(ui.boardDrag || "Drag to change the width");
+    handles.forEach(h => { const on = b.pos === "both" || b.pos === h.dataset.side; h.hidden = !on; h.title = t; h.setAttribute("aria-label", t); });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => placeHandles(getBoard())); 
   setBoard(getBoard());
   document.addEventListener("click", e => {
     const x = e.target.closest && e.target.closest("[data-bpos],[data-bw]");
