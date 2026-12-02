@@ -138,7 +138,16 @@
 "flEnd": "结束",
 "flBig": "答案更大吗？",
 "flRight": "保留右半边",
-"flLeft": "保留左半边"
+"flLeft": "保留左半边",
+"board": "板书空间",
+"boardWidth": "宽度",
+"boardNone": "无",
+"boardLeft": "左",
+"boardRight": "右",
+"boardBoth": "两侧",
+"boardS": "窄",
+"boardM": "普通",
+"boardL": "宽"
 },
 "sessions": [
 "计算机与数据:0和1、文字、图像、声音",

@@ -138,7 +138,16 @@
 "flEnd": "Kết thúc",
 "flBig": "Đáp án lớn hơn?",
 "flRight": "Giữ nửa bên phải",
-"flLeft": "Giữ nửa bên trái"
+"flLeft": "Giữ nửa bên trái",
+"board": "Chỗ viết bảng",
+"boardWidth": "Độ rộng",
+"boardNone": "Không",
+"boardLeft": "Trái",
+"boardRight": "Phải",
+"boardBoth": "Hai bên",
+"boardS": "Hẹp",
+"boardM": "Vừa",
+"boardL": "Rộng"
 },
 "sessions": [
 "Máy tính và dữ liệu: 0 và 1, chữ, hình ảnh, âm thanh",

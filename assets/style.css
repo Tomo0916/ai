@@ -71,7 +71,7 @@ input[type=range]{width:100%;accent-color:var(--acc);min-height:32px}
 .err{color:var(--ng);font-size:14px;margin:8px 0 0}
 .score{font-size:22px;font-weight:700;margin:12px 0}
 footer{padding:24px 0 40px;font-size:14px;color:var(--sub)}
-@media(max-width:520px){.px{grid-template-columns:repeat(8,26px)}.px button{width:26px;height:26px}.bit .b{font-size:20px}.bit{min-height:64px}.bits{gap:4px}}
+@container (max-width:520px){.px{grid-template-columns:repeat(8,26px)}.px button{width:26px;height:26px}.bit .b{font-size:20px}.bit{min-height:64px}.bits{gap:4px}}
 @media(prefers-reduced-motion:no-preference){.bit{transition:background .15s,color .15s}}
 /* encodings */
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}
@@ -111,7 +111,7 @@ footer{padding:24px 0 40px;font-size:14px;color:var(--sub)}
 .orow .oo{font-weight:700;font-size:20px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .orow.fav{outline:2px solid var(--acc)}
 .osum{margin-top:10px;font-size:15px}
-@media(max-width:560px){.orow{grid-template-columns:minmax(0,1fr) 5.4em 4.6em;}.orow input{grid-column:1/-1;grid-row:2}.orow .ob{display:none}}
+@container (max-width:560px){.orow{grid-template-columns:minmax(0,1fr) 5.4em 4.6em;}.orow input{grid-column:1/-1;grid-row:2}.orow .ob{display:none}}
 /* search (1-100) */
 .srgrid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
 .srgrid button{min-height:36px;border:1px solid var(--rule);border-radius:6px;background:var(--card);color:var(--ink);font:inherit;font-size:14px;font-variant-numeric:tabular-nums;cursor:pointer;padding:0}
@@ -139,7 +139,7 @@ footer{padding:24px 0 40px;font-size:14px;color:var(--sub)}
 .nestinfo{background:var(--card);border-radius:12px;padding:12px 16px}
 .nestinfo h4{margin:4px 0 6px;font-size:18px}
 .nestinfo p{margin:6px 0}
-@media(max-width:620px){.nestwrap{grid-template-columns:minmax(0,1fr)}.srgrid button{min-height:32px;font-size:12px}}
+@container (max-width:620px){.nestwrap{grid-template-columns:minmax(0,1fr)}.srgrid button{min-height:32px;font-size:12px}}
 .readout .o-msg b{font-size:18px}
 /* colours button next to the language menu */
 .topctl{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;max-width:100%}.topctl .langsel{min-width:0}.topctl select{min-width:0}
@@ -147,7 +147,7 @@ footer{padding:24px 0 40px;font-size:14px;color:var(--sub)}
 /* wide screens: the lesson text with its table of contents beside it */
 .wrap.wide{max-width:1180px}
 .toc{display:none}
-@media(min-width:1100px){
+@container (min-width:1100px){
  .lesson-grid{display:grid;grid-template-columns:220px minmax(0,1420px);gap:36px;justify-content:center;align-items:start}
  .toc{display:block;position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto;padding:18px 0 0}
  .toc-h{font-size:13px;font-weight:700;color:var(--sub);margin:0 0 8px}
@@ -183,14 +183,14 @@ html{scroll-padding-top:16px}
 .flow[data-k=loop] .floop{background:var(--accsoft)}
 .toolbox .flow{padding:8px}.toolbox .fn{font-size:14px;padding:4px 10px}.toolbox .fa{height:14px}
 .toolbox .fa{height:20px}.toolbox .fa b{font-size:12px}
-@media(max-width:520px){.frow{flex-wrap:nowrap;gap:4px}.frow .fn{padding:5px 8px;font-size:14px}.fy{white-space:nowrap}}
+@container (max-width:520px){.frow{flex-wrap:nowrap;gap:4px}.frow .fn{padding:5px 8px;font-size:14px}.fy{white-space:nowrap}}
 
 /* wide screens: use the width — text beside its tool, goals beside the title, quiz in two columns */
 .wrap.wide{max-width:1720px}
 .lhead .goalbox{margin:14px 0 4px}
 .sec-text{max-width:48em}
 .lhead p{margin:8px 0}
-@media(min-width:1280px){
+@container (min-width:1280px){
  .lhead{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:36px;align-items:center;margin-bottom:10px}
  .lhead .goalbox{margin:0}
  .card.has-tool{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:40px;align-items:start}
@@ -202,3 +202,27 @@ html{scroll-padding-top:16px}
  .tail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin:18px 0}
  .tail .card{margin:0}
 }
+/* 板書スペース: empty space at the left, right or both sides for writing on the board beside the projected page.
+   Layout rules above use container queries on <body>, so the page re-flows to the narrower width. */
+body{container-type:inline-size}
+html[data-board]{--bw:25vw}
+html[data-board-w="s"]{--bw:15vw}
+html[data-board-w="l"]{--bw:35vw}
+html[data-board=left] body{padding-left:var(--bw)}
+html[data-board=right] body{padding-right:var(--bw)}
+html[data-board=both] body{padding-left:var(--bw);padding-right:var(--bw)}
+html[data-board=left] body::before,html[data-board=both] body::before,html[data-board=right] body::after,html[data-board=both] body::after{content:"";position:fixed;top:0;bottom:0;width:0;border-left:2px dashed var(--rule);pointer-events:none;z-index:5}
+html[data-board=left] body::before,html[data-board=both] body::before{left:var(--bw)}
+html[data-board=right] body::after,html[data-board=both] body::after{right:var(--bw)}
+.boardmenu{position:relative}
+.boardmenu>summary{list-style:none;width:44px;padding:0;justify-content:center}
+.boardmenu>summary::-webkit-details-marker{display:none}
+.boardmenu[open]>summary{border-color:var(--ink)}
+.bm-pop{position:absolute;right:0;top:50px;z-index:30;background:var(--card);border:1px solid var(--rule);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:12px 14px;width:max-content;max-width:80vw}
+.bm-pop p{margin:0 0 6px;font-size:13px;font-weight:700;color:var(--sub)}
+.bm-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.bm-row:last-child{margin-bottom:0}
+.bm-row button{min-height:40px;padding:0 12px;border-radius:8px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);font:inherit;font-size:15px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.bm-row button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bm-row svg{flex:none}
+@media(max-width:760px){html[data-board] body{padding-left:0;padding-right:0}html[data-board] body::before,html[data-board] body::after{display:none}.boardmenu{display:none}}

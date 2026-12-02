@@ -67,6 +67,7 @@ window.AI = (function () {
       if (v !== undefined) el.innerHTML = rb(v);
     });
     if (ui.theme) { themeLabel = plain(ui.theme); setTheme(getTheme()); }
+    if (ui.board) { uiSet(ui); }
   }
   /* The lesson's table of contents (beside the text on wide screens), following the scroll. */
   let tocObs = null;
@@ -86,6 +87,7 @@ window.AI = (function () {
     }, { rootMargin: "-15% 0px -70% 0px" });
     secs.forEach(h => tocObs.observe(h.parentNode));
   }
+  function uiSet(x) { ui = x; drawBoardMenus(); }
   /* Colours: auto (follow the device) → light → dark. Kept in this browser. */
   const svg = d => `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">${d}</svg>`;
   const TKEY = "ai-class-theme", ICON = {
@@ -101,15 +103,53 @@ window.AI = (function () {
     document.querySelectorAll(".themebtn").forEach(b => { b.innerHTML = ICON[t]; b.title = themeLabel; b.setAttribute("aria-label", themeLabel); b.dataset.mode = t; });
   }
   setTheme(getTheme());
+  /* 板書スペース (writing space beside the page): none / left / right / both, and its width. Kept in this browser. */
+  const BKEY = "ai-class-board", POS = ["none", "left", "right", "both"], WID = ["s", "m", "l"];
+  let ui = {};
+  function getBoard() { try { const b = JSON.parse(localStorage.getItem(BKEY) || "{}"); return { pos: POS.includes(b.pos) ? b.pos : "none", w: WID.includes(b.w) ? b.w : "m" }; } catch (e) { return { pos: "none", w: "m" }; } }
+  function setBoard(b) {
+    const r = document.documentElement;
+    if (b.pos === "none") { r.removeAttribute("data-board"); r.removeAttribute("data-board-w"); } else { r.setAttribute("data-board", b.pos); r.setAttribute("data-board-w", b.w); }
+    try { localStorage.setItem(BKEY, JSON.stringify(b)); } catch (e) {}
+    drawBoardMenus();
+    window.dispatchEvent(new Event("resize"));
+  }
+  const boardIcon = pos => {
+    const L = pos === "left" || pos === "both", R = pos === "right" || pos === "both";
+    return `<svg viewBox="0 0 24 18" width="22" height="16" aria-hidden="true"><rect x="1" y="1" width="22" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/>${L ? '<rect x="2.5" y="2.5" width="5" height="13" fill="currentColor" opacity=".35"/>' : ""}${R ? '<rect x="16.5" y="2.5" width="5" height="13" fill="currentColor" opacity=".35"/>' : ""}<path d="M${L ? 10 : 5} 6h${L && R ? 4 : 9}M${L ? 10 : 5} 9h${L && R ? 4 : 9}M${L ? 10 : 5} 12h${L && R ? 3 : 7}" stroke="currentColor" stroke-width="1.4"/></svg>`;
+  };
+  function drawBoardMenus() {
+    const b = getBoard(), t = k => esc(plain(ui[k] || ({ board: "Board space", boardPos: "Where", boardWidth: "Width", boardNone: "None", boardLeft: "Left", boardRight: "Right", boardBoth: "Both", boardS: "S", boardM: "M", boardL: "L" })[k]));
+    document.querySelectorAll(".boardmenu").forEach(m => {
+      m.querySelector("summary").innerHTML = boardIcon(b.pos === "none" ? "left" : b.pos);
+      m.querySelector("summary").title = plain(ui.board || "Board space") + " (B)";
+      m.querySelector("summary").setAttribute("aria-label", plain(ui.board || "Board space"));
+      m.querySelector(".bm-pop").innerHTML = `<p>${t("board")}</p><div class="bm-row">${POS.map(p => `<button type="button" data-bpos="${p}" aria-pressed="${b.pos === p}">${p === "none" ? "" : boardIcon(p)}${t("board" + p[0].toUpperCase() + p.slice(1))}</button>`).join("")}</div>
+        <p>${t("boardWidth")}</p><div class="bm-row">${WID.map(w => `<button type="button" data-bw="${w}" aria-pressed="${b.w === w}" ${b.pos === "none" ? "disabled" : ""}>${t("board" + w.toUpperCase())}</button>`).join("")}</div>`;
+    });
+  }
+  setBoard(getBoard());
+  document.addEventListener("click", e => {
+    const x = e.target.closest && e.target.closest("[data-bpos],[data-bw]");
+    if (x) { const b = getBoard(); if (x.dataset.bpos) b.pos = x.dataset.bpos; else b.w = x.dataset.bw; setBoard(b); return; }
+    document.querySelectorAll(".boardmenu[open]").forEach(m => { if (!m.contains(e.target)) m.open = false; });
+  });
+  document.addEventListener("keydown", e => {
+    if (e.target.closest && e.target.closest("input,select,textarea")) return;
+    if ((e.key === "b" || e.key === "B") && !e.ctrlKey && !e.metaKey && !e.altKey && document.querySelector(".boardmenu")) { const b = getBoard(); b.pos = POS[(POS.indexOf(b.pos) + 1) % POS.length]; setBoard(b); }
+    if (e.key === "Escape") document.querySelectorAll(".boardmenu[open]").forEach(m => { m.open = false; });
+  });
   function addThemeButtons() {
     document.querySelectorAll(".langsel").forEach(l => {
       if (l.previousElementSibling && l.previousElementSibling.classList.contains("themebtn")) return;
       const b = document.createElement("button"); b.type = "button"; b.className = "btn themebtn";
       b.addEventListener("click", () => setTheme(NEXT[getTheme()]));
       const wrap = document.createElement("span"); wrap.className = "topctl";
-      l.parentNode.insertBefore(wrap, l); wrap.appendChild(b); wrap.appendChild(l);
+      l.parentNode.insertBefore(wrap, l);
+      if (document.querySelector('link[href*="assets/style.css"]')) { const m = document.createElement("details"); m.className = "boardmenu"; m.innerHTML = '<summary class="btn"></summary><div class="bm-pop"></div>'; wrap.appendChild(m); }
+      wrap.appendChild(b); wrap.appendChild(l);
     });
-    setTheme(getTheme());
+    setTheme(getTheme()); drawBoardMenus();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", addThemeButtons); else addThemeButtons();
   /* Works offline after the first visit (and can be added to the home screen). */

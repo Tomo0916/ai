@@ -138,7 +138,16 @@
 "flEnd": "End",
 "flBig": "Is the answer bigger?",
 "flRight": "Keep the right half",
-"flLeft": "Keep the left half"
+"flLeft": "Keep the left half",
+"board": "Board space",
+"boardWidth": "Width",
+"boardNone": "None",
+"boardLeft": "Left",
+"boardRight": "Right",
+"boardBoth": "Both",
+"boardS": "Narrow",
+"boardM": "Medium",
+"boardL": "Wide"
 },
 "sessions": [
 "Computers and data: 0 and 1, text, images and sound",

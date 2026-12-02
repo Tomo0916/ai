@@ -138,7 +138,16 @@
 "flEnd": "Selesai",
 "flBig": "Jawabannya lebih besar?",
 "flRight": "Ambil separuh kanan",
-"flLeft": "Ambil separuh kiri"
+"flLeft": "Ambil separuh kiri",
+"board": "Ruang papan tulis",
+"boardWidth": "Lebar",
+"boardNone": "Tidak ada",
+"boardLeft": "Kiri",
+"boardRight": "Kanan",
+"boardBoth": "Kedua sisi",
+"boardS": "Sempit",
+"boardM": "Sedang",
+"boardL": "Lebar"
 },
 "sessions": [
 "Komputer dan data: 0 dan 1, teks, gambar, suara",

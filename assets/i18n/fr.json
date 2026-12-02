@@ -138,7 +138,16 @@
 "flEnd": "Fin",
 "flBig": "La réponse est-elle plus grande ?",
 "flRight": "Garder la moitié droite",
-"flLeft": "Garder la moitié gauche"
+"flLeft": "Garder la moitié gauche",
+"board": "Espace pour le tableau",
+"boardWidth": "Largeur",
+"boardNone": "Aucun",
+"boardLeft": "Gauche",
+"boardRight": "Droite",
+"boardBoth": "Les deux",
+"boardS": "Étroit",
+"boardM": "Moyen",
+"boardL": "Large"
 },
 "sessions": [
 "Ordinateurs et données : 0 et 1, texte, images et son",

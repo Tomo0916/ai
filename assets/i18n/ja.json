@@ -157,7 +157,16 @@
 "flEnd": "おわり",
 "flBig": "答えのほうが大きい？",
 "flRight": "範囲を右半分にする",
-"flLeft": "範囲を左半分にする"
+"flLeft": "範囲を左半分にする",
+"board": "板書スペース",
+"boardWidth": "幅",
+"boardNone": "なし",
+"boardLeft": "左",
+"boardRight": "右",
+"boardBoth": "両端",
+"boardS": "せまい",
+"boardM": "ふつう",
+"boardL": "ひろい"
 },
 "sessions": [
 "コンピュータとデータ:0と1、文字・画像・音",
