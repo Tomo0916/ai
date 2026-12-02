@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../../assets/icon-192.png"><link rel="manifest" href="../../manifest.webmanifest"><meta name="theme-color" content="#111214">
 <title>第7回 スライド</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700&family=Noto+Sans+JP:wght@400;700&family=Noto+Sans+SC:wght@400;700&family=Noto+Sans+Devanagari:wght@400;700&family=Noto+Sans+Bengali:wght@400;700&family=Noto+Sans+Sinhala:wght@400;700&family=Noto+Sans+Myanmar:wght@400;700&display=swap" rel="stylesheet">
@@ -36,7 +37,7 @@ body{display:flex;flex-direction:column;overflow:hidden}
 <body>
 <div class="bar">
  <div class="grp"><a class="btn" id="home" href="index.html">← <span data-t="openRead"></span></a></div>
- <div class="grp"><button class="btn" id="prev" aria-label="prev">←</button><span class="count" id="count"></span><button class="btn" id="next" aria-label="next">→</button></div>
+ <div class="grp"><button class="btn" id="prev" aria-label="prev">←</button><span class="count" id="count"></span><button class="btn" id="next" aria-label="next">→</button><button class="btn" id="fs" aria-label="full screen" title="F">⛶</button></div>
  <label class="langsel"><span data-t="lang"></span><select id="lang"></select></label>
 </div>
 <div class="pip"><i id="pip"></i></div>
@@ -82,16 +83,22 @@ async function render() {
   [U, L] = await loadAll(["../../assets/i18n", "i18n"], lang);
   apply(lang); fillText(U.ui);
   document.title = plain(L.title);
+  fsBtn.setAttribute("aria-label", plain(U.ui.full || "Full screen")); fsBtn.title = plain(U.ui.full || "Full screen") + " (F)";
   document.getElementById("home").href = `index.html?lang=${lang}`;
   i = Math.min(i, L.slides.length - 1);
   show(); fit();
 }
+const fsBtn = document.getElementById("fs");
+const toggleFs = () => { const d = document; if (d.fullscreenElement) d.exitFullscreen && d.exitFullscreen(); else d.documentElement.requestFullscreen && d.documentElement.requestFullscreen().catch(() => {}); };
+fsBtn.onclick = toggleFs;
+if (!document.documentElement.requestFullscreen) fsBtn.hidden = true;
 document.getElementById("prev").onclick = () => go(-1);
 document.getElementById("next").onclick = () => go(1);
 document.addEventListener("keydown", e => {
   if (e.target.closest("input,select,textarea")) return;
   if (e.key === "ArrowRight" || e.key === "PageDown") { e.preventDefault(); go(1); }
   if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); go(-1); }
+  if (e.key === "f" || e.key === "F") { e.preventDefault(); toggleFs(); }
 });
 let sx = null;
 vp.addEventListener("touchstart", e => { if (e.target.closest(".toolbox")) return; sx = e.touches[0].clientX; }, { passive: true });

@@ -3,15 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../../assets/icon-192.png"><link rel="manifest" href="../../manifest.webmanifest"><meta name="theme-color" content="#111214">
 <title>第7回 アルゴリズムと、AIの全体像</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700&family=Noto+Sans+JP:wght@400;700&family=Noto+Sans+SC:wght@400;700&family=Noto+Sans+Devanagari:wght@400;700&family=Noto+Sans+Bengali:wght@400;700&family=Noto+Sans+Sinhala:wght@400;700&family=Noto+Sans+Myanmar:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/style.css">
 </head>
 <body>
-<div class="wrap">
+<div class="wrap wide">
  <div class="top"><a class="home" id="home" href="../../index.html">← <span data-t="toc"></span></a><label class="langsel"><span data-t="lang"></span><select id="lang"></select></label></div>
- <main id="main"></main>
+ <div class="lesson-grid"><nav class="toc" id="toc"></nav><main id="main"></main></div>
  <footer data-t="footer"></footer>
 </div>
 <script src="../../assets/core.js"></script>
@@ -43,6 +44,7 @@ async function render() {
     <section class="card"><h2>${rb(u.nextH)}</h2><p>${rb(L.next)}</p></section>
     <section class="card"><h2>${rb(u.moreH)}</h2><ul>${L.more.map(m => `<li><a href="${esc(m[0])}" target="_blank" rel="noopener">${esc(m[1])}</a> — ${rb(m[2])}</li>`).join("")}</ul><p class="note">${rb(u.enNote)}</p></section>`;
   Tools.mount(main, u);
+  AI.toc(main, document.getElementById("toc"), u.tocH);
   const qs = [...main.querySelectorAll(".q")];
   qs.forEach(q => q.querySelectorAll("input").forEach(r => r.addEventListener("change", () => { q.querySelector(".err").hidden = true; document.getElementById("qerr").hidden = true; })));
   document.getElementById("check").onclick = () => {

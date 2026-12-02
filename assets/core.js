@@ -66,7 +66,53 @@ window.AI = (function () {
       const v = ui[el.dataset.t];
       if (v !== undefined) el.innerHTML = rb(v);
     });
+    if (ui.theme) { themeLabel = plain(ui.theme); setTheme(getTheme()); }
+  }
+  /* The lesson's table of contents (beside the text on wide screens), following the scroll. */
+  let tocObs = null;
+  function toc(main, nav, title) {
+    if (!nav) return;
+    const secs = [...main.querySelectorAll("section.card > h2")];
+    secs.forEach((h, i) => { h.parentNode.id = "s" + (i + 1); });
+    nav.innerHTML = `<p class="toc-h">${rb(title || "")}</p><ol>${secs.map((h, i) => `<li><a href="#s${i + 1}">${h.innerHTML}</a></li>`).join("")}</ol>`;
+    const links = [...nav.querySelectorAll("a")];
+    if (tocObs) tocObs.disconnect();
+    if (!("IntersectionObserver" in window)) return;
+    const seen = new Map();
+    tocObs = new IntersectionObserver(es => {
+      es.forEach(e => seen.set(e.target.id, e.isIntersecting));
+      const cur = secs.map(h => h.parentNode.id).find(id => seen.get(id));
+      links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + cur));
+    }, { rootMargin: "-15% 0px -70% 0px" });
+    secs.forEach(h => tocObs.observe(h.parentNode));
+  }
+  /* Colours: auto (follow the device) → light → dark. Kept in this browser. */
+  const TKEY = "ai-class-theme", ICON = { auto: "◐", light: "☀", dark: "☾" }, NEXT = { auto: "light", light: "dark", dark: "auto" };
+  let themeLabel = "Colours";
+  function getTheme() { try { const t = localStorage.getItem(TKEY); return ICON[t] ? t : "auto"; } catch (e) { return "auto"; } }
+  function setTheme(t) {
+    const r = document.documentElement;
+    if (t === "auto") r.removeAttribute("data-theme"); else r.setAttribute("data-theme", t);
+    try { localStorage.setItem(TKEY, t); } catch (e) {}
+    document.querySelectorAll(".themebtn").forEach(b => { b.textContent = ICON[t]; b.title = themeLabel; b.setAttribute("aria-label", themeLabel); b.dataset.mode = t; });
+  }
+  setTheme(getTheme());
+  function addThemeButtons() {
+    document.querySelectorAll(".langsel").forEach(l => {
+      if (l.previousElementSibling && l.previousElementSibling.classList.contains("themebtn")) return;
+      const b = document.createElement("button"); b.type = "button"; b.className = "btn themebtn";
+      b.addEventListener("click", () => setTheme(NEXT[getTheme()]));
+      const wrap = document.createElement("span"); wrap.className = "topctl";
+      l.parentNode.insertBefore(wrap, l); wrap.appendChild(b); wrap.appendChild(l);
+    });
+    setTheme(getTheme());
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", addThemeButtons); else addThemeButtons();
+  /* Works offline after the first visit (and can be added to the home screen). */
+  if ("serviceWorker" in navigator && location.protocol === "https:") {
+    const root = document.currentScript ? new URL("..", document.currentScript.src) : null;
+    if (root) window.addEventListener("load", () => navigator.serviceWorker.register(new URL("sw.js", root)).catch(() => {}));
   }
   const locale = lang => (LANGS.find(x => x[0] === lang) || LANGS[0])[2];
-  return { LANGS, CODES, esc, rb, plain, fill, detect, load, loadAll, langSelect, apply, fillText, locale };
+  return { LANGS, CODES, esc, rb, plain, fill, detect, load, loadAll, langSelect, apply, fillText, locale, setTheme, getTheme, toc };
 })();

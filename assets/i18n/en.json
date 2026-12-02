@@ -91,7 +91,7 @@
 "srUp": "Higher than {n}",
 "srDown": "Lower than {n}",
 "soTitle": "Watch a sort",
-"soHelp": "The bars are sorted from small to large. Black: the two being compared now. Orange: the two just swapped.",
+"soHelp": "The bars are sorted from small to large. Blue: the two being compared now. Orange: the two just swapped.",
 "soAlgo": "Sorting method",
 "soBubble": "Bubble sort (compare neighbours)",
 "soSelect": "Selection sort (find the smallest)",

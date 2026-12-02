@@ -91,7 +91,7 @@
 "srUp": "Lebih besar dari {n}",
 "srDown": "Lebih kecil dari {n}",
 "soTitle": "Lihat pengurutan",
-"soHelp": "Batang diurutkan dari kecil ke besar. Hitam: dua batang yang sedang dibandingkan. Oranye: dua batang yang baru ditukar.",
+"soHelp": "Batang diurutkan dari kecil ke besar. Biru: dua batang yang sedang dibandingkan. Oranye: dua batang yang baru ditukar.",
 "soAlgo": "Cara mengurutkan",
 "soBubble": "Bubble sort (bandingkan yang bersebelahan)",
 "soSelect": "Selection sort (cari yang terkecil)",

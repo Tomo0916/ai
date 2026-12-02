@@ -91,7 +91,7 @@
 "srUp": "Lớn hơn {n}",
 "srDown": "Nhỏ hơn {n}",
 "soTitle": "Xem sắp xếp",
-"soHelp": "Các cột được xếp từ nhỏ đến lớn. Màu đen: hai cột đang so sánh. Màu cam: hai cột vừa đổi chỗ.",
+"soHelp": "Các cột được xếp từ nhỏ đến lớn. Màu xanh dương: hai cột đang so sánh. Màu cam: hai cột vừa đổi chỗ.",
 "soAlgo": "Cách sắp xếp",
 "soBubble": "Sắp xếp nổi bọt (so sánh hai cột cạnh nhau)",
 "soSelect": "Sắp xếp chọn (tìm cột nhỏ nhất)",

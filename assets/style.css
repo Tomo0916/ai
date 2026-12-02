@@ -124,7 +124,7 @@ footer{padding:24px 0 40px;font-size:14px;color:var(--sub)}
 .bars{display:flex;align-items:flex-end;gap:6px;height:180px;background:var(--card);border-radius:12px;padding:10px}
 .bars i{flex:1;background:var(--sub);border-radius:6px 6px 2px 2px;position:relative;transition:height .2s,background .2s}
 .bars i span{position:absolute;left:0;right:0;top:-1.5em;text-align:center;font-style:normal;font-size:13px;color:var(--sub);font-variant-numeric:tabular-nums}
-.bars i.cm{background:var(--ink)}
+.bars i.cm{background:#2a7de1}
 .bars i.sw{background:var(--acc)}
 .bars{padding-top:28px}
 /* AI rings */
@@ -141,3 +141,23 @@ footer{padding:24px 0 40px;font-size:14px;color:var(--sub)}
 .nestinfo p{margin:6px 0}
 @media(max-width:620px){.nestwrap{grid-template-columns:minmax(0,1fr)}.srgrid button{min-height:32px;font-size:12px}}
 .readout .o-msg b{font-size:18px}
+/* colours button next to the language menu */
+.topctl{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;max-width:100%}.topctl .langsel{min-width:0}.topctl select{min-width:0}
+.themebtn{width:44px;padding:0;justify-content:center;font-size:18px;flex:none}
+/* wide screens: the lesson text with its table of contents beside it */
+.wrap.wide{max-width:1180px}
+.toc{display:none}
+@media(min-width:1100px){
+ .lesson-grid{display:grid;grid-template-columns:230px minmax(0,860px);gap:40px;justify-content:center;align-items:start}
+ .toc{display:block;position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto;padding:18px 0 0}
+ .toc-h{font-size:13px;font-weight:700;color:var(--sub);margin:0 0 8px}
+ .toc ol{list-style:none;margin:0;padding:0;border-left:2px solid var(--rule)}
+ .toc li a{display:block;padding:6px 0 6px 14px;margin-left:-2px;border-left:2px solid transparent;font-size:14px;line-height:1.45;color:var(--sub);text-decoration:none}
+ .toc li a:hover{color:var(--ink)}
+ .toc li a.on{color:var(--ink);font-weight:700;border-left-color:var(--acc)}
+ .lesson-grid + footer,.wrap.wide>footer{max-width:1130px;margin:0 auto}
+}
+html{scroll-padding-top:16px}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.toolbox .srgrid button{min-height:30px;font-size:13px}.toolbox .bars{height:150px}.toolbox .nest .rn{font-size:14px}
+.toolbox .tool>h3,.toolbox .tool>.help,.toolbox .tool>p.note{display:none}.toolbox .srgrid button{min-height:27px}.toolbox .readout{margin-top:8px}.toolbox .readout b{font-size:26px}

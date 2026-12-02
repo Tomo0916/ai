@@ -91,7 +91,7 @@
 "srUp": "Plus grand que {n}",
 "srDown": "Plus petit que {n}",
 "soTitle": "Observer un tri",
-"soHelp": "Les barres sont triées de la plus petite à la plus grande. Noir : les deux comparées maintenant. Orange : les deux qui viennent d'être échangées.",
+"soHelp": "Les barres sont triées de la plus petite à la plus grande. Bleu : les deux comparées maintenant. Orange : les deux qui viennent d'être échangées.",
 "soAlgo": "Méthode de tri",
 "soBubble": "Tri à bulles (comparer les voisines)",
 "soSelect": "Tri par sélection (chercher la plus petite)",

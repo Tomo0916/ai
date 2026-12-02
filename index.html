@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="assets/icon-192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#111214">
 <title>AI のしくみ入門</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700&family=Noto+Sans+JP:wght@400;700&family=Noto+Sans+SC:wght@400;700&family=Noto+Sans+Devanagari:wght@400;700&family=Noto+Sans+Bengali:wght@400;700&family=Noto+Sans+Sinhala:wght@400;700&family=Noto+Sans+Myanmar:wght@400;700&display=swap" rel="stylesheet">
@@ -20,15 +21,29 @@
 .st .t{font-weight:700;font-size:18px;line-height:1.4}
 .st .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .brk .st{background:none;padding:4px 0;color:var(--sub);font-size:14px}
+.route li.now .st{outline:3px solid var(--acc);outline-offset:-1px}
+.badge{display:inline-block;margin-left:8px;font-size:12px;font-weight:700;background:var(--acc);color:#fff;border-radius:999px;padding:1px 10px;vertical-align:1px}
+.feature{background:var(--card);border:3px solid var(--acc);border-radius:18px;padding:18px 20px;margin:20px 0 8px}
+.feature .k{font-size:14px;color:var(--sub)}
+.feature .k b{color:var(--acctext);font-size:15px;margin-right:6px}
+.feature .t{font-size:22px;font-weight:700;line-height:1.35;margin:4px 0 2px}
+.feature .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.wrap.wide{max-width:1180px}
+@media(min-width:1000px){.home-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:start}.intro{position:sticky;top:20px;padding-top:8px}.route{margin-top:8px}}
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="wrap wide">
  <div class="top"><span class="home" data-t="siteTitle"></span><label class="langsel"><span data-t="lang"></span><select id="lang"></select></label></div>
+ <div class="home-grid">
+ <div class="intro">
  <h1 data-t="siteTitle"></h1>
  <p data-t="siteLead"></p>
  <p style="display:flex;flex-wrap:wrap;gap:8px"><a class="btn" href="map.html" id="maplink" data-t="mapLink"></a><a class="btn" id="certlink" href="https://tomo0916.github.io/ds/certs/">🎓 <span id="certtxt"></span></a></p>
+ <div id="feature"></div>
+ </div>
  <ol class="route" id="route"></ol>
+ </div>
  <footer data-t="footer"></footer>
 </div>
 <script src="assets/core.js"></script>
@@ -40,13 +55,17 @@ let lang = detect();
 async function render() {
   const [U] = await loadAll(["assets/i18n"], lang);
   apply(lang); fillText(U.ui); document.getElementById("maplink").href=`map.html?lang=${lang}`; document.getElementById("certtxt").innerHTML = rb(U.ui.certs); document.getElementById("certlink").href = `https://tomo0916.github.io/ds/certs/?lang=${lang}`; document.title = AI.plain(U.ui.siteTitle);
-  const items = [];
+  const items = [], d0 = new Date(), today = `${d0.getFullYear()}-${String(d0.getMonth() + 1).padStart(2, "0")}-${String(d0.getDate()).padStart(2, "0")}`;
+  const now = SCHEDULE.find(s => s.date === today), next = SCHEDULE.find(s => s.date > today), pick = now || next;
+  const acts = s => s.ready ? `<div class="acts"><a class="btn primary" href="lessons/${s.id}/index.html?lang=${lang}">${rb(U.ui.read)}</a><a class="btn" href="lessons/${s.id}/slides.html?lang=${lang}">${rb(U.ui.slides)}</a></div>` : `<div class="d">${rb(U.ui.soon)}</div>`;
+  document.getElementById("feature").innerHTML = pick ? `<div class="feature"><div class="k"><b>${rb(now ? U.ui.today : U.ui.next)}</b>${rb(fill(U.ui.cls, { k: pick.n }))} · ${esc(fmtDate(pick.date, locale(lang)))}</div><div class="t">${rb(U.sessions[SCHEDULE.indexOf(pick)])}</div>${acts(pick)}</div>` : "";
   SCHEDULE.forEach((s, j) => {
     if (s.breakBefore) items.push(`<li class="brk"><span class="dot"></span><div class="st">${rb(U.ui.winterBreak)}</div></li>`);
     const open = s.ready;
     const d = fmtDate(s.date, locale(lang));
     const acts = open ? `<div class="acts"><a class="btn primary" href="lessons/${s.id}/index.html?lang=${lang}">${rb(U.ui.read)}</a><a class="btn" href="lessons/${s.id}/slides.html?lang=${lang}">${rb(U.ui.slides)}</a></div>` : `<div class="d">${rb(U.ui.soon)}</div>`;
-    items.push(`<li class="${open ? "open" : ""}"><span class="dot">${s.n}</span><div class="st"><div class="d">${rb(fill(U.ui.cls, { k: s.n }))} · ${esc(d)}</div><div class="t">${rb(U.sessions[j])}</div>${acts}</div></li>`);
+    const tag = s === now ? U.ui.today : s === next && !now ? U.ui.next : "";
+    items.push(`<li class="${open ? "open" : ""} ${s === pick ? "now" : ""}"><span class="dot">${s.n}</span><div class="st"><div class="d">${rb(fill(U.ui.cls, { k: s.n }))} · ${esc(d)}${tag ? `<span class="badge">${rb(tag)}</span>` : ""}</div><div class="t">${rb(U.sessions[j])}</div>${acts}</div></li>`);
   });
   document.getElementById("route").innerHTML = items.join("");
 }
