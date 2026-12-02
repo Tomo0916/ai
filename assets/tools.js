@@ -344,10 +344,10 @@ window.Tools = (function () {
       if (n < target) lo = n + 1; else hi = n - 1;
       draw(rb(fill(n < target ? u.srUp : u.srDown, { n })));
     };
-    const auto = pick => { reset(); timer = setInterval(() => { if (done) return stop(); guess(pick()); }, 450); };
+    const auto = (pick, ms) => { reset(); timer = setInterval(() => { if (done) return stop(); guess(pick()); }, ms); };
     cells.forEach(b => b.addEventListener("click", () => { stop(); guess(+b.dataset.n); }));
-    el.querySelector(".o-lin").addEventListener("click", () => auto(() => lo));
-    el.querySelector(".o-bin").addEventListener("click", () => auto(() => Math.floor((lo + hi) / 2)));
+    el.querySelector(".o-lin").addEventListener("click", () => auto(() => lo, 70));
+    el.querySelector(".o-bin").addEventListener("click", () => auto(() => Math.floor((lo + hi) / 2), 650));
     el.querySelector(".o-new").addEventListener("click", reset);
     reset();
   }
@@ -360,16 +360,20 @@ window.Tools = (function () {
       <label class="langsel" style="margin-bottom:10px">${rb(u.soAlgo)} <select class="o-algo"><option value="bubble">${esc(AI.plain(u.soBubble))}</option><option value="select">${esc(AI.plain(u.soSelect))}</option></select></label>
       <div class="bars" aria-hidden="true"></div>
       <div class="readout"><span>${rb(u.soCmp)}: <b class="o-cmp">0</b></span><span>${rb(u.soSwap)}: <b class="o-swp">0</b></span><span class="o-msg okmsg" aria-live="polite"></span></div>
-      <div class="challenge"><button type="button" class="btn o-step">${rb(u.soStep)}</button><button type="button" class="btn primary o-auto">${rb(u.soAuto)}</button><button type="button" class="btn o-mix">${rb(u.soShuffle)}</button></div>
+      <div class="challenge"><button type="button" class="btn o-step">${rb(u.soStep)}</button><button type="button" class="btn primary o-auto">${rb(u.soAuto)}</button><button type="button" class="btn o-mix">${rb(u.soShuffle)}</button><button type="button" class="btn o-near">${rb(u.soNearly)}</button></div>
       <p class="note">${rb(u.soNote)}</p>`;
     const bars = el.querySelector(".bars"), algo = el.querySelector(".o-algo"), autoB = el.querySelector(".o-auto");
     // the whole run as a list of steps: [kind, i, j, array after]
     const plan = (src, how) => {
       const x = src.slice(), out = [];
       if (how === "bubble") {
-        for (let e = x.length - 1; e > 0; e--) for (let i = 0; i < e; i++) {
-          out.push(["c", i, i + 1, x.slice()]);
-          if (x[i] > x[i + 1]) { [x[i], x[i + 1]] = [x[i + 1], x[i]]; out.push(["s", i, i + 1, x.slice()]); }
+        for (let e = x.length - 1; e > 0; e--) {
+          let swapped = false;
+          for (let i = 0; i < e; i++) {
+            out.push(["c", i, i + 1, x.slice()]);
+            if (x[i] > x[i + 1]) { [x[i], x[i + 1]] = [x[i + 1], x[i]]; swapped = true; out.push(["s", i, i + 1, x.slice()]); }
+          }
+          if (!swapped) break;   // nothing moved: already in order, stop early
         }
       } else {
         for (let i = 0; i < x.length - 1; i++) {
@@ -388,9 +392,10 @@ window.Tools = (function () {
       el.querySelector(".o-step").disabled = k >= steps.length;
     };
     const stop = () => { if (timer) { clearInterval(timer); timer = null; } autoB.innerHTML = rb(u.soAuto); };
-    const start = (fresh) => {
+    const start = (fresh, near) => {
       stop();
       if (fresh || !a) { a = []; while (a.length < N) { const v = 1 + Math.floor(Math.random() * 30); if (!a.includes(v)) a.push(v); } }
+      if (near) { a.sort((p, q) => p - q); const i = Math.floor(Math.random() * (N - 1)); [a[i], a[i + 1]] = [a[i + 1], a[i]]; }
       if (a.orig) a = a.orig.slice();
       const orig = a.slice(); steps = plan(a, algo.value); k = 0; cmp = 0; swp = 0; a.orig = orig; draw();
     };
@@ -404,8 +409,34 @@ window.Tools = (function () {
     el.querySelector(".o-step").addEventListener("click", () => { stop(); step(); });
     autoB.addEventListener("click", () => { if (timer) return stop(); if (k >= steps.length) start(false); timer = setInterval(step, 260); autoB.innerHTML = rb(u.soStop); });
     el.querySelector(".o-mix").addEventListener("click", () => { a = null; start(true); });
+    el.querySelector(".o-near").addEventListener("click", () => { a = null; start(true, true); });
     algo.addEventListener("change", () => start(false));
     start(true);
+  }
+
+  /* ---------- flowchart: the number game as sequence, selection and repetition ---------- */
+  function flow(el, u) {
+    const box = (k, t, extra = "") => `<div class="fn ${k}" ${extra}>${rb(t)}</div>`;
+    el.innerHTML = `<h3>${rb(u.flTitle)}</h3><p class="help">${rb(u.flHelp)}</p>
+      <div class="flkeys">${["seq", "br", "loop"].map(k => `<button type="button" class="chip fk-${k}" data-k="${k}" aria-pressed="false">${rb(u["fl_" + k])}</button>`).join("")}</div>
+      <div class="flow">
+        ${box("term", u.flStart)}<i class="fa"></i>
+        ${box("seq", u.flSet)}<i class="fa"></i>
+        <div class="floop"><span class="fl-lab">↺ ${rb(u.fl_loop)}</span>
+          ${box("seq", u.flAsk)}<i class="fa"></i>
+          <div class="frow">${box("br", u.flHit)}<span class="fy">${rb(u.flYes)} →</span>${box("term", u.flEnd)}</div>
+          <i class="fa"><b>${rb(u.flNo)}</b></i>
+          ${box("br", u.flBig)}<i class="fa"></i>
+          <div class="fsplit"><div>${rb(u.flYes)}${box("seq", u.flRight)}</div><div>${rb(u.flNo)}${box("seq", u.flLeft)}</div></div>
+          <i class="fa up"></i>
+        </div>
+      </div>`;
+    const fl = el.querySelector(".flow");
+    el.querySelectorAll(".flkeys button").forEach(b => b.addEventListener("click", () => {
+      const on = b.getAttribute("aria-pressed") !== "true";
+      el.querySelectorAll(".flkeys button").forEach(x => x.setAttribute("aria-pressed", "false"));
+      b.setAttribute("aria-pressed", on); fl.dataset.k = on ? b.dataset.k : "";
+    }));
   }
 
   /* ---------- the big picture of AI: rings inside rings ---------- */
@@ -428,7 +459,7 @@ window.Tools = (function () {
     draw();
   }
 
-  const all = { binary, text, pixel, color, wave, enc, moji, photo, card, odds, search, sort, nest };
+  const all = { binary, text, pixel, color, wave, enc, moji, photo, card, odds, search, sort, nest, flow };
   function mount(root, u) { root.querySelectorAll("[data-tool]").forEach(el => { const t = all[el.dataset.tool]; if (t) { el.classList.add("tool"); t(el, u); } }); }
   return { mount };
 })();

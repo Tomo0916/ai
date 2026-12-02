@@ -161,3 +161,26 @@ html{scroll-padding-top:16px}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 .toolbox .srgrid button{min-height:30px;font-size:13px}.toolbox .bars{height:150px}.toolbox .nest .rn{font-size:14px}
 .toolbox .tool>h3,.toolbox .tool>.help,.toolbox .tool>p.note{display:none}.toolbox .srgrid button{min-height:27px}.toolbox .readout{margin-top:8px}.toolbox .readout b{font-size:26px}
+/* flowchart */
+.flkeys{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.flkeys .chip{font-size:15px}
+.flkeys .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.flow{display:flex;flex-direction:column;align-items:center;gap:0;background:var(--card);border-radius:12px;padding:16px 12px}
+.fn{border:2px solid var(--line);border-radius:8px;padding:6px 14px;text-align:center;font-size:15px;line-height:1.4;background:var(--card);max-width:100%}
+.fn.term{border-radius:999px}
+.fn.br{border-style:solid;transform:none;border-color:#2a7de1;border-radius:4px;position:relative}
+.fn.br::before{content:"◆ ";color:#2a7de1;font-size:12px}
+.fa{display:block;width:2px;height:20px;background:var(--line);position:relative;font-style:normal}
+.fa::after{content:"";position:absolute;left:-5px;bottom:-2px;border:6px solid transparent;border-top-color:var(--line);border-bottom:0}
+.fa b{position:absolute;left:10px;top:0;font-size:13px;white-space:nowrap;color:var(--sub);font-weight:600}
+.fa.up::after{display:none}
+.floop{position:relative;display:flex;flex-direction:column;align-items:center;border:2px dashed var(--acc);border-radius:14px;padding:26px 14px 12px;margin-top:2px;max-width:100%}
+.fl-lab{position:absolute;left:12px;top:4px;font-size:13px;font-weight:700;color:var(--acctext)}
+.frow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center}
+.fy{font-size:13px;color:var(--sub);font-weight:600}
+.fsplit{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:center;font-size:13px;color:var(--sub);font-weight:600}
+.fsplit .fn{margin-top:4px;color:var(--ink);font-weight:400}
+.flow[data-k=seq] .fn.seq,.flow[data-k=br] .fn.br{background:var(--accsoft);border-color:var(--acc);box-shadow:0 0 0 3px var(--accsoft)}
+.flow[data-k=loop] .floop{background:var(--accsoft)}
+.toolbox .flow{padding:8px}.toolbox .fn{font-size:14px;padding:4px 10px}.toolbox .fa{height:14px}
+.toolbox .fa{height:20px}.toolbox .fa b{font-size:12px}

@@ -13,6 +13,9 @@
 "An algorithm is a set of steps for solving a problem. A curry recipe and directions to the station are algorithms too.",
 "Computers do not think and act on their own. They carry out the steps that people decide, very fast and without mistakes.",
 "Any procedure can be written with three building blocks: \"sequence\" (go step by step from the top), \"selection\" (take a different path depending on a condition: if…) and \"repetition\" (do the same thing again and again)."
+],
+"tool": [
+"flow"
 ]
 },
 {
@@ -150,6 +153,28 @@
 ],
 "a": 1,
 "e": "Generative AI creates new things such as text and images."
+},
+{
+"q": "Guessing a number from 1 to 1000 with binary search, what is the most tries you need?",
+"o": [
+"10",
+"100",
+"500",
+"1000"
+],
+"a": 0,
+"e": "1000→500→250→125→63→32→16→8→4→2→1: ten halvings narrow it down to one."
+},
+{
+"q": "If the amount of data doubles, how many more tries does binary search need?",
+"o": [
+"At most one more",
+"Twice as many",
+"Four times as many",
+"Half as many"
+],
+"a": 0,
+"e": "The first try cuts the data in half, so only one more try is needed. That is why binary search is so strong with big data."
 }
 ],
 "next": "9 December (Lesson 8): How machine learning works: finding patterns from examples",
@@ -188,7 +213,8 @@
 "Recipes and directions are algorithms",
 "Computers follow people's steps fast and exactly",
 "Steps = sequence, selection, repetition"
-]
+],
+"tool": "flow"
 },
 {
 "t": "Guess the number",
@@ -247,7 +273,8 @@
 "Name three AIs around you",
 "Do they recognise, predict or create?",
 "Do they follow rules or learn from data?"
-]
+],
+"note": "Example answers: face recognition (recognise, learns from data) / weather forecast (predict) / ChatGPT (create) / an air conditioner that stops at 28 °C (follows a rule)"
 },
 {
 "t": "Summary",

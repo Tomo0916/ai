@@ -13,6 +13,9 @@
 "Un algorithme est une suite d'étapes pour résoudre un problème. Une recette de curry ou un itinéraire jusqu'à la gare sont aussi des algorithmes.",
 "Un ordinateur ne réfléchit pas tout seul. Il exécute les étapes décidées par des personnes, très vite et sans se tromper.",
 "Toute procédure s'écrit avec trois briques : la « séquence » (avancer dans l'ordre), le « choix » (le chemin change selon une condition : si…) et la « répétition » (refaire la même chose plusieurs fois)."
+],
+"tool": [
+"flow"
 ]
 },
 {
@@ -150,6 +153,28 @@
 ],
 "a": 1,
 "e": "L'IA générative crée des choses nouvelles comme des textes et des images."
+},
+{
+"q": "Pour deviner un nombre entre 1 et 1000 par recherche dichotomique, combien d'essais au maximum ?",
+"o": [
+"10",
+"100",
+"500",
+"1000"
+],
+"a": 0,
+"e": "1000→500→250→125→63→32→16→8→4→2→1 : dix divisions par deux suffisent."
+},
+{
+"q": "Si la quantité de données double, combien d'essais en plus faut-il à la recherche dichotomique ?",
+"o": [
+"Au plus un de plus",
+"Deux fois plus",
+"Quatre fois plus",
+"Deux fois moins"
+],
+"a": 0,
+"e": "Le premier essai coupe les données en deux, donc il ne faut qu'un essai de plus. C'est pourquoi la recherche dichotomique est si efficace avec beaucoup de données."
 }
 ],
 "next": "9 décembre (cours 8) : comment fonctionne l'apprentissage automatique : trouver des régularités à partir d'exemples",
@@ -188,7 +213,8 @@
 "Recettes et itinéraires sont des algorithmes",
 "L'ordinateur suit les étapes des personnes, vite et sans erreur",
 "Étapes = séquence, choix, répétition"
-]
+],
+"tool": "flow"
 },
 {
 "t": "Devine le nombre",
@@ -247,7 +273,8 @@
 "Cite trois IA autour de toi",
 "Reconnaissent-elles, prévoient-elles ou créent-elles ?",
 "Suivent-elles des règles ou apprennent-elles des données ?"
-]
+],
+"note": "Exemples de réponses : reconnaissance faciale (reconnaître, apprend des données) / météo (prévoir) / ChatGPT (créer) / un climatiseur qui s'arrête à 28 °C (suit une règle)"
 },
 {
 "t": "Résumé",

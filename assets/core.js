@@ -87,14 +87,18 @@ window.AI = (function () {
     secs.forEach(h => tocObs.observe(h.parentNode));
   }
   /* Colours: auto (follow the device) → light → dark. Kept in this browser. */
-  const TKEY = "ai-class-theme", ICON = { auto: "◐", light: "☀", dark: "☾" }, NEXT = { auto: "light", light: "dark", dark: "auto" };
+  const svg = d => `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">${d}</svg>`;
+  const TKEY = "ai-class-theme", ICON = {
+    auto: svg('<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/>'),
+    light: svg('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'),
+    dark: svg('<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>') }, NEXT = { auto: "light", light: "dark", dark: "auto" };
   let themeLabel = "Colours";
   function getTheme() { try { const t = localStorage.getItem(TKEY); return ICON[t] ? t : "auto"; } catch (e) { return "auto"; } }
   function setTheme(t) {
     const r = document.documentElement;
     if (t === "auto") r.removeAttribute("data-theme"); else r.setAttribute("data-theme", t);
     try { localStorage.setItem(TKEY, t); } catch (e) {}
-    document.querySelectorAll(".themebtn").forEach(b => { b.textContent = ICON[t]; b.title = themeLabel; b.setAttribute("aria-label", themeLabel); b.dataset.mode = t; });
+    document.querySelectorAll(".themebtn").forEach(b => { b.innerHTML = ICON[t]; b.title = themeLabel; b.setAttribute("aria-label", themeLabel); b.dataset.mode = t; });
   }
   setTheme(getTheme());
   function addThemeButtons() {

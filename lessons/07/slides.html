@@ -29,6 +29,7 @@ body{display:flex;flex-direction:column;overflow:hidden}
 .toolbox{overflow:auto;min-height:0}
 .toolbox .tool{margin:0;font-size:18px}
 .toolbox .tool h3{font-size:22px}
+.snote{margin-top:auto;font-size:20px;line-height:1.5;color:var(--sub);border-top:1px solid var(--rule);padding-top:14px;filter:blur(7px);cursor:pointer;transition:filter .2s;user-select:none}.snote.open{filter:none;user-select:auto}
 .big{font-size:44px;font-weight:700;color:var(--acc);margin-top:18px}
 .pip{height:6px;background:var(--rule);border-radius:3px;margin:0 14px 10px;overflow:hidden}
 .pip i{display:block;height:100%;background:var(--acc);width:0}
@@ -70,7 +71,7 @@ function show() {
     stage.innerHTML = `<h2>${rb(x.t)}</h2><div class="twocol"><div>${li(x.b || [])}</div><div class="toolbox"><div data-tool="${x.tool}"></div></div></div>`;
     Tools.mount(stage, u);
   } else {
-    stage.innerHTML = `<h2>${rb(x.t)}</h2>${li(x.b || [])}${x.big ? `<div class="big">${rb(x.big)}</div>` : ""}`;
+    stage.innerHTML = `<h2>${rb(x.t)}</h2>${li(x.b || [])}${x.big ? `<div class="big">${rb(x.big)}</div>` : ""}${x.note ? `<p class="snote" tabindex="0" role="button">${rb(x.note)}</p>` : ""}`;
   }
   document.getElementById("count").textContent = `${i + 1} / ${S.length}`;
   document.getElementById("pip").style.width = ((i + 1) / S.length * 100) + "%";
@@ -92,6 +93,8 @@ const fsBtn = document.getElementById("fs");
 const toggleFs = () => { const d = document; if (d.fullscreenElement) d.exitFullscreen && d.exitFullscreen(); else d.documentElement.requestFullscreen && d.documentElement.requestFullscreen().catch(() => {}); };
 fsBtn.onclick = toggleFs;
 if (!document.documentElement.requestFullscreen) fsBtn.hidden = true;
+stage.addEventListener("click", e => { const n = e.target.closest(".snote"); if (n) n.classList.toggle("open"); });
+stage.addEventListener("keydown", e => { const n = e.target.closest(".snote"); if (n && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); n.classList.toggle("open"); } });
 document.getElementById("prev").onclick = () => go(-1);
 document.getElementById("next").onclick = () => go(1);
 document.addEventListener("keydown", e => {

@@ -13,6 +13,9 @@
 "Algoritma adalah langkah-langkah untuk menyelesaikan masalah. Resep kari dan petunjuk jalan ke stasiun juga termasuk algoritma.",
 "Komputer tidak berpikir dan bergerak sendiri. Komputer menjalankan langkah yang ditentukan manusia, dengan sangat cepat dan tanpa salah.",
 "Semua prosedur bisa ditulis dengan tiga bagian: \"urutan\" (maju dari atas ke bawah), \"percabangan\" (jalan berbeda tergantung syarat: jika…), dan \"perulangan\" (melakukan hal yang sama berkali-kali)."
+],
+"tool": [
+"flow"
 ]
 },
 {
@@ -150,6 +153,28 @@
 ],
 "a": 1,
 "e": "AI generatif membuat hal baru seperti teks dan gambar."
+},
+{
+"q": "Menebak angka 1–1000 dengan pencarian biner, paling banyak berapa kali?",
+"o": [
+"10",
+"100",
+"500",
+"1000"
+],
+"a": 0,
+"e": "1000→500→250→125→63→32→16→8→4→2→1: dibagi dua 10 kali sudah tinggal satu."
+},
+{
+"q": "Jika jumlah data menjadi dua kali lipat, pencarian biner butuh berapa kali lagi?",
+"o": [
+"Paling banyak satu kali lagi",
+"Dua kali lipat",
+"Empat kali lipat",
+"Setengahnya"
+],
+"a": 0,
+"e": "Percobaan pertama langsung membagi data menjadi dua, jadi hanya perlu satu kali lagi. Karena itu pencarian biner kuat untuk data besar."
 }
 ],
 "next": "9 Desember (pertemuan 8): Cara kerja pembelajaran mesin: menemukan pola dari contoh",
@@ -188,7 +213,8 @@
 "Resep dan petunjuk jalan juga algoritma",
 "Komputer menjalankan langkah manusia dengan cepat dan tepat",
 "Langkah = urutan, percabangan, perulangan"
-]
+],
+"tool": "flow"
 },
 {
 "t": "Tebak angka",
@@ -247,7 +273,8 @@
 "Sebutkan tiga AI di sekitarmu",
 "Mengenali, memprediksi, atau membuat?",
 "Mengikuti aturan atau belajar dari data?"
-]
+],
+"note": "Contoh jawaban: pengenalan wajah (mengenali, belajar dari data) / prakiraan cuaca (memprediksi) / ChatGPT (membuat) / AC yang berhenti di 28 °C (mengikuti aturan)"
 },
 {
 "t": "Ringkasan",

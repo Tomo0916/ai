@@ -13,6 +13,9 @@
 "Thuật toán là các bước để giải một bài toán. Công thức nấu cà ri hay chỉ đường đến nhà ga cũng là thuật toán.",
 "Máy tính không tự suy nghĩ và hành động. Máy tính thực hiện các bước do con người quyết định, rất nhanh và không sai.",
 "Mọi quy trình đều viết được bằng ba phần: \"tuần tự\" (đi lần lượt từ trên xuống), \"rẽ nhánh\" (đường đi thay đổi theo điều kiện: nếu…) và \"lặp\" (làm lại cùng một việc nhiều lần)."
+],
+"tool": [
+"flow"
 ]
 },
 {
@@ -150,6 +153,28 @@
 ],
 "a": 1,
 "e": "AI tạo sinh tạo ra cái mới như văn bản và hình ảnh."
+},
+{
+"q": "Đoán số 1–1000 bằng tìm kiếm nhị phân, tối đa cần mấy lần?",
+"o": [
+"10",
+"100",
+"500",
+"1000"
+],
+"a": 0,
+"e": "1000→500→250→125→63→32→16→8→4→2→1: chia đôi 10 lần là còn một số."
+},
+{
+"q": "Nếu dữ liệu tăng gấp đôi, tìm kiếm nhị phân cần thêm mấy lần?",
+"o": [
+"Tối đa thêm một lần",
+"Gấp đôi",
+"Gấp bốn",
+"Một nửa"
+],
+"a": 0,
+"e": "Lần đầu tiên đã chia đôi dữ liệu, nên chỉ cần thêm một lần. Vì vậy tìm kiếm nhị phân rất mạnh với dữ liệu lớn."
 }
 ],
 "next": "Ngày 9/12 (buổi 8): Học máy hoạt động thế nào: tìm quy luật từ ví dụ",
@@ -188,7 +213,8 @@
 "Công thức nấu ăn, chỉ đường cũng là thuật toán",
 "Máy tính làm theo các bước của con người, nhanh và chính xác",
 "Các bước = tuần tự, rẽ nhánh, lặp"
-]
+],
+"tool": "flow"
 },
 {
 "t": "Đoán số",
@@ -247,7 +273,8 @@
 "Kể ba AI quanh bạn",
 "Chúng nhận biết, dự đoán hay tạo ra?",
 "Chúng theo quy tắc hay học từ dữ liệu?"
-]
+],
+"note": "Ví dụ đáp án: nhận diện khuôn mặt (nhận biết, học từ dữ liệu) / dự báo thời tiết (dự đoán) / ChatGPT (tạo ra) / máy lạnh tự tắt ở 28 °C (theo quy tắc)"
 },
 {
 "t": "Tóm tắt",
