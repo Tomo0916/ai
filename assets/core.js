@@ -107,11 +107,12 @@ window.AI = (function () {
   const BKEY = "ai-class-board", POS = ["none", "left", "right", "both"], WID = ["s", "m", "l", "c"];
   const clampW = v => Math.min(48, Math.max(6, Math.round(v * 10) / 10));   // custom width, in % of the window
   let ui = {};
-  function getBoard() { try { const b = JSON.parse(localStorage.getItem(BKEY) || "{}"); return { pos: POS.includes(b.pos) ? b.pos : "none", w: WID.includes(b.w) ? b.w : "m", cw: clampW(+b.cw || 25) }; } catch (e) { return { pos: "none", w: "m", cw: 25 }; } }
+  function getBoard() { try { const b = JSON.parse(localStorage.getItem(BKEY) || "{}"); return { pos: POS.includes(b.pos) ? b.pos : "none", w: WID.includes(b.w) ? b.w : "m", cl: clampW(+b.cl || +b.cw || 25), cr: clampW(+b.cr || +b.cw || 25) }; } catch (e) { return { pos: "none", w: "m", cl: 25, cr: 25 }; } }
+  const PRESET = { s: 15, m: 25, l: 35 };
   function setBoard(b) {
     const r = document.documentElement;
     if (b.pos === "none") { r.removeAttribute("data-board"); r.removeAttribute("data-board-w"); } else { r.setAttribute("data-board", b.pos); r.setAttribute("data-board-w", b.w); }
-    if (b.pos !== "none" && b.w === "c") r.style.setProperty("--bw", b.cw + "vw"); else r.style.removeProperty("--bw");
+    if (b.pos !== "none" && b.w === "c") { r.style.setProperty("--bwl", b.cl + "vw"); r.style.setProperty("--bwr", b.cr + "vw"); } else { r.style.removeProperty("--bwl"); r.style.removeProperty("--bwr"); }
     try { localStorage.setItem(BKEY, JSON.stringify(b)); } catch (e) {}
     placeHandles(b);
     drawBoardMenus();
@@ -145,17 +146,19 @@ window.AI = (function () {
           let raf = 0;
           const move = ev => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => {
             const px = side === "left" ? ev.clientX : window.innerWidth - ev.clientX, x = getBoard();
-            x.w = "c"; x.cw = clampW(px / window.innerWidth * 100); setBoard(x);
+            if (x.w !== "c") { x.cl = x.cr = PRESET[x.w]; x.w = "c"; }   // the other side keeps its width
+            x[side === "left" ? "cl" : "cr"] = clampW(px / window.innerWidth * 100); setBoard(x);
           }); };
           const up = () => { h.removeEventListener("pointermove", move); h.removeEventListener("pointerup", up); h.removeEventListener("pointercancel", up); document.documentElement.classList.remove("board-dragging"); drawBoardMenus(); };
           h.addEventListener("pointermove", move); h.addEventListener("pointerup", up); h.addEventListener("pointercancel", up);
         });
-        h.addEventListener("dblclick", () => { const x = getBoard(); x.w = "m"; setBoard(x); });
+        h.addEventListener("dblclick", () => { const x = getBoard(); if (x.w !== "c") { x.cl = x.cr = PRESET[x.w]; x.w = "c"; } x[side === "left" ? "cl" : "cr"] = 25; if (x.cl === 25 && x.cr === 25) x.w = "m"; setBoard(x); });
         h.addEventListener("keydown", e => {
           if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
-          e.preventDefault(); const x = getBoard(), cur = x.w === "c" ? x.cw : { s: 15, m: 25, l: 35 }[x.w];
+          e.preventDefault(); const x = getBoard(), k = side === "left" ? "cl" : "cr";
+          if (x.w !== "c") { x.cl = x.cr = PRESET[x.w]; x.w = "c"; }
           const grow = (e.key === "ArrowRight") === (side === "left");
-          x.w = "c"; x.cw = clampW(cur + (grow ? 1 : -1)); setBoard(x);
+          x[k] = clampW(x[k] + (grow ? 1 : -1)); setBoard(x);
         });
         document.body.appendChild(h); return h;
       });

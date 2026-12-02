@@ -205,15 +205,15 @@ html{scroll-padding-top:16px}
 /* 板書スペース: empty space at the left, right or both sides for writing on the board beside the projected page.
    Layout rules above use container queries on <body>, so the page re-flows to the narrower width. */
 body{container-type:inline-size}
-html[data-board]{--bw:25vw}
-html[data-board-w="s"]{--bw:15vw}
-html[data-board-w="l"]{--bw:35vw}
-html[data-board=left] body{padding-left:var(--bw)}
-html[data-board=right] body{padding-right:var(--bw)}
-html[data-board=both] body{padding-left:var(--bw);padding-right:var(--bw)}
+html[data-board]{--bw:25vw;--bwl:var(--bw);--bwr:var(--bw)}
+html[data-board-w="s"]{--bw:15vw;--bwl:15vw;--bwr:15vw}
+html[data-board-w="l"]{--bw:35vw;--bwl:35vw;--bwr:35vw}
+html[data-board=left] body{padding-left:var(--bwl)}
+html[data-board=right] body{padding-right:var(--bwr)}
+html[data-board=both] body{padding-left:var(--bwl);padding-right:var(--bwr)}
 html[data-board=left] body::before,html[data-board=both] body::before,html[data-board=right] body::after,html[data-board=both] body::after{content:"";position:fixed;top:0;bottom:0;width:0;border-left:2px dashed var(--rule);pointer-events:none;z-index:5}
-html[data-board=left] body::before,html[data-board=both] body::before{left:var(--bw)}
-html[data-board=right] body::after,html[data-board=both] body::after{right:var(--bw)}
+html[data-board=left] body::before,html[data-board=both] body::before{left:var(--bwl)}
+html[data-board=right] body::after,html[data-board=both] body::after{right:var(--bwr)}
 .boardmenu{position:relative}
 .boardmenu>summary{list-style:none;width:44px;padding:0;justify-content:center}
 .boardmenu>summary::-webkit-details-marker{display:none}
@@ -229,8 +229,8 @@ html[data-board=right] body::after,html[data-board=both] body::after{right:var(-
 /* the dashed line can be dragged */
 .board-handle{position:fixed;top:0;bottom:0;width:18px;margin-left:-9px;z-index:40;cursor:col-resize;touch-action:none;display:flex;align-items:center;justify-content:center}
 .board-handle[hidden]{display:none}
-.board-handle.left{left:var(--bw)}
-.board-handle.right{left:auto;right:var(--bw);margin-left:0;margin-right:-9px}
+.board-handle.left{left:var(--bwl)}
+.board-handle.right{left:auto;right:var(--bwr);margin-left:0;margin-right:-9px}
 .board-handle i{display:block;width:8px;height:56px;border-radius:4px;background:var(--card);border:1px solid var(--rule);box-shadow:0 1px 4px rgba(0,0,0,.15);position:relative}
 .board-handle i::before{content:"";position:absolute;left:2px;right:2px;top:20px;bottom:20px;border-top:2px solid var(--sub);border-bottom:2px solid var(--sub)}
 .board-handle:hover i,.board-handle:focus-visible i,.board-dragging .board-handle i{background:var(--acc);border-color:var(--acc)}
