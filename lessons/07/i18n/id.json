@@ -41,6 +41,17 @@
 ]
 },
 {
+"h": "Lab algoritma",
+"p": [
+"Coba sepuluh algoritma untuk mencari, mengurutkan, dan menghitung. Ketik angkamu sendiri, simulasinya berjalan dengan angka itu.",
+"Kode di kanan adalah \"cara menghitung\" algoritma itu, ditulis dalam Python. Saat dijalankan langkah demi langkah, baris yang sedang berjalan menyala. Pakai angka yang sama dengan cara berbeda dan bandingkan jumlah perbandingannya."
+],
+"tool": [
+"lab"
+],
+"wide": true
+},
+{
 "h": "Menulis aturan, atau belajar dari data?",
 "p": [
 "Misalnya kita membuat program yang mengenali email spam. Cara pertama: manusia menulis aturan, misalnya \"jika ada kata 'pemenang', itu spam\".",
@@ -241,6 +252,12 @@
 "Bandingkan jumlah perbandingan dan pertukaran"
 ],
 "tool": "sort"
+},
+{
+"t": "Lab algoritma",
+"b": [],
+"tool": "lab",
+"wide": true
 },
 {
 "t": "Tulis aturan? Belajar dari data?",

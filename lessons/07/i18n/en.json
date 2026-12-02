@@ -41,6 +41,17 @@
 ]
 },
 {
+"h": "Algorithm lab",
+"p": [
+"Try ten algorithms for searching, sorting and calculating. Type your own numbers and the simulation runs on them.",
+"The code on the right is the algorithm's \"way of calculating\", written in Python. As you step through, the line being run lights up. Use the same numbers with different methods and compare how many comparisons they need."
+],
+"tool": [
+"lab"
+],
+"wide": true
+},
+{
 "h": "Write the rules, or learn from data?",
 "p": [
 "Suppose we make a program that spots spam e-mail. The first way is for people to write rules, for example: \"if it contains the word 'winner', it is spam\".",
@@ -241,6 +252,12 @@
 "Compare the comparisons and swaps"
 ],
 "tool": "sort"
+},
+{
+"t": "Algorithm lab",
+"b": [],
+"tool": "lab",
+"wide": true
 },
 {
 "t": "Write rules? Learn from data?",

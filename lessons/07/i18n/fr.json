@@ -41,6 +41,17 @@
 ]
 },
 {
+"h": "Laboratoire d'algorithmes",
+"p": [
+"Essaie dix algorithmes pour chercher, trier et calculer. Tape tes propres nombres : la simulation se fait avec eux.",
+"Le code à droite est la « méthode de calcul » de l'algorithme, écrite en Python. Pas à pas, la ligne exécutée s'allume. Garde les mêmes nombres, change de méthode et compare le nombre de comparaisons."
+],
+"tool": [
+"lab"
+],
+"wide": true
+},
+{
 "h": "Écrire les règles, ou apprendre des données ?",
 "p": [
 "Imaginons un programme qui repère les courriels indésirables (spam). Première façon : des personnes écrivent des règles, par exemple « s'il contient le mot \"gagnant\", c'est du spam ».",
@@ -241,6 +252,12 @@
 "Comparer les comparaisons et les échanges"
 ],
 "tool": "sort"
+},
+{
+"t": "Laboratoire d'algorithmes",
+"b": [],
+"tool": "lab",
+"wide": true
 },
 {
 "t": "Écrire des règles ? Apprendre des données ?",

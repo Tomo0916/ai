@@ -41,6 +41,17 @@
 ]
 },
 {
+"h": "Phòng thí nghiệm thuật toán",
+"p": [
+"Hãy chạy thử mười thuật toán để tìm kiếm, sắp xếp và tính toán. Nhập số tùy ý, mô phỏng sẽ chạy với chính các số đó.",
+"Đoạn mã bên phải là \"cách tính\" của thuật toán, viết bằng Python. Khi chạy từng bước, dòng đang thực hiện sẽ sáng lên. Giữ nguyên các số, đổi cách làm và so sánh số lần so sánh."
+],
+"tool": [
+"lab"
+],
+"wide": true
+},
+{
 "h": "Viết quy tắc, hay học từ dữ liệu?",
 "p": [
 "Giả sử làm chương trình nhận ra thư rác. Cách thứ nhất: con người viết quy tắc, ví dụ \"nếu có chữ 'trúng thưởng' thì là thư rác\".",
@@ -241,6 +252,12 @@
 "So sánh số lần so sánh và đổi chỗ"
 ],
 "tool": "sort"
+},
+{
+"t": "Phòng thí nghiệm thuật toán",
+"b": [],
+"tool": "lab",
+"wide": true
 },
 {
 "t": "Viết quy tắc? Học từ dữ liệu?",

@@ -67,6 +67,9 @@ function show() {
   stage.className = "stage" + (x.kind === "title" ? " title" : "");
   if (x.kind === "title") {
     stage.innerHTML = `<div class="k">${rb(fill(u.cls, { k: sch.n }))} · ${esc(fmtDate(sch.date, locale(lang)))}</div><h2>${rb(L.title)}</h2><p>${rb(L.sub)}</p>`;
+  } else if (x.tool && x.wide) {
+    stage.innerHTML = `<h2>${rb(x.t)}</h2><div class="toolbox"><div data-tool="${x.tool}"></div></div>`;
+    Tools.mount(stage, u);
   } else if (x.tool) {
     stage.innerHTML = `<h2>${rb(x.t)}</h2><div class="twocol"><div>${li(x.b || [])}</div><div class="toolbox"><div data-tool="${x.tool}"></div></div></div>`;
     Tools.mount(stage, u);
