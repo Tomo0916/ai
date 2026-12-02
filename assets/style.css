@@ -148,14 +148,13 @@ footer{padding:24px 0 40px;font-size:14px;color:var(--sub)}
 .wrap.wide{max-width:1180px}
 .toc{display:none}
 @media(min-width:1100px){
- .lesson-grid{display:grid;grid-template-columns:230px minmax(0,860px);gap:40px;justify-content:center;align-items:start}
+ .lesson-grid{display:grid;grid-template-columns:220px minmax(0,1420px);gap:36px;justify-content:center;align-items:start}
  .toc{display:block;position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto;padding:18px 0 0}
  .toc-h{font-size:13px;font-weight:700;color:var(--sub);margin:0 0 8px}
  .toc ol{list-style:none;margin:0;padding:0;border-left:2px solid var(--rule)}
  .toc li a{display:block;padding:6px 0 6px 14px;margin-left:-2px;border-left:2px solid transparent;font-size:14px;line-height:1.45;color:var(--sub);text-decoration:none}
  .toc li a:hover{color:var(--ink)}
  .toc li a.on{color:var(--ink);font-weight:700;border-left-color:var(--acc)}
- .lesson-grid + footer,.wrap.wide>footer{max-width:1130px;margin:0 auto}
 }
 html{scroll-padding-top:16px}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
@@ -185,3 +184,21 @@ html{scroll-padding-top:16px}
 .toolbox .flow{padding:8px}.toolbox .fn{font-size:14px;padding:4px 10px}.toolbox .fa{height:14px}
 .toolbox .fa{height:20px}.toolbox .fa b{font-size:12px}
 @media(max-width:520px){.frow{flex-wrap:nowrap;gap:4px}.frow .fn{padding:5px 8px;font-size:14px}.fy{white-space:nowrap}}
+
+/* wide screens: use the width — text beside its tool, goals beside the title, quiz in two columns */
+.wrap.wide{max-width:1720px}
+.lhead .goalbox{margin:14px 0 4px}
+.sec-text{max-width:48em}
+.lhead p{margin:8px 0}
+@media(min-width:1280px){
+ .lhead{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:36px;align-items:center;margin-bottom:10px}
+ .lhead .goalbox{margin:0}
+ .card.has-tool{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:40px;align-items:start}
+ .card.has-tool>h2{grid-column:1/-1}
+ .card.has-tool .sec-text{position:sticky;top:20px}
+ .card.has-tool .sec-tools>.tool:first-child{margin-top:0}
+ .qs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:40px}
+ .qs .q:nth-child(2){border-top:0}
+ .tail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin:18px 0}
+ .tail .card{margin:0}
+}

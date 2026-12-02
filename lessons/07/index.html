@@ -32,17 +32,17 @@ async function render() {
   const s = SCHEDULE.find(x => x.id === ID);
   document.title = plain(fill(u.cls, { k: s.n }) + " " + L.title);
   const li = a => a.map(x => `<li>${rb(x)}</li>`).join("");
-  const secs = L.sec.map(x => `<section class="card"><h2>${rb(x.h)}</h2>${x.p.map(p => `<p>${rb(p)}</p>`).join("")}${(x.tool || []).map(t => `<div data-tool="${t}"></div>`).join("")}</section>`).join("");
+  const secs = L.sec.map(x => `<section class="card ${x.tool ? "has-tool" : ""}"><h2>${rb(x.h)}</h2><div class="sec-text">${x.p.map(p => `<p>${rb(p)}</p>`).join("")}</div>${x.tool ? `<div class="sec-tools">${x.tool.map(t => `<div data-tool="${t}"></div>`).join("")}</div>` : ""}</section>`).join("");
   const quiz = L.quiz.map((q, i) => `<div class="q" data-i="${i}"><p>${i + 1}. ${rb(q.q)}</p><div class="opts">${q.o.map((o, j) => `<label><input type="radio" name="q${i}" value="${j}"><span>${rb(o)}</span></label>`).join("")}</div><p class="err" hidden>${rb(u.quizNeed)}</p><div class="fb" hidden></div></div>`).join("");
-  main.innerHTML = `<span class="tag">${rb(fill(u.cls, { k: s.n }))} · ${esc(fmtDate(s.date, locale(lang)))}</span>
+  main.innerHTML = `<header class="lhead"><div><span class="tag">${rb(fill(u.cls, { k: s.n }))} · ${esc(fmtDate(s.date, locale(lang)))}</span>
     <h1>${rb(L.title)}</h1><p class="note" style="font-size:18px;margin-top:0">${rb(L.sub)}</p>
-    <div class="goalbox"><h3>${rb(u.goalH)}</h3><ul class="goal">${li(L.goal)}</ul></div>
-    <p><a class="btn" href="slides.html?lang=${lang}">${rb(u.openSlides)}</a></p>
+    <p><a class="btn" href="slides.html?lang=${lang}">${rb(u.openSlides)}</a></p></div>
+    <div class="goalbox"><h3>${rb(u.goalH)}</h3><ul class="goal">${li(L.goal)}</ul></div></header>
     ${secs}
     <section class="card"><h2>${rb(u.sumH)}</h2><ul class="sum">${li(L.summary)}</ul></section>
-    <section class="card" id="quiz"><h2>${rb(u.quizTitle)}</h2>${quiz}<p class="err" id="qerr" hidden>${rb(u.quizNeedAll)}</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn primary" id="check">${rb(u.quizCheck)}</button><button class="btn" id="retry" hidden>${rb(u.quizRetry)}</button></div><p class="score" id="score" hidden></p></section>
-    <section class="card"><h2>${rb(u.nextH)}</h2><p>${rb(L.next)}</p></section>
-    <section class="card"><h2>${rb(u.moreH)}</h2><ul>${L.more.map(m => `<li><a href="${esc(m[0])}" target="_blank" rel="noopener">${esc(m[1])}</a> — ${rb(m[2])}</li>`).join("")}</ul><p class="note">${rb(u.enNote)}</p></section>`;
+    <section class="card" id="quiz"><h2>${rb(u.quizTitle)}</h2><div class="qs">${quiz}</div><p class="err" id="qerr" hidden>${rb(u.quizNeedAll)}</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn primary" id="check">${rb(u.quizCheck)}</button><button class="btn" id="retry" hidden>${rb(u.quizRetry)}</button></div><p class="score" id="score" hidden></p></section>
+    <div class="tail"><section class="card"><h2>${rb(u.nextH)}</h2><p>${rb(L.next)}</p></section>
+    <section class="card"><h2>${rb(u.moreH)}</h2><ul>${L.more.map(m => `<li><a href="${esc(m[0])}" target="_blank" rel="noopener">${esc(m[1])}</a> — ${rb(m[2])}</li>`).join("")}</ul><p class="note">${rb(u.enNote)}</p></section></div>`;
   Tools.mount(main, u);
   AI.toc(main, document.getElementById("toc"), u.tocH);
   const qs = [...main.querySelectorAll(".q")];
