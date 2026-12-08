@@ -326,3 +326,25 @@ html[data-board=right] body::after,html[data-board=both] body::after{right:var(-
 .sb.hit{border-color:#2a9d3a;background:#2a9d3a;color:#fff}.sb.hit small,.sb.hit em{color:#fff}
 .sb.dim{opacity:.25}
 @container (max-width:520px){.srch-row{grid-template-columns:repeat(5,minmax(0,1fr))}}
+/* lesson 8: machine-learning tools */
+.ml-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.ml-bar>span{font-size:14px;font-weight:700;color:var(--sub)}
+.ml-mode[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ml-plot{position:relative;background:var(--card);border-radius:12px;padding:8px}
+.ml-svg{display:block;width:100%;height:auto;touch-action:none;cursor:crosshair;color:var(--ink)}
+.ml-plot .ax{position:absolute;font-size:12px;color:var(--sub);font-weight:600}
+.ml-plot .ax-x{right:14px;bottom:10px}
+.ml-plot .ax-y{left:14px;top:10px}
+.ml-chk{display:inline-flex;align-items:center;gap:6px;font-size:15px}
+.ml-k{min-height:40px;font:inherit;font-size:16px;padding:0 8px;border-radius:8px;border:1px solid var(--rule);background:var(--card);color:var(--ink)}
+.ml-slide{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:15px}
+.ml-slide input{flex:1;min-width:120px}
+.ml-slide b{min-width:4.5em;font-variant-numeric:tabular-nums}
+.ml-out,.rg-out,.ft-out{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:baseline;font-size:16px}
+.ml-out b,.rg-out b,.ft-out b{font-size:22px}
+.ml-out small{color:var(--sub)}
+.ft-meter{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:12px;align-items:center}
+.ft-spark{width:200px;height:50px;background:var(--card);border-radius:8px}
+@container (max-width:560px){.ft-meter{grid-template-columns:1fr}.ft-spark{width:100%}}
+.toolbox .ml-plot{padding:4px}.toolbox .ml-bar{margin:6px 0}
+.toolbox .ml-svg{max-height:40vh;width:auto;max-width:100%;margin:0 auto}.toolbox .ml-plot .ax{display:none}.toolbox .ml-slide{margin:4px 0}

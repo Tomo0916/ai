@@ -459,7 +459,8 @@ window.Tools = (function () {
     draw();
   }
 
-  const all = { binary, text, pixel, color, wave, enc, moji, photo, card, odds, search, sort, nest, flow, lab: (el, u) => window.Lab && window.Lab.mount(el, u) };
+  const all = { binary, text, pixel, color, wave, enc, moji, photo, card, odds, search, sort, nest, flow, lab: (el, u) => window.Lab && window.Lab.mount(el, u),
+    classify: (el, u) => window.ML && window.ML.classify(el, u), regress: (el, u) => window.ML && window.ML.regress(el, u), fit: (el, u) => window.ML && window.ML.fit(el, u) };
   function mount(root, u) { root.querySelectorAll("[data-tool]").forEach(el => { const t = all[el.dataset.tool]; if (t) { el.classList.add("tool"); t(el, u); } }); }
   return { mount };
 })();
