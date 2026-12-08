@@ -1,0 +1,194 @@
+{
+"title": "How Machine Learning Works",
+"sub": "Finding patterns from examples",
+"goal": [
+"Explain that machine learning learns patterns from examples (data)",
+"Explain what features, labels, a model and a prediction are",
+"Explain the difference between classification and regression, and that learning = making the error smaller"
+],
+"sec": [
+{
+"h": "Show examples instead of rules",
+"p": [
+"Last time we saw that it is hard for people to write every rule for spotting spam. In machine learning, instead of writing rules, we show the computer many examples.",
+"To tell apples from oranges, people do not decide \"if it weighs over ○ g and its redness is over ○, it is an apple\". We show many real apples and oranges and let the computer find how to tell them apart.",
+"Small children also learn to tell dogs from cats by seeing many of them, even if they cannot explain how in words. Machine learning is a little like that."
+]
+},
+{
+"h": "The shape of data: features and labels",
+"p": [
+"Examples for machine learning are easy to understand as a table. One row is one example; one column is one piece of information.",
+"The clues used to tell things apart (weight, redness, …) are called \"features\". The answer we want to guess (apple / orange) is called the \"label\" (the correct answer).",
+"For example: \"300 g, redness 0.8 → apple\", \"120 g, redness 0.3 → orange\". A large collection of these feature-and-answer sets is called \"training data\".",
+"What is learned from the training data — the way to tell apart or predict — is called a \"model\". Give the model the features of a new example and it \"predicts\" the answer."
+]
+},
+{
+"h": "Classification: guessing a group",
+"p": [
+"When the answer is a group (apple / orange, spam / normal mail), guessing it is called \"classification\".",
+"One of the easiest methods is \"k-nearest neighbours\". When a new fruit comes, find the k examples with the closest features and predict the group that most of them belong to.",
+"Place examples in the tool below and a colour map of \"what would be predicted where\" is made automatically. No person wrote a single rule. This is what \"finding patterns from data\" means."
+],
+"tool": [
+"classify"
+]
+},
+{
+"h": "Regression: guessing a number",
+"p": [
+"When the answer is a number (a score, a price, a temperature, …), guessing it is called \"regression\".",
+"If we learn a line (a formula) like \"score ≈ a × study time + b\" from examples, we can predict the score even for study times we have never seen.",
+"With few examples, the line is pulled off by chance variation. With more examples, it gets closer to the true relation. That is why the amount of data matters in machine learning."
+],
+"tool": [
+"regress"
+]
+},
+{
+"h": "Learning means making the error smaller",
+"p": [
+"So how does a computer find a \"good line\"? The key is the \"error\": the gap between the prediction and the correct answer, written as a number, which we make as small as possible.",
+"Start from any line, then move it a little in the direction that makes the error smaller, again and again. That is \"learning\". This method is called gradient descent, and deep learning learns in the same way.",
+"Numbers decided by learning, like a and b, are called \"parameters\". Big AIs such as ChatGPT have hundreds of billions of them."
+],
+"tool": [
+"fit"
+]
+},
+{
+"h": "The flow and the kinds of machine learning",
+"p": [
+"Machine learning goes: ① collect data → ② decide the features → ③ learn (make a model) → ④ predict. In practice, ⑤ \"evaluating\" how well the predictions match is also important. We will learn that next time.",
+"Learning from examples with correct answers (labels) is called \"supervised learning\". Classification and regression belong here.",
+"There is also \"unsupervised learning\", which groups similar things without correct answers (e.g. sorting customers into types), and \"reinforcement learning\", which learns from scores (rewards) it gets by trying (e.g. game AI, robots)."
+]
+}
+],
+"summary": [
+"Machine learning learns patterns from examples (data) instead of rules",
+"Clues = features, answers = labels, what is learned = a model",
+"Guessing a group = classification; guessing a number = regression",
+"Learning = moving the parameters little by little to make the error smaller"
+],
+"quiz": [
+{
+"q": "Which describes machine learning?",
+"o": [
+"It learns patterns from many examples",
+"People write all the rules",
+"It searches the internet for answers",
+"A part that makes calculation faster"
+],
+"a": 0,
+"e": "Machine learning learns patterns from examples (data) instead of written rules."
+},
+{
+"q": "What do we call clues like \"weight\" and \"redness\" used to tell apples from oranges?",
+"o": [
+"Features",
+"Labels",
+"Model",
+"Parameters"
+],
+"a": 0,
+"e": "The information used as clues is called \"features\"."
+},
+{
+"q": "What do we call the answer we want to guess, like \"apple\" or \"orange\"?",
+"o": [
+"A feature",
+"A label (correct answer)",
+"An error",
+"An algorithm"
+],
+"a": 1,
+"e": "The answer to guess is the \"label\"."
+},
+{
+"q": "Which is an example of classification?",
+"o": [
+"Guessing whether an e-mail is spam",
+"Guessing tomorrow's temperature",
+"Guessing the price of a house",
+"Guessing a test score"
+],
+"a": 0,
+"e": "The answer is a group (spam / normal), so it is classification. The other three guess numbers: regression."
+},
+{
+"q": "Which is an example of regression?",
+"o": [
+"Guessing whether a photo shows a dog or a cat",
+"Guessing next month's sales amount",
+"Guessing which handwritten digit it is",
+"Guessing the type of an e-mail"
+],
+"a": 1,
+"e": "A sales amount is a number, so it is regression."
+},
+{
+"q": "Using k-nearest neighbours with k = 3, the 3 closest examples are 🍎 🍎 🍊. What is predicted?",
+"o": [
+"Apple",
+"Orange",
+"Cannot decide",
+"Both"
+],
+"a": 0,
+"e": "It is a vote of the 3 nearest: 2 to 1, so apple."
+},
+{
+"q": "In regression, what tends to happen when we add more examples?",
+"o": [
+"The line is pulled less by chance and gets closer to the true relation",
+"The prediction is always exactly right",
+"The line can no longer be drawn",
+"Nothing changes"
+],
+"a": 0,
+"e": "More examples make chance variation matter less, but predictions are still not perfect."
+},
+{
+"q": "What does \"learning\" in machine learning do?",
+"o": [
+"Moves the parameters little by little so the error gets smaller",
+"Memorises all the data and returns answers as they are",
+"Runs rules written by people in order",
+"Searches the internet for the correct answer"
+],
+"a": 0,
+"e": "Repeating small moves in the direction that reduces the error is learning."
+},
+{
+"q": "Which groups similar things together without correct answers (labels)?",
+"o": [
+"Supervised learning",
+"Unsupervised learning",
+"Reinforcement learning",
+"Regression"
+],
+"a": 1,
+"e": "Grouping without correct answers is unsupervised learning."
+}
+],
+"next": "16 December (Lesson 9): Evaluation, overfitting and bias in data",
+"more": [
+[
+"https://teachablemachine.withgoogle.com/",
+"Teachable Machine (Google)",
+"Make your own image-classification model with your computer's camera"
+],
+[
+"http://www.r2d3.us/visual-intro-to-machine-learning-part-1/",
+"A visual introduction to machine learning (R2D3)",
+"A page that explains, with animation, how machine learning learns from house data (English)"
+],
+[
+"https://machinelearningforkids.co.uk/",
+"Machine Learning for Kids",
+"Make games and apps that use machine learning by snapping blocks together"
+]
+]
+}

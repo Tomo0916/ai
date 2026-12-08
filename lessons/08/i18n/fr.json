@@ -1,0 +1,194 @@
+{
+"title": "Comment fonctionne l'apprentissage automatique",
+"sub": "Trouver des régularités à partir d'exemples",
+"goal": [
+"Expliquer que l'apprentissage automatique apprend des régularités à partir d'exemples (données)",
+"Expliquer ce que sont les caractéristiques, les étiquettes, un modèle et une prédiction",
+"Expliquer la différence entre classification et régression, et qu'apprendre = réduire l'erreur"
+],
+"sec": [
+{
+"h": "Montrer des exemples au lieu de règles",
+"p": [
+"La dernière fois, nous avons vu qu'il est difficile d'écrire toutes les règles pour repérer les spams. En apprentissage automatique, au lieu d'écrire des règles, on montre à l'ordinateur beaucoup d'exemples.",
+"Pour distinguer pommes et oranges, on ne décide pas « s'il pèse plus de ○ g et que sa rougeur dépasse ○, c'est une pomme ». On montre beaucoup de vraies pommes et oranges, et l'ordinateur trouve lui-même comment les distinguer.",
+"Les petits enfants apprennent aussi à distinguer chiens et chats en en voyant beaucoup, même s'ils ne savent pas l'expliquer. L'apprentissage automatique ressemble un peu à cela."
+]
+},
+{
+"h": "La forme des données : caractéristiques et étiquettes",
+"p": [
+"Les exemples sont faciles à comprendre sous forme de tableau. Une ligne = un exemple ; une colonne = une information.",
+"Les indices qui servent à distinguer (poids, rougeur…) s'appellent les « caractéristiques ». La réponse à deviner (pomme / orange) s'appelle l'« étiquette » (la bonne réponse).",
+"Par exemple : « 300 g, rougeur 0,8 → pomme », « 120 g, rougeur 0,3 → orange ». Un grand ensemble de ces paires s'appelle les « données d'entraînement ».",
+"Ce qui est appris à partir de ces données — la façon de distinguer ou de prédire — s'appelle un « modèle ». Donne-lui les caractéristiques d'un nouvel exemple, et il « prédit » la réponse."
+]
+},
+{
+"h": "La classification : deviner un groupe",
+"p": [
+"Quand la réponse est un groupe (pomme / orange, spam / courriel normal), la deviner s'appelle la « classification ».",
+"Une des méthodes les plus simples est celle des « k plus proches voisins » : pour un nouveau fruit, on cherche les k exemples aux caractéristiques les plus proches et on prédit le groupe majoritaire.",
+"Place des exemples dans l'outil ci-dessous : une carte de couleurs « ce qui serait prédit à chaque endroit » apparaît toute seule. Personne n'a écrit de règle. C'est cela, « trouver des régularités dans les données »."
+],
+"tool": [
+"classify"
+]
+},
+{
+"h": "La régression : deviner un nombre",
+"p": [
+"Quand la réponse est un nombre (une note, un prix, une température…), la deviner s'appelle la « régression ».",
+"Si l'on apprend une droite (une formule) comme « note ≈ a × temps de révision + b » à partir d'exemples, on peut prédire la note même pour un temps jamais vu.",
+"Avec peu d'exemples, la droite est déviée par le hasard. Avec davantage d'exemples, elle se rapproche de la vraie relation. C'est pourquoi la quantité de données compte."
+],
+"tool": [
+"regress"
+]
+},
+{
+"h": "Apprendre, c'est réduire l'erreur",
+"p": [
+"Comment l'ordinateur trouve-t-il une « bonne droite » ? La clé est l'« erreur » : l'écart entre la prédiction et la bonne réponse, exprimé par un nombre qu'on rend le plus petit possible.",
+"On part d'une droite quelconque, puis on la déplace un peu dans le sens qui réduit l'erreur, encore et encore. C'est l'« apprentissage ». Cette méthode s'appelle la descente de gradient, et l'apprentissage profond apprend de la même façon.",
+"Les nombres fixés par l'apprentissage, comme a et b, s'appellent des « paramètres ». Les grandes IA comme ChatGPT en ont des centaines de milliards."
+],
+"tool": [
+"fit"
+]
+},
+{
+"h": "Les étapes et les types d'apprentissage automatique",
+"p": [
+"Les étapes sont : ① collecter des données → ② choisir les caractéristiques → ③ apprendre (créer un modèle) → ④ prédire. En pratique, ⑤ l'« évaluation » de la justesse des prédictions est aussi importante : nous la verrons la prochaine fois.",
+"Apprendre à partir d'exemples avec les bonnes réponses (étiquettes) s'appelle l'« apprentissage supervisé ». La classification et la régression en font partie.",
+"Il existe aussi l'« apprentissage non supervisé », qui regroupe des choses semblables sans réponses (ex. : types de clients), et l'« apprentissage par renforcement », qui apprend des points (récompenses) obtenus en essayant (ex. : IA de jeux, robots)."
+]
+}
+],
+"summary": [
+"L'apprentissage automatique apprend des régularités à partir d'exemples (données) au lieu de règles",
+"Indices = caractéristiques, réponses = étiquettes, ce qui est appris = modèle",
+"Deviner un groupe = classification ; deviner un nombre = régression",
+"Apprendre = ajuster peu à peu les paramètres pour réduire l'erreur"
+],
+"quiz": [
+{
+"q": "Quelle phrase décrit l'apprentissage automatique ?",
+"o": [
+"Il apprend des régularités à partir de nombreux exemples",
+"Des personnes écrivent toutes les règles",
+"Il cherche les réponses sur Internet",
+"Une pièce qui accélère les calculs"
+],
+"a": 0,
+"e": "Il apprend à partir d'exemples (données) au lieu de règles écrites."
+},
+{
+"q": "Comment appelle-t-on des indices comme le « poids » et la « rougeur » ?",
+"o": [
+"Caractéristiques",
+"Étiquettes",
+"Modèle",
+"Paramètres"
+],
+"a": 0,
+"e": "Les informations utilisées comme indices sont les « caractéristiques »."
+},
+{
+"q": "Comment appelle-t-on la réponse à deviner, comme « pomme » ou « orange » ?",
+"o": [
+"Une caractéristique",
+"Une étiquette (bonne réponse)",
+"Une erreur",
+"Un algorithme"
+],
+"a": 1,
+"e": "La réponse à deviner est l'« étiquette »."
+},
+{
+"q": "Lequel est un exemple de classification ?",
+"o": [
+"Deviner si un courriel est un spam",
+"Deviner la température de demain",
+"Deviner le prix d'une maison",
+"Deviner une note d'examen"
+],
+"a": 0,
+"e": "La réponse est un groupe (spam / normal) : classification. Les trois autres devinent des nombres : régression."
+},
+{
+"q": "Lequel est un exemple de régression ?",
+"o": [
+"Deviner si une photo montre un chien ou un chat",
+"Deviner le montant des ventes du mois prochain",
+"Deviner quel chiffre manuscrit c'est",
+"Deviner le type d'un courriel"
+],
+"a": 1,
+"e": "Un montant de ventes est un nombre : régression."
+},
+{
+"q": "Avec les k plus proches voisins (k = 3), les 3 plus proches sont 🍎 🍎 🍊. Quelle prédiction ?",
+"o": [
+"Pomme",
+"Orange",
+"Impossible à décider",
+"Les deux"
+],
+"a": 0,
+"e": "C'est un vote des 3 plus proches : 2 contre 1, donc pomme."
+},
+{
+"q": "En régression, que se passe-t-il souvent quand on ajoute des exemples ?",
+"o": [
+"La droite est moins déviée par le hasard et se rapproche de la vraie relation",
+"La prédiction est toujours exacte",
+"On ne peut plus tracer la droite",
+"Rien ne change"
+],
+"a": 0,
+"e": "Plus d'exemples réduisent l'effet du hasard, mais les prédictions ne sont pas parfaites."
+},
+{
+"q": "Que fait l'« apprentissage » en apprentissage automatique ?",
+"o": [
+"Il ajuste peu à peu les paramètres pour réduire l'erreur",
+"Il mémorise toutes les données et les renvoie telles quelles",
+"Il exécute dans l'ordre des règles écrites par des personnes",
+"Il cherche la bonne réponse sur Internet"
+],
+"a": 0,
+"e": "Répéter de petits pas dans le sens qui réduit l'erreur, c'est apprendre."
+},
+{
+"q": "Lequel regroupe des choses semblables sans bonnes réponses (étiquettes) ?",
+"o": [
+"Apprentissage supervisé",
+"Apprentissage non supervisé",
+"Apprentissage par renforcement",
+"Régression"
+],
+"a": 1,
+"e": "Regrouper sans réponses, c'est l'apprentissage non supervisé."
+}
+],
+"next": "16 décembre (cours 9) : évaluation, surapprentissage et biais des données",
+"more": [
+[
+"https://teachablemachine.withgoogle.com/",
+"Teachable Machine (Google)",
+"Crée ton propre modèle de classification d'images avec la caméra de ton ordinateur"
+],
+[
+"http://www.r2d3.us/visual-intro-to-machine-learning-part-1/",
+"A visual introduction to machine learning (R2D3)",
+"Une page qui explique en animation comment l'apprentissage automatique apprend à partir de données de maisons (en anglais)"
+],
+[
+"https://machinelearningforkids.co.uk/",
+"Machine Learning for Kids",
+"Crée des jeux et des applis avec l'apprentissage automatique en assemblant des blocs"
+]
+]
+}

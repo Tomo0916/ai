@@ -347,4 +347,5 @@ html[data-board=right] body::after,html[data-board=both] body::after{right:var(-
 .ft-spark{width:200px;height:50px;background:var(--card);border-radius:8px}
 @container (max-width:560px){.ft-meter{grid-template-columns:1fr}.ft-spark{width:100%}}
 .toolbox .ml-plot{padding:4px}.toolbox .ml-bar{margin:6px 0}
-.toolbox .ml-svg{max-height:40vh;width:auto;max-width:100%;margin:0 auto}.toolbox .ml-plot .ax{display:none}.toolbox .ml-slide{margin:4px 0}
+.toolbox .ml-svg{max-height:33vh;width:auto;max-width:100%;margin:0 auto}.toolbox .ml-plot .ax{display:none}.toolbox .ml-slide{margin:4px 0}
+.toolbox .ml-out,.toolbox .rg-out,.toolbox .ft-out{font-size:14px;gap:2px 14px}.toolbox .ml-out b,.toolbox .rg-out b,.toolbox .ft-out b{font-size:18px}

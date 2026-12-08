@@ -1,0 +1,194 @@
+{
+"title": "Cara Kerja Pembelajaran Mesin",
+"sub": "Menemukan pola dari contoh",
+"goal": [
+"Menjelaskan bahwa pembelajaran mesin mempelajari pola dari contoh (data)",
+"Menjelaskan arti fitur, label, model, dan prediksi",
+"Menjelaskan beda klasifikasi dan regresi, serta bahwa belajar = memperkecil kesalahan"
+],
+"sec": [
+{
+"h": "Tunjukkan contoh, bukan aturan",
+"p": [
+"Minggu lalu kita melihat bahwa manusia sulit menulis semua aturan untuk mengenali spam. Dalam pembelajaran mesin, bukannya menulis aturan, kita menunjukkan banyak contoh kepada komputer.",
+"Untuk membedakan apel dan jeruk, manusia tidak menetapkan \"jika beratnya lebih dari ○ g dan kemerahannya lebih dari ○, itu apel\". Kita tunjukkan banyak apel dan jeruk asli, lalu komputer menemukan sendiri cara membedakannya.",
+"Anak kecil juga bisa membedakan anjing dan kucing setelah melihat banyak, walau tidak bisa menjelaskannya. Pembelajaran mesin sedikit mirip dengan itu."
+]
+},
+{
+"h": "Bentuk data: fitur dan label",
+"p": [
+"Contoh untuk pembelajaran mesin mudah dipahami sebagai tabel. Satu baris = satu contoh; satu kolom = satu informasi.",
+"Petunjuk untuk membedakan (berat, kemerahan, …) disebut \"fitur\". Jawaban yang ingin ditebak (apel / jeruk) disebut \"label\" (jawaban benar).",
+"Misalnya: \"300 g, kemerahan 0,8 → apel\", \"120 g, kemerahan 0,3 → jeruk\". Kumpulan banyak pasangan fitur dan jawaban ini disebut \"data latih\".",
+"Apa yang dipelajari dari data latih — cara membedakan atau memprediksi — disebut \"model\". Beri model fitur contoh baru, dan ia akan \"memprediksi\" jawabannya."
+]
+},
+{
+"h": "Klasifikasi: menebak kelompok",
+"p": [
+"Jika jawabannya kelompok (apel / jeruk, spam / email biasa), menebaknya disebut \"klasifikasi\".",
+"Salah satu cara paling mudah adalah \"k tetangga terdekat\". Saat buah baru datang, cari k contoh yang fiturnya paling dekat, lalu tebak kelompok yang paling banyak.",
+"Taruh contoh di alat di bawah, maka peta warna \"di mana diprediksi apa\" terbentuk sendiri. Tidak ada aturan yang ditulis manusia. Inilah \"menemukan pola dari data\"."
+],
+"tool": [
+"classify"
+]
+},
+{
+"h": "Regresi: menebak angka",
+"p": [
+"Jika jawabannya angka (nilai, harga, suhu, …), menebaknya disebut \"regresi\".",
+"Jika kita mempelajari garis (rumus) seperti \"nilai ≈ a × waktu belajar + b\" dari contoh, kita bisa memprediksi nilai bahkan untuk waktu belajar yang belum pernah dilihat.",
+"Dengan sedikit contoh, garisnya tertarik oleh variasi kebetulan. Dengan lebih banyak contoh, garisnya makin dekat ke hubungan sebenarnya. Karena itu jumlah data penting."
+],
+"tool": [
+"regress"
+]
+},
+{
+"h": "Belajar berarti memperkecil kesalahan",
+"p": [
+"Bagaimana komputer menemukan \"garis yang bagus\"? Kuncinya \"kesalahan\": selisih antara prediksi dan jawaban benar, dinyatakan sebagai angka, yang dibuat sekecil mungkin.",
+"Mulai dari garis sembarang, lalu geser sedikit ke arah yang mengurangi kesalahan, berulang-ulang. Itulah \"belajar\". Cara ini disebut penurunan gradien, dan pembelajaran mendalam juga belajar dengan cara yang sama.",
+"Angka yang ditentukan oleh belajar, seperti a dan b, disebut \"parameter\". AI besar seperti ChatGPT punya ratusan miliar parameter."
+],
+"tool": [
+"fit"
+]
+},
+{
+"h": "Alur dan jenis pembelajaran mesin",
+"p": [
+"Alurnya: ① kumpulkan data → ② tentukan fitur → ③ belajar (membuat model) → ④ memprediksi. Pada praktiknya, ⑤ \"evaluasi\" seberapa tepat prediksinya juga penting. Itu kita pelajari minggu depan.",
+"Belajar dari contoh yang ada jawaban benarnya (label) disebut \"pembelajaran terawasi\". Klasifikasi dan regresi termasuk di sini.",
+"Ada juga \"pembelajaran tak terawasi\", yang mengelompokkan hal mirip tanpa jawaban benar (mis. jenis pelanggan), dan \"pembelajaran penguatan\", yang belajar dari skor (hadiah) yang didapat dengan mencoba (mis. AI game, robot)."
+]
+}
+],
+"summary": [
+"Pembelajaran mesin mempelajari pola dari contoh (data), bukan dari aturan",
+"Petunjuk = fitur, jawaban = label, yang dipelajari = model",
+"Menebak kelompok = klasifikasi; menebak angka = regresi",
+"Belajar = menggeser parameter sedikit demi sedikit agar kesalahan mengecil"
+],
+"quiz": [
+{
+"q": "Mana penjelasan pembelajaran mesin yang benar?",
+"o": [
+"Mempelajari pola dari banyak contoh",
+"Manusia menulis semua aturan",
+"Mencari jawaban di internet",
+"Komponen yang mempercepat hitungan"
+],
+"a": 0,
+"e": "Pembelajaran mesin mempelajari pola dari contoh (data), bukan aturan tertulis."
+},
+{
+"q": "Petunjuk seperti \"berat\" dan \"kemerahan\" untuk membedakan apel dan jeruk disebut apa?",
+"o": [
+"Fitur",
+"Label",
+"Model",
+"Parameter"
+],
+"a": 0,
+"e": "Informasi yang dipakai sebagai petunjuk disebut \"fitur\"."
+},
+{
+"q": "Jawaban yang ingin ditebak, seperti \"apel\" atau \"jeruk\", disebut apa?",
+"o": [
+"Fitur",
+"Label (jawaban benar)",
+"Kesalahan",
+"Algoritma"
+],
+"a": 1,
+"e": "Jawaban yang ditebak adalah \"label\"."
+},
+{
+"q": "Mana contoh klasifikasi?",
+"o": [
+"Menebak apakah email itu spam",
+"Menebak suhu besok",
+"Menebak harga rumah",
+"Menebak nilai ujian"
+],
+"a": 0,
+"e": "Jawabannya kelompok (spam / biasa), jadi klasifikasi. Tiga lainnya menebak angka: regresi."
+},
+{
+"q": "Mana contoh regresi?",
+"o": [
+"Menebak foto itu anjing atau kucing",
+"Menebak jumlah penjualan bulan depan",
+"Menebak angka tulisan tangan",
+"Menebak jenis email"
+],
+"a": 1,
+"e": "Jumlah penjualan adalah angka, jadi regresi."
+},
+{
+"q": "Dengan k tetangga terdekat (k = 3), 3 yang terdekat adalah 🍎 🍎 🍊. Apa prediksinya?",
+"o": [
+"Apel",
+"Jeruk",
+"Tidak bisa ditentukan",
+"Keduanya"
+],
+"a": 0,
+"e": "Suara 3 terdekat: 2 lawan 1, jadi apel."
+},
+{
+"q": "Dalam regresi, apa yang biasanya terjadi jika contoh ditambah?",
+"o": [
+"Garis tidak mudah tertarik oleh kebetulan dan makin dekat ke hubungan sebenarnya",
+"Prediksinya selalu tepat",
+"Garis tidak bisa digambar lagi",
+"Tidak ada yang berubah"
+],
+"a": 0,
+"e": "Makin banyak contoh, makin kecil pengaruh kebetulan, tetapi prediksi tetap tidak sempurna."
+},
+{
+"q": "Apa yang dilakukan \"belajar\" dalam pembelajaran mesin?",
+"o": [
+"Menggeser parameter sedikit demi sedikit agar kesalahan mengecil",
+"Menghafal semua data dan mengembalikannya apa adanya",
+"Menjalankan aturan buatan manusia secara berurutan",
+"Mencari jawaban benar di internet"
+],
+"a": 0,
+"e": "Mengulang langkah kecil ke arah yang mengurangi kesalahan adalah belajar."
+},
+{
+"q": "Mana yang mengelompokkan hal yang mirip tanpa jawaban benar (label)?",
+"o": [
+"Pembelajaran terawasi",
+"Pembelajaran tak terawasi",
+"Pembelajaran penguatan",
+"Regresi"
+],
+"a": 1,
+"e": "Mengelompokkan tanpa jawaban benar adalah pembelajaran tak terawasi."
+}
+],
+"next": "16 Desember (pertemuan 9): Evaluasi, overfitting, dan bias data",
+"more": [
+[
+"https://teachablemachine.withgoogle.com/",
+"Teachable Machine (Google)",
+"Buat model klasifikasi gambar sendiri dengan kamera komputermu"
+],
+[
+"http://www.r2d3.us/visual-intro-to-machine-learning-part-1/",
+"A visual introduction to machine learning (R2D3)",
+"Halaman yang menjelaskan dengan animasi cara pembelajaran mesin belajar dari data rumah (bahasa Inggris)"
+],
+[
+"https://machinelearningforkids.co.uk/",
+"Machine Learning for Kids",
+"Buat game dan aplikasi yang memakai pembelajaran mesin dengan menyusun balok"
+]
+]
+}

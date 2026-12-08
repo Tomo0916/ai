@@ -3,7 +3,7 @@
 window.SCHEDULE = [
   { id: "06", n: 6, date: "2026-11-25", ready: true },
   { id: "07", n: 7, date: "2026-12-02", ready: true },
-  { id: "08", n: 8, date: "2026-12-09", ready: true },
+  { id: "08", n: 8, date: "2026-12-09", ready: true, noSlides: true },
   { id: "09", n: 9, date: "2026-12-16" },
   { id: "10", n: 10, date: "2027-01-13", breakBefore: true },
   { id: "11", n: 11, date: "2027-01-20" },

@@ -37,7 +37,7 @@ async function render() {
   const quiz = L.quiz.map((q, i) => `<div class="q" data-i="${i}"><p>${i + 1}. ${rb(q.q)}</p><div class="opts">${q.o.map((o, j) => `<label><input type="radio" name="q${i}" value="${j}"><span>${rb(o)}</span></label>`).join("")}</div><p class="err" hidden>${rb(u.quizNeed)}</p><div class="fb" hidden></div></div>`).join("");
   main.innerHTML = `<header class="lhead"><div><span class="tag">${rb(fill(u.cls, { k: s.n }))} · ${esc(fmtDate(s.date, locale(lang)))}</span>
     <h1>${rb(L.title)}</h1><p class="note" style="font-size:18px;margin-top:0">${rb(L.sub)}</p>
-    <p><a class="btn" href="slides.html?lang=${lang}">${rb(u.openSlides)}</a></p></div>
+    </div>
     <div class="goalbox"><h3>${rb(u.goalH)}</h3><ul class="goal">${li(L.goal)}</ul></div></header>
     ${secs}
     <section class="card"><h2>${rb(u.sumH)}</h2><ul class="sum">${li(L.summary)}</ul></section>

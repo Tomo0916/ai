@@ -1,0 +1,194 @@
+{
+"title": "Học máy hoạt động thế nào",
+"sub": "Tìm quy luật từ ví dụ",
+"goal": [
+"Giải thích được học máy là \"học quy luật từ ví dụ (dữ liệu)\"",
+"Giải thích được đặc trưng, nhãn, mô hình và dự đoán là gì",
+"Giải thích được khác biệt giữa phân loại và hồi quy, và học = làm sai số nhỏ đi"
+],
+"sec": [
+{
+"h": "Cho xem ví dụ thay vì quy tắc",
+"p": [
+"Buổi trước ta thấy con người khó viết hết quy tắc để nhận ra thư rác. Trong học máy, thay vì viết quy tắc, ta cho máy tính xem thật nhiều ví dụ.",
+"Để phân biệt táo và quýt, con người không quy định \"nặng hơn ○ g và độ đỏ hơn ○ thì là táo\". Ta cho xem nhiều quả táo và quýt thật, rồi để máy tính tự tìm ra cách phân biệt.",
+"Trẻ nhỏ cũng phân biệt được chó và mèo sau khi nhìn thấy nhiều, dù không giải thích được bằng lời. Học máy hơi giống như vậy."
+]
+},
+{
+"h": "Dạng của dữ liệu: đặc trưng và nhãn",
+"p": [
+"Ví dụ cho học máy dễ hiểu khi nghĩ như một bảng. Một hàng là một ví dụ; một cột là một thông tin.",
+"Những manh mối để phân biệt (cân nặng, độ đỏ…) gọi là \"đặc trưng\". Đáp án muốn đoán (táo / quýt) gọi là \"nhãn\" (đáp án đúng).",
+"Ví dụ: \"300 g, độ đỏ 0,8 → táo\", \"120 g, độ đỏ 0,3 → quýt\". Tập hợp thật nhiều cặp đặc trưng và đáp án như vậy gọi là \"dữ liệu huấn luyện\".",
+"Điều học được từ dữ liệu huấn luyện — cách phân biệt, cách dự đoán — gọi là \"mô hình\". Đưa đặc trưng của một ví dụ mới vào mô hình, nó sẽ \"dự đoán\" đáp án."
+]
+},
+{
+"h": "Phân loại: đoán nhóm",
+"p": [
+"Khi đáp án là một nhóm (táo / quýt, thư rác / thư thường), việc đoán nó gọi là \"phân loại\".",
+"Một cách dễ hiểu nhất là \"k láng giềng gần nhất\". Khi có quả mới, tìm k ví dụ có đặc trưng gần nhất và dự đoán là nhóm chiếm nhiều hơn.",
+"Đặt ví dụ vào công cụ bên dưới, bản đồ màu \"ở đâu sẽ dự đoán là gì\" tự hiện ra. Con người không viết quy tắc nào cả. Đó chính là \"tìm quy luật từ dữ liệu\"."
+],
+"tool": [
+"classify"
+]
+},
+{
+"h": "Hồi quy: đoán một con số",
+"p": [
+"Khi đáp án là một con số (điểm, giá, nhiệt độ…), việc đoán nó gọi là \"hồi quy\".",
+"Nếu học được một đường thẳng (công thức) như \"điểm ≈ a × thời gian học + b\" từ ví dụ, ta có thể dự đoán điểm ngay cả với thời gian học chưa từng thấy.",
+"Ít ví dụ thì đường thẳng bị kéo lệch bởi ngẫu nhiên. Nhiều ví dụ hơn thì nó gần quan hệ thật hơn. Vì thế lượng dữ liệu rất quan trọng."
+],
+"tool": [
+"regress"
+]
+},
+{
+"h": "Học là làm sai số nhỏ đi",
+"p": [
+"Vậy máy tính tìm ra \"đường thẳng tốt\" thế nào? Chìa khóa là \"sai số\": độ lệch giữa dự đoán và đáp án đúng, biểu diễn bằng con số, và ta làm nó nhỏ nhất có thể.",
+"Bắt đầu từ một đường bất kỳ, rồi dịch nó một chút theo hướng làm sai số giảm, lặp đi lặp lại. Đó là \"học\". Phương pháp này gọi là hạ gradient, và học sâu cũng học theo cách tương tự.",
+"Những con số được quyết định nhờ học, như a và b, gọi là \"tham số\". Các AI lớn như ChatGPT có hàng trăm tỷ tham số."
+],
+"tool": [
+"fit"
+]
+},
+{
+"h": "Quy trình và các loại học máy",
+"p": [
+"Học máy đi theo: ① thu thập dữ liệu → ② chọn đặc trưng → ③ học (tạo mô hình) → ④ dự đoán. Thực tế, ⑤ \"đánh giá\" dự đoán đúng đến đâu cũng rất quan trọng. Buổi sau ta sẽ học.",
+"Học từ ví dụ có đáp án đúng (nhãn) gọi là \"học có giám sát\". Phân loại và hồi quy thuộc loại này.",
+"Ngoài ra còn \"học không giám sát\", chia những thứ giống nhau thành nhóm mà không cần đáp án (vd: chia kiểu khách hàng), và \"học tăng cường\", học từ điểm thưởng nhận được khi thử (vd: AI chơi game, robot)."
+]
+}
+],
+"summary": [
+"Học máy học quy luật từ ví dụ (dữ liệu) thay vì quy tắc",
+"Manh mối = đặc trưng, đáp án = nhãn, điều học được = mô hình",
+"Đoán nhóm = phân loại; đoán số = hồi quy",
+"Học = dịch tham số từng chút để sai số nhỏ đi"
+],
+"quiz": [
+{
+"q": "Câu nào mô tả đúng học máy?",
+"o": [
+"Học quy luật từ thật nhiều ví dụ",
+"Con người viết mọi quy tắc",
+"Tìm đáp án trên Internet",
+"Bộ phận giúp tính nhanh hơn"
+],
+"a": 0,
+"e": "Học máy học quy luật từ ví dụ (dữ liệu) thay vì quy tắc viết sẵn."
+},
+{
+"q": "Những manh mối như \"cân nặng\", \"độ đỏ\" để phân biệt táo và quýt gọi là gì?",
+"o": [
+"Đặc trưng",
+"Nhãn",
+"Mô hình",
+"Tham số"
+],
+"a": 0,
+"e": "Thông tin dùng làm manh mối gọi là \"đặc trưng\"."
+},
+{
+"q": "Đáp án muốn đoán, như \"táo\" hay \"quýt\", gọi là gì?",
+"o": [
+"Đặc trưng",
+"Nhãn (đáp án đúng)",
+"Sai số",
+"Thuật toán"
+],
+"a": 1,
+"e": "Đáp án cần đoán là \"nhãn\"."
+},
+{
+"q": "Đâu là ví dụ về phân loại?",
+"o": [
+"Đoán thư có phải thư rác không",
+"Đoán nhiệt độ ngày mai",
+"Đoán giá nhà",
+"Đoán điểm thi"
+],
+"a": 0,
+"e": "Đáp án là nhóm (thư rác / thư thường) nên là phân loại. Ba cái còn lại đoán số: hồi quy."
+},
+{
+"q": "Đâu là ví dụ về hồi quy?",
+"o": [
+"Đoán ảnh là chó hay mèo",
+"Đoán doanh số tháng sau",
+"Đoán chữ số viết tay",
+"Đoán loại thư"
+],
+"a": 1,
+"e": "Doanh số là một con số nên là hồi quy."
+},
+{
+"q": "Dùng k láng giềng gần nhất (k = 3), 3 điểm gần nhất là 🍎 🍎 🍊. Dự đoán là gì?",
+"o": [
+"Táo",
+"Quýt",
+"Không quyết định được",
+"Cả hai"
+],
+"a": 0,
+"e": "Bỏ phiếu của 3 điểm gần nhất: 2 so với 1, nên là táo."
+},
+{
+"q": "Trong hồi quy, khi thêm ví dụ thường xảy ra điều gì?",
+"o": [
+"Đường thẳng ít bị kéo lệch bởi ngẫu nhiên và gần quan hệ thật hơn",
+"Dự đoán luôn đúng tuyệt đối",
+"Không vẽ được đường thẳng nữa",
+"Không có gì thay đổi"
+],
+"a": 0,
+"e": "Càng nhiều ví dụ, ảnh hưởng của ngẫu nhiên càng nhỏ, nhưng dự đoán vẫn không hoàn hảo."
+},
+{
+"q": "\"Học\" trong học máy làm gì?",
+"o": [
+"Dịch tham số từng chút để sai số nhỏ đi",
+"Nhớ hết dữ liệu và trả lời y nguyên",
+"Chạy lần lượt các quy tắc con người viết",
+"Tìm đáp án đúng trên Internet"
+],
+"a": 0,
+"e": "Lặp lại bước nhỏ theo hướng giảm sai số chính là học."
+},
+{
+"q": "Cách nào chia những thứ giống nhau thành nhóm mà không cần đáp án (nhãn)?",
+"o": [
+"Học có giám sát",
+"Học không giám sát",
+"Học tăng cường",
+"Hồi quy"
+],
+"a": 1,
+"e": "Chia nhóm không cần đáp án là học không giám sát."
+}
+],
+"next": "Ngày 16/12 (buổi 9): Đánh giá, quá khớp và thiên lệch dữ liệu",
+"more": [
+[
+"https://teachablemachine.withgoogle.com/",
+"Teachable Machine (Google)",
+"Tự tạo mô hình phân loại ảnh bằng camera máy tính"
+],
+[
+"http://www.r2d3.us/visual-intro-to-machine-learning-part-1/",
+"A visual introduction to machine learning (R2D3)",
+"Trang giải thích bằng hoạt hình cách học máy học từ dữ liệu nhà ở (tiếng Anh)"
+],
+[
+"https://machinelearningforkids.co.uk/",
+"Machine Learning for Kids",
+"Tạo trò chơi và ứng dụng dùng học máy bằng cách ghép các khối"
+]
+]
+}
