@@ -349,3 +349,30 @@ html[data-board=right] body::after,html[data-board=both] body::after{right:var(-
 .toolbox .ml-plot{padding:4px}.toolbox .ml-bar{margin:6px 0}
 .toolbox .ml-svg{max-height:33vh;width:auto;max-width:100%;margin:0 auto}.toolbox .ml-plot .ax{display:none}.toolbox .ml-slide{margin:4px 0}
 .toolbox .ml-out,.toolbox .rg-out,.toolbox .ft-out{font-size:14px;gap:2px 14px}.toolbox .ml-out b,.toolbox .rg-out b,.toolbox .ft-out b{font-size:18px}
+/* lesson 8: "🧮 show the calculation" */
+.calc{margin:12px 0 4px;background:var(--card);border-radius:12px;padding:0 14px}
+.calc>summary{cursor:pointer;font-weight:700;padding:12px 0;font-size:16px}
+.calc[open]>summary{border-bottom:1px solid var(--rule)}
+.calc-ctl{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.calc-body{max-height:420px;overflow:auto;padding-bottom:12px;font-variant-numeric:tabular-nums}
+.calc-body .cs{padding:2px 6px;border-radius:6px}
+.calc-body .cs.on{background:var(--accsoft);box-shadow:inset 3px 0 0 var(--acc)}
+.calc-body p{margin:4px 0}
+.cs-h{font-weight:700;margin-top:10px!important}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.5px;line-height:1.6;overflow-wrap:anywhere}
+.mono.big{font-size:17px;font-weight:700}
+.mono.row.in{font-weight:700;color:var(--acctext)}
+.calc-body [data-i]:hover{background:#2a7de11f;border-radius:4px}
+.tr6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;text-align:right;padding:2px 0}
+.tr6.th{font-weight:700;color:var(--sub);border-bottom:1px solid var(--rule);font-size:12px}
+.tr6.tot{border-top:2px solid var(--ink);margin-top:2px}
+.tr6 .pos{color:#2a7de1}.tr6 .neg{color:#d23a2f}
+.cl-rank{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 0;font-size:14px}
+.cl-rank .rk{border:1px solid var(--rule);border-radius:999px;padding:2px 10px;background:var(--card);font-variant-numeric:tabular-nums}
+.cl-rank .rk.in{border-color:var(--acc);background:var(--accsoft);font-weight:700}
+.ft-grid{display:grid;gap:12px}
+@container (min-width:720px){.ft-grid{grid-template-columns:minmax(0,3fr) minmax(0,2fr);align-items:start}}
+.ft-vals figure{margin:0 0 8px;background:var(--card);border-radius:12px;padding:8px 10px}
+.ft-vals figcaption{font-size:13px;font-weight:700;color:var(--sub)}
+.ft-val{display:block;width:100%;height:auto;color:var(--ink)}
+.ngmsg{color:#d23a2f;font-weight:700}

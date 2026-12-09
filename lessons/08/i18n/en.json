@@ -55,7 +55,8 @@
 ],
 "tool": [
 "fit"
-]
+],
+"wide": true
 },
 {
 "h": "The flow and the kinds of machine learning",
