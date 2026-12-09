@@ -1,6 +1,6 @@
 /* sw.js — keeps the pages usable offline. Always tries the network first,
  * so new lessons show up at once; the saved copy is used only when offline. */
-const CACHE = "ai-class-v6";
+const CACHE = "ai-class-v7";
 self.addEventListener("install", e => self.skipWaiting());
 self.addEventListener("activate", e => e.waitUntil((async () => {
   for (const k of await caches.keys()) if (k !== CACHE) await caches.delete(k);
