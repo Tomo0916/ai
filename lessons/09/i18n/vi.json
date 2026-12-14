@@ -1,0 +1,193 @@
+{
+"title": "Đánh giá, quá khớp và thiên lệch dữ liệu",
+"sub": "Làm sao kiểm tra AI có đoán đúng không?",
+"goal": [
+"Giải thích được vì sao ta kiểm tra bằng \"dữ liệu kiểm tra\" không dùng để học",
+"Nêu được một ví dụ về điều mà chỉ nhìn độ chính xác thì không biết được",
+"Giải thích được quá khớp bằng lời của mình",
+"Nêu được một ví dụ về dữ liệu thiên lệch làm sai lệch phán đoán của AI"
+],
+"sec": [
+{
+"h": "Ôn tập: học máy học từ ví dụ",
+"p": [
+"Buổi trước ta đã thấy học máy học quy luật từ ví dụ (dữ liệu). Manh mối là \"đặc trưng\", đáp án muốn đoán là \"nhãn\", và điều học được là \"mô hình\". Học là dịch đường thẳng từng chút để sai số nhỏ đi.",
+"Câu hỏi hôm nay: \"Mô hình làm xong có thật sự hữu ích không?\""
+]
+},
+{
+"h": "Làm sao kiểm tra nó có đúng không?",
+"p": [
+"Hãy nghĩ đến một người học thuộc lòng hết đáp án trong sách bài tập. Với đúng những câu đó thì họ được điểm tối đa, nhưng khi kỳ thi thật đổi đề một chút thì họ không làm được. \"Học thuộc\" và \"hiểu\" là khác nhau.",
+"AI cũng vậy. Dù đoán đúng trên dữ liệu đã dùng để học, nó chưa chắc đoán đúng trên dữ liệu mới.",
+"Vì vậy, trong học máy, ta chia dữ liệu làm hai: \"dữ liệu huấn luyện\" để học, và \"dữ liệu kiểm tra\" để kiểm tra năng lực thật ở cuối cùng. Dữ liệu kiểm tra không bao giờ được cho xem khi học, giống như đề thi thật không được cho xem khi ôn bài.",
+"Thường dùng 70–80% dữ liệu để huấn luyện và 20–30% còn lại để kiểm tra."
+]
+},
+{
+"h": "Cái bẫy của độ chính xác",
+"p": [
+"Một thước đo hay dùng là \"độ chính xác\". Nếu đúng 90 trong 100 câu thì độ chính xác là 90%. Nhưng chỉ nhìn độ chính xác thì không biết được hết mọi điều.",
+"Ví dụ, giả sử 95% thư bạn nhận được là thư thường. Một AI không suy nghĩ gì, chỉ trả lời \"tất cả là thư thường\", vẫn có độ chính xác 95%. Nhưng nó không tìm ra được thư rác nào cả.",
+"Vì vậy, hãy nghĩ xem mình muốn tìm cái gì, và xem cả \"tìm được bao nhiêu\", \"bỏ sót bao nhiêu\" và \"chặn nhầm bao nhiêu\". Với xét nghiệm y tế, điều đáng lo là bỏ sót bệnh; với thư rác, điều đáng lo là chặn nhầm thư quan trọng. Lỗi nào gây vấn đề thì tùy vào cách dùng AI.",
+"Hãy thử thay đổi số thư rác và đường điểm để chặn trong công cụ bên dưới."
+],
+"tool": [
+"acc"
+]
+},
+{
+"h": "Quá khớp: học thuộc quá mức thì yếu với bài toán mới",
+"p": [
+"Nếu làm mô hình phức tạp hơn, nó sẽ khớp với dữ liệu huấn luyện ngày càng sát. Nó còn có thể vẽ một đường ngoằn ngoèo đi qua gần như mọi điểm.",
+"Nhưng khi dùng đường đó để dự đoán dữ liệu kiểm tra, nó có thể đoán sai nhiều hơn. Đó là vì nó đã học thuộc cả \"sai lệch ngẫu nhiên\" trong dữ liệu huấn luyện. Hiện tượng này gọi là \"quá khớp\".",
+"Ngược lại, một đường quá đơn giản thì không khớp ngay cả với dữ liệu huấn luyện. Hiện tượng này gọi là \"chưa khớp\". Mức vừa phải nằm ở giữa.",
+"Trong công cụ bên dưới, hãy tăng độ phức tạp của đường từng bước, bắt đầu từ 1. Ở biểu đồ bên phải, hãy xem màu xanh dương (sai số trên dữ liệu huấn luyện) và màu cam (sai số trên dữ liệu kiểm tra) thay đổi thế nào."
+],
+"tool": [
+"overfit"
+],
+"wide": true
+},
+{
+"h": "Cách ngăn quá khớp",
+"p": [
+"Có một vài cách để ngăn quá khớp.",
+"Thứ nhất, thu thập thêm dữ liệu. Có nhiều điểm hơn thì đường ít bị kéo theo sai lệch ngẫu nhiên. Hãy bấm \"Thêm dữ liệu huấn luyện\" trong công cụ để kiểm tra.",
+"Thứ hai, không làm mô hình phức tạp hơn mức cần thiết.",
+"Thứ ba, giữ riêng một bộ \"dữ liệu kiểm định\", tách khỏi dữ liệu kiểm tra, rồi vừa theo dõi sai số trên nó vừa quyết định khi nào dừng. Dữ liệu kiểm tra chỉ dùng một lần, ở cuối cùng. Nếu cứ vừa nhìn nó vừa điều chỉnh, mô hình sẽ bắt đầu khớp cả với dữ liệu kiểm tra."
+]
+},
+{
+"h": "Dữ liệu thiên lệch: AI không biết gì ngoài dữ liệu của nó",
+"p": [
+"AI chỉ có thể học từ dữ liệu được cho xem. Nếu dữ liệu thiên lệch, phán đoán của AI cũng thiên lệch.",
+"Ví dụ, nghiên cứu cho thấy hệ thống nhận dạng khuôn mặt được huấn luyện bằng dữ liệu chủ yếu là khuôn mặt da sáng đã nhận sai nhiều hơn với người da tối màu, nhất là phụ nữ. Một trường hợp nổi tiếng khác: một công ty tạo AI từ hồ sơ tuyển dụng trước đây, nhưng AI đã bắt chước sự thiên lệch của việc tuyển dụng ngày trước, khi phần lớn người được tuyển là nam giới, nên công ty đã ngừng dùng nó.",
+"Thiên lệch không phải lúc nào cũng do người xấu đưa vào. Nó có thể xảy ra chỉ vì \"chỉ thu thập dữ liệu dễ thu thập\" hoặc \"dùng nguyên hồ sơ cũ\".",
+"Vì vậy, cả người làm ra AI và người dùng AI đều cần tự hỏi: \"Trong dữ liệu này có những ai, và không có những ai?\""
+]
+},
+{
+"h": "Cùng thảo luận",
+"p": [
+"Hãy nói chuyện với bạn ngồi bên cạnh.",
+"\"Một AI nhận dạng khuôn mặt chỉ được làm từ ảnh của học sinh trong lớp này: nó có hoạt động tốt với người khác không? Nó có thể không hoạt động tốt với những ai?\"",
+"\"Nếu người ở nước bạn dùng một AI được làm ở Nhật Bản, có thể xảy ra thiên lệch gì?\" (ngôn ngữ, thời tiết, đồ ăn, cách tiêu tiền, v.v.)"
+]
+}
+],
+"summary": [
+"Kiểm tra năng lực thật bằng dữ liệu kiểm tra không dùng để học",
+"Không chỉ nhìn độ chính xác, mà xem cả cái gì bị bỏ sót và cái gì bị chặn nhầm",
+"Khớp quá sát với dữ liệu huấn luyện làm mô hình yếu với dữ liệu mới (quá khớp)",
+"Thiên lệch trong dữ liệu trở thành thiên lệch trong phán đoán của AI"
+],
+"quiz": [
+{
+"q": "Câu nào đúng về dữ liệu kiểm tra?",
+"o": [
+"Không dùng để học; dùng ở cuối cùng để kiểm tra năng lực thật",
+"Là dữ liệu được dùng nhiều nhất để học",
+"Là chính dữ liệu huấn luyện, được dùng lại lần nữa",
+"Là dữ liệu không có đáp án đúng"
+],
+"a": 0,
+"e": "Dữ liệu kiểm tra không dùng để học. Nó được dùng để kiểm tra mô hình làm tốt đến đâu với dữ liệu mới."
+},
+{
+"q": "98 trong 100 thư là thư thường. Độ chính xác của AI trả lời \"tất cả là thư thường\" là bao nhiêu?",
+"o": [
+"98%",
+"2%",
+"50%",
+"0%"
+],
+"a": 0,
+"e": "Đúng 98 thư nên là 98%. Nhưng nó không tìm ra được thư rác nào cả."
+},
+{
+"q": "AI ở câu 2 có vấn đề gì?",
+"o": [
+"Độ chính xác cao nhưng không tìm ra được thư rác nào",
+"Độ chính xác quá thấp",
+"Tính toán quá chậm",
+"Chặn nhầm thư thường"
+],
+"a": 0,
+"e": "Chỉ nhìn độ chính xác thì không biết nó có tìm ra thứ mình muốn tìm hay không."
+},
+{
+"q": "Câu nào giải thích quá khớp?",
+"o": [
+"Khớp với dữ liệu huấn luyện nhưng đoán sai nhiều hơn với dữ liệu mới",
+"Không khớp với cả dữ liệu huấn luyện lẫn dữ liệu kiểm tra",
+"Dữ liệu nhiều quá nên học mãi không xong",
+"Là trạng thái đoán đúng nhất trên dữ liệu kiểm tra"
+],
+"a": 0,
+"e": "Quá khớp là khi mô hình học thuộc cả sai lệch ngẫu nhiên trong dữ liệu huấn luyện và trở nên yếu với dữ liệu mới."
+},
+{
+"q": "Nếu cứ làm đường ngày càng phức tạp, thường sẽ xảy ra điều gì?",
+"o": [
+"Sai số trên dữ liệu huấn luyện nhỏ đi, nhưng sai số trên dữ liệu kiểm tra bắt đầu tăng từ một lúc nào đó",
+"Cả hai sai số đều nhỏ đi mãi",
+"Cả hai sai số đều lớn lên mãi",
+"Chỉ sai số trên dữ liệu huấn luyện lớn lên"
+],
+"a": 0,
+"e": "Như đã thấy trong công cụ, sai số huấn luyện cứ giảm, nhưng sai số kiểm tra tăng lên sau một điểm."
+},
+{
+"q": "Đâu KHÔNG phải là cách tốt để ngăn quá khớp?",
+"o": [
+"Vừa nhìn dữ liệu kiểm tra vừa sửa mô hình nhiều lần cho khớp với nó",
+"Thu thập thêm dữ liệu",
+"Không làm mô hình phức tạp hơn mức cần thiết",
+"Dùng dữ liệu kiểm định để quyết định khi nào dừng"
+],
+"a": 0,
+"e": "Nếu chỉnh mô hình theo dữ liệu kiểm tra, nó sẽ quá khớp cả với dữ liệu kiểm tra, và ta không còn biết được năng lực thật của nó."
+},
+{
+"q": "Một AI nhận dạng khuôn mặt học từ dữ liệu chủ yếu là khuôn mặt da sáng. Điều gì dễ xảy ra?",
+"o": [
+"Nhận sai nhiều hơn với người da tối màu",
+"Đúng như nhau với mọi người",
+"Có nhiều ảnh nên không bao giờ sai",
+"Nhận sai nhiều hơn với người da sáng"
+],
+"a": 0,
+"e": "AI không học đủ về những người ít xuất hiện trong dữ liệu. Thiên lệch trong dữ liệu trở thành thiên lệch trong phán đoán."
+},
+{
+"q": "Câu nào đúng về dữ liệu thiên lệch?",
+"o": [
+"Có thể xảy ra chỉ vì dùng dữ liệu dễ thu thập hoặc dùng nguyên hồ sơ cũ",
+"Chỉ xảy ra khi người xấu cố ý đưa vào",
+"Nếu có nhiều dữ liệu thì chắc chắn sẽ biến mất",
+"AI sẽ tự nhận ra và tự sửa"
+],
+"a": 0,
+"e": "Thiên lệch có thể đến từ những cách thu thập dữ liệu bình thường. Điều quan trọng là tự hỏi ai đang bị thiếu trong dữ liệu."
+}
+],
+"next": "Ngày 13/1 (buổi 10): Cách mạng nơ-ron hoạt động",
+"more": [
+[
+"https://developers.google.com/machine-learning/crash-course/overfitting/overfitting",
+"Overfitting — Machine Learning Crash Course (Google)",
+"Giải thích quá khớp bằng biểu đồ sai số trên dữ liệu huấn luyện và dữ liệu kiểm định"
+],
+[
+"https://developers.google.com/machine-learning/crash-course/fairness/types-of-bias",
+"Types of bias — Machine Learning Crash Course (Google)",
+"Giải thích bằng ví dụ các loại thiên lệch mà dữ liệu có thể có"
+],
+[
+"https://teachablemachine.withgoogle.com/",
+"Teachable Machine (Google)",
+"Tạo bộ phân loại ảnh từ dữ liệu cố ý làm cho thiên lệch, rồi thử xem nó nhận sai những người hay đồ vật nào"
+]
+]
+}

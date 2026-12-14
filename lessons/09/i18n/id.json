@@ -1,0 +1,193 @@
+{
+"title": "Evaluasi, overfitting, dan bias data",
+"sub": "Bagaimana memastikan AI menebak dengan benar?",
+"goal": [
+"Menjelaskan mengapa kita memeriksa dengan \"data uji\" yang tidak dipakai untuk belajar",
+"Memberi satu contoh hal yang tidak terlihat dari akurasi saja",
+"Menjelaskan overfitting dengan kata-katamu sendiri",
+"Memberi satu contoh data yang bias membuat keputusan AI menjadi miring"
+],
+"sec": [
+{
+"h": "Ulasan: pembelajaran mesin belajar dari contoh",
+"p": [
+"Minggu lalu kita melihat bahwa pembelajaran mesin mempelajari pola dari contoh (data). Petunjuknya disebut \"fitur\", jawaban yang ingin ditebak disebut \"label\", dan yang dipelajari disebut \"model\". Belajar berarti menggeser garis sedikit demi sedikit agar kesalahan mengecil.",
+"Pertanyaan hari ini: \"Apakah model yang sudah jadi benar-benar berguna?\""
+]
+},
+{
+"h": "Bagaimana memastikan tebakannya benar?",
+"p": [
+"Bayangkan seseorang yang menghafal semua jawaban di buku latihan soal. Ia mendapat nilai penuh untuk soal yang sama, tetapi tidak bisa menjawab saat ujian sungguhan mengubah soalnya sedikit. \"Menghafal\" dan \"memahami\" itu berbeda.",
+"AI juga sama. Walaupun tebakannya benar pada data yang dipakai untuk belajar, belum tentu benar pada data baru.",
+"Karena itu, dalam pembelajaran mesin, data dibagi dua: \"data latih\" untuk belajar, dan \"data uji\" untuk memeriksa kemampuan sebenarnya di akhir. Data uji tidak pernah ditunjukkan saat belajar, sama seperti soal ujian sungguhan tidak ditunjukkan saat kamu belajar.",
+"Biasanya 70–80% data dipakai untuk latihan, dan 20–30% sisanya untuk pengujian."
+]
+},
+{
+"h": "Jebakan akurasi",
+"p": [
+"Ukuran yang sering dipakai adalah \"akurasi\" (persentase jawaban benar). Jika 90 dari 100 jawaban benar, akurasinya 90%. Tetapi akurasi saja tidak menunjukkan semuanya.",
+"Misalnya, 95% email yang kamu terima adalah email biasa. AI yang hanya menjawab \"semuanya biasa\" tanpa berpikir pun mendapat akurasi 95%. Tetapi ia tidak menemukan satu spam pun.",
+"Jadi, pikirkan apa yang ingin ditemukan, dan lihat juga \"berapa yang ditemukan\", \"berapa yang terlewat\", dan \"berapa yang salah diblokir\". Untuk tes kesehatan, yang dikhawatirkan adalah penyakit yang terlewat; untuk spam, yang dikhawatirkan adalah email penting yang salah diblokir. Kesalahan mana yang penting tergantung pada cara AI itu dipakai.",
+"Coba ubah jumlah email spam dan garis skor di alat di bawah."
+],
+"tool": [
+"acc"
+]
+},
+{
+"h": "Overfitting: terlalu banyak menghafal membuatnya lemah pada soal baru",
+"p": [
+"Jika model dibuat lebih rumit, ia makin pas dengan data latih. Ia bahkan bisa menggambar garis berkelok-kelok yang melewati hampir semua titik.",
+"Tetapi jika garis itu dipakai untuk memprediksi data uji, tebakannya bisa makin sering meleset. Ia sudah menghafal bahkan \"variasi kebetulan\" pada data latih. Ini disebut \"overfitting\".",
+"Sebaliknya, garis yang terlalu sederhana bahkan tidak pas dengan data latih. Ini disebut \"underfitting\". Yang pas ada di antara keduanya.",
+"Di alat di bawah, naikkan kerumitan garis sedikit demi sedikit mulai dari 1. Di grafik sebelah kanan, perhatikan bagaimana garis biru (kesalahan pada data latih) dan oranye (kesalahan pada data uji) bergerak."
+],
+"tool": [
+"overfit"
+],
+"wide": true
+},
+{
+"h": "Cara mencegah overfitting",
+"p": [
+"Ada beberapa cara untuk mencegah overfitting.",
+"Pertama, tambah data. Dengan lebih banyak titik, garis tidak mudah tertarik oleh variasi kebetulan. Tekan \"Tambah data latih\" di alat untuk memeriksanya.",
+"Kedua, jangan membuat model lebih rumit dari yang diperlukan.",
+"Ketiga, sisihkan \"data validasi\" yang terpisah dari data uji, lalu tentukan kapan berhenti sambil melihat kesalahannya. Data uji hanya dipakai sekali, di bagian paling akhir. Jika kamu terus menyesuaikan model sambil melihat data uji, model akan mulai pas bahkan dengan data uji."
+]
+},
+{
+"h": "Data yang bias: AI tidak tahu apa pun di luar datanya",
+"p": [
+"AI hanya bisa belajar dari data yang ditunjukkan kepadanya. Jika datanya bias, keputusan AI juga bias.",
+"Misalnya, penelitian menemukan bahwa pengenalan wajah yang dilatih dengan data yang kebanyakan berisi wajah berkulit terang lebih sering salah pada orang berkulit gelap, terutama perempuan. Kasus lain yang terkenal: sebuah perusahaan membuat AI dari catatan perekrutan masa lalunya, tetapi AI itu meniru bias perekrutan dulu, ketika kebanyakan yang diterima adalah laki-laki, sehingga perusahaan berhenti memakainya.",
+"Bias tidak selalu dimasukkan oleh orang jahat. Bias bisa terjadi hanya karena \"mengumpulkan data yang mudah dikumpulkan saja\" atau \"memakai catatan lama apa adanya\".",
+"Karena itu, orang yang membuat AI maupun yang memakainya perlu bertanya: \"Siapa yang ada di data ini, dan siapa yang tidak ada?\""
+]
+},
+{
+"h": "Mari berdiskusi",
+"p": [
+"Diskusikan dengan teman di sebelahmu.",
+"\"AI pengenalan wajah yang dibuat hanya dari foto siswa di kelas ini: apakah akan bekerja dengan baik untuk orang lain? Untuk siapa mungkin tidak bekerja dengan baik?\"",
+"\"Jika orang di negaramu memakai AI yang dibuat di Jepang, bias apa yang mungkin terjadi?\" (bahasa, cuaca, makanan, cara orang membelanjakan uang, dan lain-lain)"
+]
+}
+],
+"summary": [
+"Periksa kemampuan sebenarnya dengan data uji yang tidak dipakai untuk belajar",
+"Jangan hanya melihat akurasi, lihat juga apa yang terlewat dan apa yang salah diblokir",
+"Terlalu pas dengan data latih membuat model lemah pada data baru (overfitting)",
+"Bias pada data menjadi bias pada keputusan AI"
+],
+"quiz": [
+{
+"q": "Mana yang benar tentang data uji?",
+"o": [
+"Tidak dipakai untuk belajar; dipakai di akhir untuk memeriksa kemampuan sebenarnya",
+"Data yang paling banyak dipakai untuk belajar",
+"Data yang sama dengan data latih, dipakai sekali lagi",
+"Data yang tidak punya jawaban benar"
+],
+"a": 0,
+"e": "Data uji tidak dipakai untuk belajar. Data uji dipakai untuk memeriksa seberapa baik model menebak data baru."
+},
+{
+"q": "98 dari 100 email adalah email biasa. Berapa akurasi AI yang menjawab \"semuanya biasa\"?",
+"o": [
+"98%",
+"2%",
+"50%",
+"0%"
+],
+"a": 0,
+"e": "98 jawaban benar, jadi 98%. Tetapi ia tidak menemukan satu spam pun."
+},
+{
+"q": "Apa masalah AI di soal 2?",
+"o": [
+"Akurasinya tinggi, tetapi tidak menemukan satu spam pun",
+"Akurasinya terlalu rendah",
+"Perhitungannya terlalu lambat",
+"Ia salah memblokir email biasa"
+],
+"a": 0,
+"e": "Akurasi saja tidak menunjukkan apakah AI menemukan apa yang ingin kita temukan."
+},
+{
+"q": "Mana yang menjelaskan overfitting?",
+"o": [
+"Pas dengan data latih, tetapi makin sering meleset pada data baru",
+"Tidak pas dengan data latih maupun data uji",
+"Datanya terlalu banyak sehingga belajar tidak pernah selesai",
+"Keadaan yang paling sering benar pada data uji"
+],
+"a": 0,
+"e": "Overfitting terjadi saat model menghafal bahkan variasi kebetulan pada data latih, sehingga lemah pada data baru."
+},
+{
+"q": "Apa yang biasanya terjadi jika garis terus dibuat makin rumit?",
+"o": [
+"Kesalahan pada data latih makin kecil, tetapi kesalahan pada data uji mulai membesar pada suatu titik",
+"Kedua kesalahan terus mengecil",
+"Kedua kesalahan terus membesar",
+"Hanya kesalahan pada data latih yang membesar"
+],
+"a": 0,
+"e": "Seperti yang terlihat di alat, kesalahan latih terus turun, tetapi kesalahan uji naik setelah suatu titik."
+},
+{
+"q": "Mana yang BUKAN cara yang baik untuk mencegah overfitting?",
+"o": [
+"Memperbaiki model berulang kali sambil melihat data uji, agar pas dengannya",
+"Menambah data",
+"Tidak membuat model lebih rumit dari yang diperlukan",
+"Memakai data validasi untuk menentukan kapan berhenti"
+],
+"a": 0,
+"e": "Jika model disesuaikan dengan data uji, model juga mengalami overfitting pada data uji, dan kemampuan sebenarnya tidak bisa diketahui lagi."
+},
+{
+"q": "AI pengenalan wajah belajar dari data yang kebanyakan berisi wajah berkulit terang. Apa yang mungkin terjadi?",
+"o": [
+"Lebih sering salah pada orang berkulit gelap",
+"Sama benarnya untuk semua orang",
+"Fotonya banyak, jadi tidak pernah salah",
+"Lebih sering salah pada orang berkulit terang"
+],
+"a": 0,
+"e": "AI tidak bisa cukup belajar tentang orang yang jarang ada di data. Bias pada data menjadi bias pada keputusan."
+},
+{
+"q": "Mana yang benar tentang data yang bias?",
+"o": [
+"Bisa terjadi hanya karena memakai data yang mudah dikumpulkan saja, atau memakai catatan lama apa adanya",
+"Hanya terjadi jika orang jahat sengaja memasukkannya",
+"Selalu hilang jika datanya banyak",
+"AI menyadarinya dan memperbaikinya sendiri"
+],
+"a": 0,
+"e": "Bias bisa muncul dari cara biasa mengumpulkan data. Penting untuk bertanya siapa yang tidak ada di data."
+}
+],
+"next": "13 Januari (pertemuan 10): Cara kerja jaringan saraf",
+"more": [
+[
+"https://developers.google.com/machine-learning/crash-course/overfitting/overfitting",
+"Overfitting — Machine Learning Crash Course (Google)",
+"Menjelaskan overfitting dengan grafik kesalahan pada data latih dan data validasi"
+],
+[
+"https://developers.google.com/machine-learning/crash-course/fairness/types-of-bias",
+"Types of bias — Machine Learning Crash Course (Google)",
+"Menjelaskan jenis-jenis bias yang bisa ada pada data, dengan contoh"
+],
+[
+"https://teachablemachine.withgoogle.com/",
+"Teachable Machine (Google)",
+"Buat model klasifikasi gambar dari data yang sengaja dibuat bias, lalu uji pada orang atau benda apa model itu salah"
+]
+]
+}
