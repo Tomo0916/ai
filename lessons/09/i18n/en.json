@@ -1,0 +1,193 @@
+{
+"title": "Evaluation, overfitting and biased data",
+"sub": "How do we check that an AI is right?",
+"goal": [
+"Explain why we check with \"test data\" that was not used for learning",
+"Give one example of what accuracy alone does not tell you",
+"Explain overfitting in your own words",
+"Give one example of biased data distorting an AI's decisions"
+],
+"sec": [
+{
+"h": "Review: machine learning learns from examples",
+"p": [
+"Last time we saw that machine learning learns patterns from examples (data). The clues are \"features\", the answer we want is the \"label\", and what it learns is the \"model\". Learning means moving the line little by little so that the error gets smaller.",
+"Today's question: \"Is the finished model really useful?\""
+]
+},
+{
+"h": "How do we check that it is right?",
+"p": [
+"Think of someone who memorised all the answers in a workbook. They get full marks on the same questions, but cannot solve them when the real exam changes them a little. \"Memorising\" and \"understanding\" are different.",
+"AI is the same. Even if it is right on the data used for learning, it may not be right on new data.",
+"So in machine learning, we split the data in two: \"training data\" for learning, and \"test data\" to check its real ability at the end. The test data is never shown during learning, just as the real exam questions are not shown while you study.",
+"Often 70–80% of the data is used for training and the other 20–30% for testing."
+]
+},
+{
+"h": "The accuracy trap",
+"p": [
+"A common measure is \"accuracy\". If 90 of 100 answers are right, the accuracy is 90%. But accuracy alone does not tell you everything.",
+"For example, suppose 95% of the emails you get are normal. An AI that just answers \"all normal\" without thinking gets 95% accuracy. But it finds no spam at all.",
+"So think about what you want to find, and also look at \"how many were found\", \"how many were missed\" and \"how many were stopped by mistake\". For a medical test, missing a disease is the worry; for spam, stopping an important email by mistake is the worry. Which mistake matters depends on how the AI is used.",
+"Try moving the number of spam emails and the score line in the tool below."
+],
+"tool": [
+"acc"
+]
+},
+{
+"h": "Overfitting: memorising too much makes it weak on new problems",
+"p": [
+"If you make the model more complex, it fits the training data more and more closely. It can even draw a wiggly line that passes through almost every point.",
+"But when you use that line to predict the test data, it can miss more. It has memorised even the \"chance variation\" in the training data. This is called \"overfitting\".",
+"On the other hand, a line that is too simple does not fit even the training data. This is called \"underfitting\". The right amount is in between.",
+"In the tool below, raise the complexity of the line step by step from 1. In the graph on the right, watch how the blue (error on training data) and the orange (error on test data) move."
+],
+"tool": [
+"overfit"
+],
+"wide": true
+},
+{
+"h": "How to prevent overfitting",
+"p": [
+"There are several ways to prevent overfitting.",
+"First, get more data. With more points, the line is pulled less by chance variation. Press \"More training data\" in the tool to check.",
+"Second, do not make the model more complex than needed.",
+"Third, keep a separate \"validation data\" set apart from the test data, and decide when to stop while watching its error. The test data is used only once, at the very end. If you keep adjusting while looking at it, the model starts to fit even the test data."
+]
+},
+{
+"h": "Biased data: AI knows nothing outside its data",
+"p": [
+"AI can only learn from the data it is shown. If the data is biased, the AI's decisions are biased too.",
+"For example, research found that face recognition trained on data with mostly lighter-skinned faces made more mistakes on people with darker skin, especially women. Another well-known case: a company built an AI from its past hiring records, but it copied the bias of past hiring, when most hires were men, and the company stopped using it.",
+"Bias is not always added by bad people. It can happen just by \"collecting only the data that was easy to collect\" or \"using old records as they are\".",
+"So both people who make AI and people who use it need to ask: \"Who is in this data, and who is not?\""
+]
+},
+{
+"h": "Let's discuss",
+"p": [
+"Talk with the person next to you.",
+"\"A face recognition AI made only from photos of students in this classroom: would it work well for other people? Who might it not work well for?\"",
+"\"If people in your country used an AI made in Japan, what bias might happen?\" (language, weather, food, how people spend money, and so on)"
+]
+}
+],
+"summary": [
+"Check real ability with test data that was not used for learning",
+"Look not only at accuracy, but also at what was missed and what was stopped by mistake",
+"Fitting the training data too closely makes the model weak on new data (overfitting)",
+"Bias in the data becomes bias in the AI's decisions"
+],
+"quiz": [
+{
+"q": "Which is true about test data?",
+"o": [
+"It is not used for learning; it is used at the end to check real ability",
+"It is the data used most for learning",
+"It is the same data as the training data, used again",
+"It is data with no correct answers"
+],
+"a": 0,
+"e": "Test data is not used for learning. It is used to check how well the model does on new data."
+},
+{
+"q": "98 of 100 emails are normal. What is the accuracy of an AI that answers \"all normal\"?",
+"o": [
+"98%",
+"2%",
+"50%",
+"0%"
+],
+"a": 0,
+"e": "98 answers are right, so 98%. But it finds no spam at all."
+},
+{
+"q": "What is the problem with the AI in question 2?",
+"o": [
+"Its accuracy is high, but it finds no spam at all",
+"Its accuracy is too low",
+"It calculates too slowly",
+"It stops normal emails by mistake"
+],
+"a": 0,
+"e": "Accuracy alone does not tell you whether it finds what you want to find."
+},
+{
+"q": "Which explains overfitting?",
+"o": [
+"It fits the training data, but misses more on new data",
+"It fits neither the training data nor the test data",
+"There is so much data that learning never ends",
+"It is the state that is most right on test data"
+],
+"a": 0,
+"e": "Overfitting is when the model memorises even the chance variation in the training data and becomes weak on new data."
+},
+{
+"q": "What usually happens if you keep making the line more complex?",
+"o": [
+"The error on training data gets smaller, but the error on test data starts to grow at some point",
+"Both errors keep getting smaller",
+"Both errors keep getting bigger",
+"Only the error on training data gets bigger"
+],
+"a": 0,
+"e": "As the tool showed, the training error keeps going down, but the test error goes up after a point."
+},
+{
+"q": "Which is NOT a good way to prevent overfitting?",
+"o": [
+"Fix the model again and again while looking at the test data, to fit it",
+"Get more data",
+"Do not make the model more complex than needed",
+"Use validation data to decide when to stop"
+],
+"a": 0,
+"e": "If you adjust the model to the test data, it overfits even the test data, and you can no longer know its real ability."
+},
+{
+"q": "A face recognition AI learned from data with mostly lighter-skinned faces. What is likely to happen?",
+"o": [
+"It makes more mistakes on people with darker skin",
+"It is equally right for everyone",
+"There are many photos, so it makes no mistakes",
+"It makes more mistakes on people with lighter skin"
+],
+"a": 0,
+"e": "The AI cannot learn enough about people who are rare in the data. Bias in the data becomes bias in decisions."
+},
+{
+"q": "Which is true about biased data?",
+"o": [
+"It can happen just by using only easy-to-collect data or using old records as they are",
+"It happens only when bad people add it on purpose",
+"It always disappears if there is a lot of data",
+"The AI notices and fixes it by itself"
+],
+"a": 0,
+"e": "Bias can come from ordinary ways of collecting data. It is important to ask who is missing from the data."
+}
+],
+"next": "Jan 13 (class 10): How neural networks work",
+"more": [
+[
+"https://developers.google.com/machine-learning/crash-course/overfitting/overfitting",
+"Overfitting — Machine Learning Crash Course (Google)",
+"Explains overfitting with graphs of the error on training data and validation data"
+],
+[
+"https://developers.google.com/machine-learning/crash-course/fairness/types-of-bias",
+"Types of bias — Machine Learning Crash Course (Google)",
+"Explains, with examples, the kinds of bias that data can have"
+],
+[
+"https://teachablemachine.withgoogle.com/",
+"Teachable Machine (Google)",
+"Make an image classifier from deliberately biased data, and test which people or things it gets wrong"
+]
+]
+}

@@ -376,3 +376,19 @@ html[data-board=right] body::after,html[data-board=both] body::after{right:var(-
 .ft-vals figcaption{font-size:13px;font-weight:700;color:var(--sub)}
 .ft-val{display:block;width:100%;height:auto;color:var(--ink)}
 .ngmsg{color:#d23a2f;font-weight:700}
+
+/* lesson 9: overfitting and the accuracy trap */
+.of-grid{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:12px;align-items:start}
+.of-curve{margin:0;background:var(--card);border-radius:12px;padding:8px}
+.of-curve figcaption{font-size:13px;font-weight:700;color:var(--sub);margin-bottom:4px}
+.of-err{display:block;width:100%;height:auto;color:var(--ink)}
+.of-k{font-weight:900}.of-k.tr{color:#2a7de1}.of-k.te{color:#e8890c}
+.of-out{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:baseline;font-size:16px}.of-out b{font-size:22px}
+@container (max-width:560px){.of-grid{grid-template-columns:1fr}}
+.ac-grid{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:3px;margin:10px 0;max-width:620px}
+.ac-c{display:inline-flex;align-items:center;justify-content:center;aspect-ratio:1;border-radius:5px;background:var(--card);border:2px solid transparent;font-size:13px;line-height:1;color:var(--sub);min-width:18px}
+.ac-c.sp{background:#e0473c;color:#fff}
+.ac-c.stop{border-color:var(--ink);box-shadow:inset 0 0 0 2px var(--bg)}
+.ac-key .ac-c{width:22px;vertical-align:middle}
+.ac-out{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:baseline;font-size:16px}.ac-out b{font-size:22px}
+@container (max-width:520px){.ac-grid{grid-template-columns:repeat(10,minmax(0,1fr))}}

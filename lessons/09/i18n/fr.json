@@ -1,0 +1,193 @@
+{
+"title": "Évaluation, surapprentissage et biais des données",
+"sub": "Comment vérifier qu'une IA a raison ?",
+"goal": [
+"Expliquer pourquoi on vérifie avec des « données de test » qui n'ont pas servi à l'apprentissage",
+"Donner un exemple de ce que l'exactitude seule ne montre pas",
+"Expliquer le surapprentissage avec tes propres mots",
+"Donner un exemple de données biaisées qui faussent les décisions d'une IA"
+],
+"sec": [
+{
+"h": "Rappel : l'apprentissage automatique apprend à partir d'exemples",
+"p": [
+"La dernière fois, nous avons vu que l'apprentissage automatique apprend des régularités à partir d'exemples (données). Les indices sont les « caractéristiques », la réponse à deviner est l'« étiquette », et ce qui est appris est le « modèle ». Apprendre, c'est déplacer la droite peu à peu pour que l'erreur diminue.",
+"La question du jour : « Le modèle obtenu est-il vraiment utile ? »"
+]
+},
+{
+"h": "Comment vérifier qu'il a raison ?",
+"p": [
+"Pense à quelqu'un qui a appris par cœur toutes les réponses d'un cahier d'exercices. Il a tout juste sur les mêmes questions, mais il n'y arrive plus quand le vrai examen les change un peu. « Mémoriser » et « comprendre », ce n'est pas pareil.",
+"Pour l'IA, c'est pareil. Même si elle a raison sur les données qui ont servi à l'apprentissage, elle n'a pas forcément raison sur de nouvelles données.",
+"C'est pourquoi, en apprentissage automatique, on sépare les données en deux : les « données d'entraînement » pour apprendre, et les « données de test » pour vérifier le vrai niveau à la fin. Les données de test ne sont jamais montrées pendant l'apprentissage, comme on ne montre pas les questions du vrai examen pendant les révisions.",
+"Souvent, on utilise 70 à 80 % des données pour l'entraînement et les 20 à 30 % restants pour le test."
+]
+},
+{
+"h": "Le piège de l'exactitude",
+"p": [
+"Une mesure courante est l'« exactitude » (le taux de bonnes réponses). Si 90 réponses sur 100 sont justes, l'exactitude est de 90 %. Mais l'exactitude seule ne dit pas tout.",
+"Par exemple, imagine que 95 % des courriels que tu reçois sont normaux. Une IA qui répond simplement « tout est normal », sans réfléchir, obtient 95 % d'exactitude. Mais elle ne trouve aucun spam.",
+"Il faut donc penser à ce que l'on veut trouver, et regarder aussi « combien ont été trouvés », « combien ont été manqués » et « combien ont été bloqués par erreur ». Pour un test médical, manquer une maladie est le vrai danger ; pour les spams, c'est bloquer par erreur un courriel important. L'erreur qui pose problème dépend de l'usage de l'IA.",
+"Essaie de changer le nombre de spams et la ligne de score dans l'outil ci-dessous."
+],
+"tool": [
+"acc"
+]
+},
+{
+"h": "Le surapprentissage : trop mémoriser rend faible face aux nouveaux problèmes",
+"p": [
+"Si on rend le modèle plus complexe, il colle de plus en plus aux données d'entraînement. Il peut même tracer une ligne qui ondule et passe par presque tous les points.",
+"Mais si on utilise cette ligne pour prédire les données de test, elle peut se tromper plus souvent. Elle a mémorisé jusqu'aux « variations dues au hasard » des données d'entraînement. C'est ce qu'on appelle le « surapprentissage ».",
+"À l'inverse, une ligne trop simple ne colle même pas aux données d'entraînement. C'est ce qu'on appelle le « sous-apprentissage ». Le bon niveau se trouve entre les deux.",
+"Dans l'outil ci-dessous, augmente la complexité de la ligne petit à petit, à partir de 1. Sur le graphique de droite, observe comment bougent le bleu (erreur sur les données d'entraînement) et l'orange (erreur sur les données de test)."
+],
+"tool": [
+"overfit"
+],
+"wide": true
+},
+{
+"h": "Comment éviter le surapprentissage",
+"p": [
+"Il existe plusieurs façons d'éviter le surapprentissage.",
+"D'abord, avoir plus de données. Avec plus de points, la ligne est moins tirée par les variations dues au hasard. Appuie sur « Plus de données d'entraînement » dans l'outil pour vérifier.",
+"Ensuite, ne pas rendre le modèle plus complexe que nécessaire.",
+"Enfin, garder à part des « données de validation », séparées des données de test, et décider quand s'arrêter en regardant leur erreur. Les données de test ne servent qu'une seule fois, tout à la fin. Si on continue d'ajuster en les regardant, le modèle se met à coller aussi aux données de test."
+]
+},
+{
+"h": "Les données biaisées : l'IA ne connaît rien en dehors de ses données",
+"p": [
+"Une IA ne peut apprendre qu'à partir des données qu'on lui montre. Si les données sont biaisées, les décisions de l'IA le sont aussi.",
+"Par exemple, des recherches ont montré qu'une reconnaissance faciale entraînée surtout avec des visages à la peau claire se trompait plus souvent avec les personnes à la peau foncée, surtout les femmes. Autre cas connu : une entreprise a créé une IA à partir de ses anciens dossiers d'embauche, mais l'IA a copié le biais des embauches passées, où la plupart des personnes recrutées étaient des hommes, et l'entreprise a arrêté de l'utiliser.",
+"Le biais n'est pas toujours ajouté par des personnes mal intentionnées. Il peut apparaître simplement en « ne collectant que les données faciles à collecter » ou en « utilisant d'anciens dossiers tels quels ».",
+"C'est pourquoi ceux qui créent l'IA comme ceux qui l'utilisent doivent se demander : « Qui est présent dans ces données, et qui n'y est pas ? »"
+]
+},
+{
+"h": "Discutons",
+"p": [
+"Discute avec ton voisin ou ta voisine.",
+"« Une IA de reconnaissance faciale créée uniquement avec des photos des élèves de cette classe : fonctionnerait-elle bien pour d'autres personnes ? Pour qui pourrait-elle mal fonctionner ? »",
+"« Si les gens de ton pays utilisaient une IA créée au Japon, quel biais pourrait apparaître ? » (langue, météo, nourriture, façon de dépenser l'argent, etc.)"
+]
+}
+],
+"summary": [
+"Vérifier le vrai niveau avec des données de test qui n'ont pas servi à l'apprentissage",
+"Ne pas regarder seulement l'exactitude, mais aussi ce qui a été manqué et ce qui a été bloqué par erreur",
+"Coller de trop près aux données d'entraînement rend le modèle faible sur de nouvelles données (surapprentissage)",
+"Un biais dans les données devient un biais dans les décisions de l'IA"
+],
+"quiz": [
+{
+"q": "Quelle phrase est vraie à propos des données de test ?",
+"o": [
+"Elles ne servent pas à l'apprentissage ; on les utilise à la fin pour vérifier le vrai niveau",
+"Ce sont les données les plus utilisées pour l'apprentissage",
+"Ce sont les mêmes données que les données d'entraînement, réutilisées",
+"Ce sont des données sans bonnes réponses"
+],
+"a": 0,
+"e": "Les données de test ne servent pas à l'apprentissage. On les utilise pour vérifier si le modèle réussit bien sur de nouvelles données."
+},
+{
+"q": "Sur 100 courriels, 98 sont normaux. Quelle est l'exactitude d'une IA qui répond « tout est normal » ?",
+"o": [
+"98 %",
+"2 %",
+"50 %",
+"0 %"
+],
+"a": 0,
+"e": "98 réponses sont justes, donc 98 %. Mais elle ne trouve aucun spam."
+},
+{
+"q": "Quel est le problème de l'IA de la question 2 ?",
+"o": [
+"Son exactitude est élevée, mais elle ne trouve aucun spam",
+"Son exactitude est trop faible",
+"Elle calcule trop lentement",
+"Elle bloque des courriels normaux par erreur"
+],
+"a": 0,
+"e": "L'exactitude seule ne dit pas si l'IA trouve ce que l'on veut trouver."
+},
+{
+"q": "Quelle phrase explique le surapprentissage ?",
+"o": [
+"Il colle aux données d'entraînement, mais se trompe plus sur de nouvelles données",
+"Il ne colle ni aux données d'entraînement ni aux données de test",
+"Il y a tellement de données que l'apprentissage ne finit jamais",
+"C'est l'état où il a le plus souvent raison sur les données de test"
+],
+"a": 0,
+"e": "Le surapprentissage, c'est quand le modèle mémorise jusqu'aux variations dues au hasard des données d'entraînement et devient faible sur de nouvelles données."
+},
+{
+"q": "Que se passe-t-il en général si on rend la ligne de plus en plus complexe ?",
+"o": [
+"L'erreur sur les données d'entraînement diminue, mais l'erreur sur les données de test se met à augmenter à partir d'un certain point",
+"Les deux erreurs continuent de diminuer",
+"Les deux erreurs continuent d'augmenter",
+"Seule l'erreur sur les données d'entraînement augmente"
+],
+"a": 0,
+"e": "Comme l'outil l'a montré, l'erreur d'entraînement continue de baisser, mais l'erreur de test remonte à partir d'un certain point."
+},
+{
+"q": "Laquelle n'est PAS une bonne façon d'éviter le surapprentissage ?",
+"o": [
+"Corriger le modèle encore et encore en regardant les données de test, pour qu'il y colle",
+"Avoir plus de données",
+"Ne pas rendre le modèle plus complexe que nécessaire",
+"Utiliser des données de validation pour décider quand s'arrêter"
+],
+"a": 0,
+"e": "Si on ajuste le modèle aux données de test, il fait aussi du surapprentissage sur ces données, et on ne peut plus connaître son vrai niveau."
+},
+{
+"q": "Une IA de reconnaissance faciale a appris avec des données contenant surtout des visages à la peau claire. Que risque-t-il de se passer ?",
+"o": [
+"Elle se trompe plus souvent avec les personnes à la peau foncée",
+"Elle a raison de la même façon pour tout le monde",
+"Il y a beaucoup de photos, donc elle ne se trompe jamais",
+"Elle se trompe plus souvent avec les personnes à la peau claire"
+],
+"a": 0,
+"e": "L'IA ne peut pas assez apprendre sur les personnes rares dans les données. Un biais dans les données devient un biais dans les décisions."
+},
+{
+"q": "Quelle phrase est vraie à propos des données biaisées ?",
+"o": [
+"Le biais peut apparaître simplement en utilisant seulement des données faciles à collecter, ou d'anciens dossiers tels quels",
+"Il apparaît seulement quand des personnes mal intentionnées l'ajoutent exprès",
+"Il disparaît toujours s'il y a beaucoup de données",
+"L'IA le remarque et le corrige toute seule"
+],
+"a": 0,
+"e": "Le biais peut venir de façons ordinaires de collecter les données. Il est important de se demander qui manque dans les données."
+}
+],
+"next": "13 janvier (cours 10) : fonctionnement des réseaux de neurones",
+"more": [
+[
+"https://developers.google.com/machine-learning/crash-course/overfitting/overfitting",
+"Overfitting — Machine Learning Crash Course (Google)",
+"Explique le surapprentissage avec des graphiques de l'erreur sur les données d'entraînement et sur les données de validation"
+],
+[
+"https://developers.google.com/machine-learning/crash-course/fairness/types-of-bias",
+"Types of bias — Machine Learning Crash Course (Google)",
+"Explique, avec des exemples, les différents types de biais que peuvent avoir les données"
+],
+[
+"https://teachablemachine.withgoogle.com/",
+"Teachable Machine (Google)",
+"Crée un modèle de classification d'images avec des données volontairement biaisées, et teste sur quelles personnes ou quels objets il se trompe"
+]
+]
+}
