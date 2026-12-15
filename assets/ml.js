@@ -301,5 +301,5 @@ window.ML = (function () {
     hist = [err(a, b)]; draw();
   }
 
-  return { classify, regress, fit };
+  return { classify, regress, fit, calcBox, fmt, rng, gauss };
 })();
