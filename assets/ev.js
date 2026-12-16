@@ -9,6 +9,32 @@ window.EV = (function () {
   const pct = (a, b) => (b ? (a / b * 100).toFixed(1) + "%" : "—");
   const at = (svg, e, W) => { const b = svg.getBoundingClientRect(); return (e.clientX - b.left) / b.width * W; };
 
+  /* ---------- 0. why we need test data: a memoriser vs. an AI that learned the rule ---------- */
+  function memo(el, u) {
+    const r = rng(77), Q = [];
+    while (Q.length < 20) { const a = 2 + Math.floor(r() * 8), b = 2 + Math.floor(r() * 8); if (!Q.some(q => q[0] === a && q[1] === b)) Q.push([a, b]); }
+    const PR = Q.slice(0, 10), TE = Q.slice(10);
+    let mode = "pr", cheat = false;
+    el.innerHTML = `<h3>${rb(u.moTitle)}</h3><p class="help">${rb(u.moHelp)}</p>
+      <div class="ml-bar"><button type="button" class="chip mo-m" data-m="pr" aria-pressed="true">📘 ${rb(u.moPr)}</button><button type="button" class="chip mo-m" data-m="te" aria-pressed="false">📝 ${rb(u.moTe)}</button>
+        <label class="ml-chk"><input type="checkbox" class="mo-cheat"> 🙈 ${rb(u.moCheat)}</label></div>
+      <div class="mo-grid"></div>
+      <div class="calc-host"></div>
+      <p class="note">${rb(u.moNote)}</p>`;
+    const grid = el.querySelector(".mo-grid"), box = calcBox(el.querySelector(".calc-host"), u);
+    function draw() {
+      const qs = mode === "pr" ? PR : TE, known = cheat ? Q : PR;
+      const memA = q => (known.some(k => k[0] === q[0] && k[1] === q[1]) ? q[0] * q[1] : null);
+      const AIS = [{ e: "🤓", n: u.moMem, f: memA }, { e: "🧠", n: u.moRule, f: q => q[0] * q[1] }];
+      const res = AIS.map(a => qs.map(q => { const v = a.f(q); return { v, ok: v === q[0] * q[1] }; }));
+      grid.innerHTML = AIS.map((a, i) => { const ok = res[i].filter(x => x.ok).length; return `<div class="mo-ai"><div class="mo-h"><span class="em">${a.e}</span><b>${rb(a.n)}</b><span class="mo-sc">${ok} / ${qs.length}</span></div><div class="mo-qs">${qs.map((q, j) => `<span class="mo-q ${res[i][j].ok ? "ok" : "ng"}">${q[0]}×${q[1]} = <b>${res[i][j].v === null ? "？" : res[i][j].v}</b></span>`).join("")}</div></div>`; }).join("");
+      box.set(AIS.map((a, i) => { const ok = res[i].filter(x => x.ok).length; return `<p class="cs-h">${a.e} ${rb(a.n)}</p><p class="mono">${ok} ÷ ${qs.length} = <b>${pct(ok, qs.length)}</b></p>`; }).concat([`<p>${rb(mode === "pr" ? u.moMsgPr : cheat ? u.moMsgCheat : u.moMsgTe)}</p>`]));
+    }
+    el.querySelectorAll(".mo-m").forEach(b => b.onclick = () => { mode = b.dataset.m; el.querySelectorAll(".mo-m").forEach(x => x.setAttribute("aria-pressed", x === b)); draw(); });
+    el.querySelector(".mo-cheat").onchange = e => { cheat = e.target.checked; draw(); };
+    draw();
+  }
+
   /* ---------- 1. accuracy is not enough: 100 mails sorted by the AI's score ---------- */
   function cm(el, u) {
     const N = 100;
@@ -195,5 +221,5 @@ window.EV = (function () {
     draw();
   }
 
-  return { cm, over, bias };
+  return { memo, cm, over, bias };
 })();

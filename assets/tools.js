@@ -461,7 +461,7 @@ window.Tools = (function () {
 
   const all = { binary, text, pixel, color, wave, enc, moji, photo, card, odds, search, sort, nest, flow, lab: (el, u) => window.Lab && window.Lab.mount(el, u),
     classify: (el, u) => window.ML && window.ML.classify(el, u), regress: (el, u) => window.ML && window.ML.regress(el, u), fit: (el, u) => window.ML && window.ML.fit(el, u),
-    cm: (el, u) => window.EV && window.EV.cm(el, u), over: (el, u) => window.EV && window.EV.over(el, u), bias: (el, u) => window.EV && window.EV.bias(el, u),
+    cm: (el, u) => window.EV && window.EV.cm(el, u), over: (el, u) => window.EV && window.EV.over(el, u), bias: (el, u) => window.EV && window.EV.bias(el, u), memo: (el, u) => window.EV && window.EV.memo(el, u),
     neuron: (el, u) => window.NN && window.NN.neuron(el, u), net: (el, u) => window.NN && window.NN.net(el, u), params: (el, u) => window.NN && window.NN.params(el, u) };
   function mount(root, u) { root.querySelectorAll("[data-tool]").forEach(el => { const t = all[el.dataset.tool]; if (t) { el.classList.add("tool"); t(el, u); } }); }
   return { mount };
