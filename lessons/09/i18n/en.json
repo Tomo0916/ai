@@ -1,0 +1,180 @@
+{
+"title": "Evaluation, overfitting and biased data",
+"sub": "Is that AI really smart?",
+"goal": [
+"Explain that an AI is evaluated with test data that was not used for learning",
+"Explain why accuracy is not enough, and what precision and recall mean",
+"Explain what overfitting and biased data are, and how to notice them"
+],
+"sec": [
+{
+"h": "AI needs a test too",
+"p": [
+"Last time we saw that machine learning finds patterns from examples (data). But how can we check whether the AI it learned is really smart?",
+"Think about a school test. If the test has exactly the same questions as the workbook, even someone who just memorised the answers gets 100 points. To see if someone really understands, we must give questions they have never seen.",
+"AI is the same. We split the data we collected into \"training data\" (for practice) and \"test data\" (for the real test). Only the training data is used for learning, and the AI is evaluated with the test data. The answers of the test data must not be seen while learning.",
+"We always use an AI on new data it has never seen. That is why its score on test data is close to its real ability."
+]
+},
+{
+"h": "Accuracy alone does not tell you everything",
+"p": [
+"A common score for an AI is \"accuracy\": the share of all cases it got right. It is easy to understand, but it has a trap.",
+"Imagine 98% of mails are ordinary and only 2% are spam. An AI that thinks about nothing and says \"all ordinary\" still has 98% accuracy. But it has not found a single spam mail.",
+"So we count two kinds of mistakes separately: missing a spam mail (a miss) and calling an ordinary mail spam (a false alarm). The table of the 2 kinds of right answers and the 2 kinds of mistakes is called a \"confusion matrix\".",
+"From the confusion matrix we can calculate \"precision\" (of the mails judged as spam, the share that really were spam) and \"recall\" (of the real spam mails, the share that were found). In the tool below, move the threshold and watch how the two numbers change.",
+"Which mistake is worse depends on the situation. In a medical test a miss is dangerous, so recall is important. For spam, losing an important mail is bad, so we also want few false alarms."
+],
+"tool": [
+"cm"
+],
+"wide": true
+},
+{
+"h": "Overfitting: the memorising trap",
+"p": [
+"If an AI fits the training data too closely, it even memorises the small random variation in it. Then it gets almost full marks on the training data but makes more mistakes on new data. This is called \"overfitting\".",
+"The opposite, when the model is too simple to catch the pattern, is called \"underfitting\". The best point is where the error on the test data is the smallest.",
+"In the tool below you can change how easily the line can bend (its \"degree\"). When the degree goes up, the line tries to pass through every practice point and becomes wiggly. Compare the error on the practice data with the error on the test data.",
+"Ways to prevent overfitting include getting more data, not making the model more complex than needed, and checking with test data."
+],
+"tool": [
+"over"
+],
+"wide": true
+},
+{
+"h": "Biased data",
+"p": [
+"An AI can only learn what is in its training data. If a group hardly appears in the training data, the AI makes many mistakes for that group. This is called \"biased data (bias)\".",
+"The tool below is an AI that tells apples from oranges by weight and redness. If the apples in the training data are almost all red, the AI learns \"not red = orange\" and mistakes green apples for oranges.",
+"The tricky part is that the overall accuracy hardly shows it. If there are few green apples, the overall accuracy looks high even when every green apple is wrong. It is important to check the accuracy for each group separately."
+],
+"tool": [
+"bias"
+]
+},
+{
+"h": "Bias can become a social problem",
+"p": [
+"Biased data is not only about fruit. A 2018 study found that commercial AIs that guess gender from face images made almost no mistakes for lighter-skinned men, but got more than 30% wrong for darker-skinned women. Bias in the training data is thought to be one of the causes.",
+"Also in 2018, it was reported that a large company stopped using an AI that rated job applications. It had learned from past applicants who were mostly men, so it rated women unfairly. AI also learns the human bias that is in past data.",
+"When we make or use AI, it is important to ask: \"Who or what is missing from this data?\" and \"How good is the score for each group?\" People like you, with backgrounds in many countries and languages, have a perspective that is a great strength for noticing such bias."
+]
+}
+],
+"summary": [
+"An AI's real ability is evaluated with test data that was not used for learning",
+"Accuracy is not enough. Separate misses and false alarms with a confusion matrix, and look at precision and recall",
+"Fitting the training data too closely is overfitting, and causes more mistakes on new data",
+"Biased data stays hidden unless you evaluate each group. It can also lead to social problems"
+],
+"quiz": [
+{
+"q": "Which data is used to evaluate an AI's real ability?",
+"o": [
+"Rankings on the internet",
+"The training data used for learning",
+"Test data that was not used for learning",
+"Data the AI made itself"
+],
+"a": 2,
+"e": "To know the score on new data, we evaluate with test data not used for learning."
+},
+{
+"q": "If 98% of mails are ordinary, what is the accuracy of an AI that says \"all ordinary\"?",
+"o": [
+"About 2%",
+"About 98%",
+"50%",
+"0%"
+],
+"a": 1,
+"e": "It is right for 98% of the mails, so accuracy is 98%. But it finds no spam at all."
+},
+{
+"q": "What does \"recall\" mean?",
+"o": [
+"Of the real spam mails, the share that were found",
+"Of all mails, the share that were right",
+"Of the mails judged as spam, the share that really were spam",
+"The time the AI needed to calculate"
+],
+"a": 0,
+"e": "Recall = found ÷ (found + missed). The third option describes precision."
+},
+{
+"q": "For an AI that tests for an illness, which mistake should be especially rare?",
+"o": [
+"Mistakes do not matter",
+"A false alarm: telling a healthy person to get checked",
+"Both are the same",
+"A miss: calling a sick person \"not sick\""
+],
+"a": 3,
+"e": "A miss delays treatment, so a medical test puts weight on fewer misses (higher recall)."
+},
+{
+"q": "What is overfitting?",
+"o": [
+"Bad scores on both training data and new data",
+"Good scores on training data but bad scores on new data",
+"Learning takes too long",
+"There is too much data"
+],
+"a": 1,
+"e": "It has memorised even the small variation in the training data and no longer fits new data. The second option is underfitting."
+},
+{
+"q": "Which is NOT a good way to prevent overfitting?",
+"o": [
+"Not making the model more complex than needed",
+"Getting more data",
+"Learning while looking at the answers of the test data",
+"Checking with test data"
+],
+"a": 2,
+"e": "If the test answers are used for learning, you can no longer know the real ability."
+},
+{
+"q": "If the training data has almost no green apples, what is likely to happen?",
+"o": [
+"Oranges can no longer be guessed",
+"Red apples are often wrong",
+"Every fruit is guessed correctly",
+"Green apples are often wrong"
+],
+"a": 3,
+"e": "An AI only learns what is in its training data, so mistakes increase for small groups."
+},
+{
+"q": "What is important for noticing biased data?",
+"o": [
+"Checking the accuracy for each group separately",
+"Looking only at the overall accuracy",
+"Using less data",
+"Always trusting the AI's judgement"
+],
+"a": 0,
+"e": "Even when overall accuracy is high, a small group can have a bad score."
+}
+],
+"next": "Class 10 (after the winter break) is \"How neural networks work\". Today's ideas, learning by making the error smaller and overfitting, stay just as important in deep learning.",
+"more": [
+[
+"https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall",
+"Google Machine Learning Crash Course",
+"Learn accuracy, precision and recall with interactive diagrams and exercises"
+],
+[
+"http://www.r2d3.us/visual-intro-to-machine-learning-part-2/",
+"A visual introduction to machine learning, part 2 (R2D3)",
+"Overfitting explained with animations of a tree-shaped model"
+],
+[
+"http://gendershades.org/",
+"Gender Shades",
+"The page of a study on bias in face-recognition AI"
+]
+]
+}
