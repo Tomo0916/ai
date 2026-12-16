@@ -3,28 +3,25 @@
 "sub": "AI đó có thật sự thông minh không?",
 "goal": [
 "Giải thích được rằng AI được đánh giá bằng dữ liệu kiểm tra không dùng để học",
-"Giải thích được vì sao chỉ độ chính xác là chưa đủ, và ý nghĩa của precision và recall",
-"Giải thích được quá khớp và dữ liệu thiên lệch là gì, và cách nhận ra chúng"
+"Giải thích được vì sao chỉ độ chính xác là chưa đủ, bằng \"bỏ sót\" và \"báo nhầm\"",
+"Giải thích được quá khớp và dữ liệu thiên lệch là gì"
 ],
 "sec": [
 {
-"h": "AI cũng cần một bài kiểm tra",
+"h": "AI cũng có bài kiểm tra",
 "p": [
-"Buổi trước, chúng ta thấy học máy tìm ra quy luật từ các ví dụ (dữ liệu). Vậy làm sao để biết AI đã học có thật sự thông minh không?",
-"Hãy nghĩ về bài kiểm tra ở trường. Nếu đề thi giống hệt sách bài tập, người chỉ học thuộc đáp án cũng được 100 điểm. Muốn biết ai đó có thật sự hiểu không, phải ra những câu chưa từng gặp.",
-"AI cũng vậy. Dữ liệu thu thập được chia thành \"dữ liệu huấn luyện\" (để luyện tập) và \"dữ liệu kiểm tra\" (để thi thật). Chỉ dùng dữ liệu huấn luyện để học, và đánh giá bằng dữ liệu kiểm tra. Không được xem đáp án của dữ liệu kiểm tra khi học.",
-"Chúng ta luôn dùng AI cho dữ liệu mới chưa từng thấy. Vì vậy, kết quả trên dữ liệu kiểm tra gần với năng lực thật của AI."
-]
+"Nếu đề thi giống hệt sách bài tập, người chỉ học thuộc đáp án cũng được 100 điểm. Muốn thấy năng lực thật, cần những câu chưa từng gặp.",
+"AI cũng vậy. Dữ liệu được chia thành \"dữ liệu huấn luyện\" (để luyện tập) và \"dữ liệu kiểm tra\" (để thi thật). AI chỉ học từ dữ liệu huấn luyện và được đánh giá bằng dữ liệu kiểm tra."
+],
+"pt": "Năng lực thật của AI được đo bằng dữ liệu kiểm tra không dùng để học."
 },
 {
-"h": "Chỉ độ chính xác là chưa đủ",
+"h": "Cái bẫy của độ chính xác",
 "p": [
-"Điểm số hay dùng để đánh giá AI là \"độ chính xác\": tỉ lệ trả lời đúng trên tổng số. Dễ hiểu, nhưng có một cái bẫy.",
-"Ví dụ 98% thư là thư thường và chỉ 2% là thư rác. Một AI không suy nghĩ gì, trả lời \"tất cả là thư thường\" vẫn có độ chính xác 98%. Nhưng nó không tìm được một thư rác nào.",
-"Vì vậy ta đếm riêng hai loại lỗi: bỏ sót thư rác (bỏ sót) và coi thư thường là thư rác (báo nhầm). Bảng 4 ô gồm 2 loại đúng và 2 loại sai gọi là \"ma trận nhầm lẫn\".",
-"Từ ma trận nhầm lẫn, ta tính được \"precision\" (trong các thư bị coi là rác, tỉ lệ thật sự là rác) và \"recall\" (trong các thư rác thật, tỉ lệ được tìm ra). Trong công cụ bên dưới, hãy di chuyển ngưỡng và xem hai con số thay đổi thế nào.",
-"Lỗi nào tệ hơn tùy vào tình huống. Trong xét nghiệm bệnh, bỏ sót rất nguy hiểm nên recall quan trọng. Với thư rác, mất thư quan trọng thì phiền nên cũng muốn ít báo nhầm."
+"Nếu 98% thư là thư thường, AI chỉ cần trả lời \"tất cả là thư thường\" là có độ chính xác 98%. Nhưng nó không tìm được thư rác nào.",
+"Vì vậy ta đếm lỗi theo hai loại: \"bỏ sót\" (bỏ qua thư rác) và \"báo nhầm\" (coi thư thường là thư rác). Lỗi nào tệ hơn tùy tình huống. Trong xét nghiệm bệnh, bỏ sót đặc biệt nguy hiểm."
 ],
+"pt": "Đừng chỉ nhìn độ chính xác: hãy xem riêng bỏ sót và báo nhầm. (Phần tính toán còn cho thấy \"precision\" và \"recall\".)",
 "tool": [
 "cm"
 ],
@@ -33,23 +30,21 @@
 {
 "h": "Quá khớp: cái bẫy học thuộc lòng",
 "p": [
-"Nếu AI khớp quá sát với dữ liệu huấn luyện, nó nhớ cả những dao động nhỏ do tình cờ. Khi đó nó gần như đạt điểm tối đa trên dữ liệu huấn luyện nhưng sai nhiều hơn trên dữ liệu mới. Đây gọi là \"quá khớp\" (overfitting).",
-"Ngược lại, khi mô hình quá đơn giản, không nắm được quy luật, gọi là \"chưa khớp\" (underfitting). Điểm tốt nhất là nơi sai số trên dữ liệu kiểm tra nhỏ nhất.",
-"Trong công cụ bên dưới, bạn có thể thay đổi độ dễ uốn của đường (\"bậc\"). Khi bậc tăng, đường cố đi qua mọi điểm luyện tập và trở nên ngoằn ngoèo. Hãy so sánh sai số trên dữ liệu luyện tập và dữ liệu kiểm tra.",
-"Cách tránh quá khớp gồm: thêm dữ liệu, không làm mô hình phức tạp hơn mức cần thiết, kiểm tra bằng dữ liệu kiểm tra."
+"Nếu AI khớp quá sát dữ liệu huấn luyện, nó nhớ cả dao động tình cờ và sai nhiều hơn trên dữ liệu mới. Đó là \"quá khớp\". Ngược lại, quá đơn giản nên không nắm được quy luật là \"chưa khớp\".",
+"Rất dễ nhận ra: sai số luyện tập nhỏ nhưng sai số kiểm tra lớn thì là quá khớp."
 ],
+"pt": "Luyện tập đạt điểm tối đa mà thi không đạt thì vô nghĩa. Thêm dữ liệu giúp giảm quá khớp.",
 "tool": [
 "over"
-],
-"wide": true
+]
 },
 {
 "h": "Dữ liệu thiên lệch",
 "p": [
-"AI chỉ học được những gì có trong dữ liệu huấn luyện. Nếu một nhóm hầu như không có trong dữ liệu huấn luyện, AI sẽ sai nhiều với nhóm đó. Đây gọi là \"dữ liệu thiên lệch (bias)\".",
-"Công cụ bên dưới là AI phân biệt táo và cam bằng cân nặng và độ đỏ. Nếu táo trong dữ liệu huấn luyện gần như toàn táo đỏ, AI học rằng \"không đỏ = cam\" và nhầm táo xanh thành cam.",
-"Điều khó là độ chính xác tổng thể hầu như không cho thấy điều này. Nếu táo xanh ít, dù sai hết táo xanh, độ chính xác tổng thể vẫn trông cao. Việc kiểm tra độ chính xác của từng nhóm riêng rất quan trọng."
+"AI chỉ học được những gì có trong dữ liệu huấn luyện. Nếu một nhóm hầu như không có ở đó, lỗi với nhóm đó sẽ tăng. Đây gọi là \"dữ liệu thiên lệch (bias)\".",
+"Điều khó là độ chính xác tổng thể hầu như không cho thấy điều này. Hãy kiểm tra độ chính xác của từng nhóm riêng."
 ],
+"pt": "Có nhóm nào bị thiếu không? Độ chính xác của từng nhóm thế nào? Hãy kiểm tra cả hai.",
 "tool": [
 "bias"
 ]
@@ -57,21 +52,21 @@
 {
 "h": "Thiên lệch có thể thành vấn đề xã hội",
 "p": [
-"Dữ liệu thiên lệch không chỉ là chuyện trái cây. Một nghiên cứu năm 2018 cho thấy các AI thương mại đoán giới tính từ ảnh khuôn mặt hầu như không sai với nam giới da sáng, nhưng sai hơn 30% với phụ nữ da sẫm. Sự thiên lệch trong dữ liệu huấn luyện được cho là một trong các nguyên nhân.",
-"Cũng năm 2018, có tin một công ty lớn ngừng dùng AI chấm hồ sơ xin việc. AI này học từ các ứng viên trước đây phần lớn là nam, nên đánh giá bất lợi cho phụ nữ. AI cũng học luôn cả thiên kiến của con người có trong dữ liệu quá khứ.",
-"Khi làm hay dùng AI, cần đặt câu hỏi: \"Dữ liệu này thiếu ai hay thiếu gì?\" và \"Kết quả của từng nhóm thế nào?\" Góc nhìn của các bạn, với nền tảng từ nhiều quốc gia và ngôn ngữ, là sức mạnh lớn để nhận ra những thiên lệch như vậy."
-]
+"Một nghiên cứu năm 2018 cho thấy AI thương mại đoán giới tính từ ảnh khuôn mặt sai hơn 30% với phụ nữ da sẫm. Cùng năm đó, có tin một AI tuyển dụng học từ các ứng viên trước đây phần lớn là nam đã đánh giá bất lợi cho phụ nữ và bị ngừng dùng.",
+"AI cũng học luôn thiên kiến của con người có trong dữ liệu. Góc nhìn của các bạn, với nền tảng từ nhiều quốc gia và ngôn ngữ, là sức mạnh lớn để nhận ra những thiên lệch như vậy."
+],
+"pt": "Khi làm hay dùng AI, hãy hỏi: \"Dữ liệu này có thiếu ai không?\""
 }
 ],
 "summary": [
-"Năng lực thật của AI được đánh giá bằng dữ liệu kiểm tra không dùng để học",
-"Chỉ độ chính xác là chưa đủ. Tách bỏ sót và báo nhầm bằng ma trận nhầm lẫn, và xem cả precision và recall",
-"Khớp quá sát dữ liệu huấn luyện là quá khớp, khiến sai nhiều hơn trên dữ liệu mới",
-"Dữ liệu thiên lệch bị che khuất nếu không đánh giá theo từng nhóm. Nó cũng có thể gây ra vấn đề xã hội"
+"Năng lực AI được đánh giá bằng dữ liệu kiểm tra không dùng để học",
+"Chỉ độ chính xác là chưa đủ. Hãy xem riêng bỏ sót và báo nhầm",
+"Sai số luyện tập nhỏ nhưng sai số kiểm tra lớn = quá khớp",
+"Dữ liệu thiên lệch bị che khuất nếu không đánh giá theo từng nhóm"
 ],
 "quiz": [
 {
-"q": "Dữ liệu nào dùng để đánh giá năng lực thật của AI?",
+"q": "Dữ liệu nào dùng để đánh giá năng lực của AI?",
 "o": [
 "Bảng xếp hạng trên mạng",
 "Dữ liệu huấn luyện đã dùng để học",
@@ -93,15 +88,15 @@
 "e": "Nó đúng với 98% số thư nên độ chính xác là 98%. Nhưng nó không tìm được thư rác nào."
 },
 {
-"q": "\"Recall\" có nghĩa là gì?",
+"q": "Lỗi coi thư rác là \"thư thường\" gọi là gì?",
 "o": [
-"Trong các thư rác thật, tỉ lệ được tìm ra",
-"Trong tất cả thư, tỉ lệ trả lời đúng",
-"Trong các thư bị coi là rác, tỉ lệ thật sự là rác",
-"Thời gian AI tính toán"
+"Bỏ sót",
+"Báo nhầm",
+"Quá khớp",
+"Đúng"
 ],
 "a": 0,
-"e": "Recall = tìm ra ÷ (tìm ra + bỏ sót). Đáp án thứ 3 là precision."
+"e": "Bỏ qua thư rác thật là \"bỏ sót\". Coi thư thường là thư rác là \"báo nhầm\"."
 },
 {
 "q": "Với AI xét nghiệm bệnh, lỗi nào đặc biệt cần giảm?",
@@ -112,18 +107,18 @@
 "Bỏ sót: nói người bệnh là \"không bệnh\""
 ],
 "a": 3,
-"e": "Bỏ sót làm chậm điều trị, nên xét nghiệm bệnh coi trọng việc giảm bỏ sót (recall cao)."
+"e": "Bỏ sót làm chậm điều trị, nên xét nghiệm bệnh coi trọng việc giảm bỏ sót."
 },
 {
 "q": "Quá khớp là trạng thái thế nào?",
 "o": [
-"Kết quả kém trên cả hai",
-"Kết quả tốt trên dữ liệu huấn luyện nhưng kém trên dữ liệu mới",
+"Sai số luyện tập và kiểm tra đều lớn",
+"Sai số luyện tập nhỏ nhưng sai số kiểm tra lớn",
 "Học mất quá nhiều thời gian",
 "Có quá nhiều dữ liệu"
 ],
 "a": 1,
-"e": "AI học thuộc cả dao động nhỏ của dữ liệu huấn luyện nên không hợp với dữ liệu mới. Đáp án 2 là chưa khớp."
+"e": "AI học thuộc dữ liệu huấn luyện nên không hợp với dữ liệu mới. Đáp án 2 là chưa khớp."
 },
 {
 "q": "Cách nào KHÔNG phù hợp để tránh quá khớp?",
@@ -159,7 +154,7 @@
 "e": "Dù độ chính xác tổng thể cao, một nhóm nhỏ vẫn có thể có kết quả kém."
 }
 ],
-"next": "Buổi 10 (sau kỳ nghỉ đông) là \"Cách mạng nơ-ron hoạt động\". Ý tưởng hôm nay, học bằng cách giảm sai số và quá khớp, vẫn quan trọng y như vậy trong học sâu.",
+"next": "Buổi 10 (sau kỳ nghỉ đông) là \"Cách mạng nơ-ron hoạt động\". \"Sai số\" và \"quá khớp\" hôm nay vẫn quan trọng y như vậy trong học sâu.",
 "more": [
 [
 "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall",

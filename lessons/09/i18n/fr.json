@@ -3,28 +3,25 @@
 "sub": "Cette IA est-elle vraiment intelligente ?",
 "goal": [
 "Expliquer qu'une IA s'évalue avec des données de test non utilisées pour l'apprentissage",
-"Expliquer pourquoi l'exactitude ne suffit pas, et ce que signifient la précision et le rappel",
-"Expliquer ce que sont le surapprentissage et les données biaisées, et comment les repérer"
+"Expliquer, avec les oublis et les fausses alertes, pourquoi l'exactitude ne suffit pas",
+"Expliquer ce que sont le surapprentissage et les données biaisées"
 ],
 "sec": [
 {
-"h": "L'IA aussi a besoin d'un examen",
+"h": "L'IA passe aussi des examens",
 "p": [
-"La dernière fois, nous avons vu que l'apprentissage automatique trouve des motifs à partir d'exemples (données). Mais comment vérifier que l'IA obtenue est vraiment intelligente ?",
-"Pensez à un examen scolaire. Si l'examen contient exactement les mêmes questions que le cahier d'exercices, même quelqu'un qui a appris les réponses par cœur aura 100 points. Pour voir si on a vraiment compris, il faut des questions jamais vues.",
-"C'est pareil pour l'IA. On sépare les données en « données d'entraînement » (pour s'exercer) et « données de test » (pour le vrai examen). On apprend seulement avec les données d'entraînement, et on évalue avec les données de test. Il ne faut pas regarder les réponses du test pendant l'apprentissage.",
-"On utilise toujours une IA sur des données nouvelles, jamais vues. C'est pourquoi son score sur les données de test est proche de sa vraie capacité."
-]
+"Si l'examen contient exactement les questions du cahier d'exercices, même quelqu'un qui a seulement appris les réponses par cœur aura 100 points. Pour voir la vraie capacité, il faut des questions jamais vues.",
+"C'est pareil pour l'IA. On sépare les données en « données d'entraînement » (pour s'exercer) et « données de test » (pour le vrai examen). L'IA apprend seulement avec l'entraînement et est évaluée avec le test."
+],
+"pt": "La vraie capacité d'une IA se mesure avec des données de test non utilisées pour apprendre."
 },
 {
-"h": "L'exactitude ne dit pas tout",
+"h": "Le piège de l'exactitude",
 "p": [
-"Le score le plus courant d'une IA est l'« exactitude » : la part des cas où elle a raison. C'est simple à comprendre, mais il y a un piège.",
-"Imaginons que 98 % des mails soient normaux et seulement 2 % des spams. Une IA qui ne réfléchit pas et répond « tout est normal » a quand même 98 % d'exactitude. Mais elle n'a trouvé aucun spam.",
-"On compte donc deux sortes d'erreurs séparément : manquer un spam (un oubli) et classer un mail normal comme spam (une fausse alerte). Le tableau des 2 sortes de bonnes réponses et des 2 sortes d'erreurs s'appelle la « matrice de confusion ».",
-"À partir de la matrice de confusion, on calcule la « précision » (parmi les mails jugés spam, la part qui l'était vraiment) et le « rappel » (parmi les vrais spams, la part trouvée). Dans l'outil ci-dessous, déplace le seuil et regarde comment ces deux nombres changent.",
-"L'erreur la plus grave dépend de la situation. Pour un test médical, un oubli est dangereux : le rappel est important. Pour les spams, perdre un mail important est gênant : on veut aussi peu de fausses alertes."
+"Si 98 % des mails sont normaux, une IA qui répond simplement « tout est normal » a 98 % d'exactitude. Mais elle n'a trouvé aucun spam.",
+"On compte donc deux sortes d'erreurs : les « oublis » (manquer un spam) et les « fausses alertes » (classer un mail normal comme spam). La plus grave dépend de la situation. Pour un test médical, l'oubli est particulièrement dangereux."
 ],
+"pt": "Ne regarde pas seulement l'exactitude : sépare oublis et fausses alertes. (Le calcul montre aussi la « précision » et le « rappel ».)",
 "tool": [
 "cm"
 ],
@@ -33,23 +30,21 @@
 {
 "h": "Le surapprentissage : le piège du par cœur",
 "p": [
-"Si une IA colle trop aux données d'entraînement, elle mémorise même leurs petites variations dues au hasard. Elle a alors presque tout juste sur l'entraînement, mais fait plus d'erreurs sur de nouvelles données. C'est le « surapprentissage ».",
-"À l'inverse, quand le modèle est trop simple pour saisir le motif, on parle de « sous-apprentissage ». Le meilleur point est celui où l'erreur sur les données de test est la plus petite.",
-"Dans l'outil ci-dessous, tu peux changer la facilité avec laquelle la courbe se plie (son « degré »). Plus le degré monte, plus la courbe essaie de passer par tous les points d'exercice et devient ondulée. Compare l'erreur sur les données d'exercice et sur les données de test.",
-"Pour éviter le surapprentissage : avoir plus de données, ne pas rendre le modèle plus complexe que nécessaire, vérifier avec des données de test."
+"Si l'IA colle trop aux données d'entraînement, elle mémorise aussi les variations dues au hasard et se trompe plus sur de nouvelles données. C'est le « surapprentissage ». À l'inverse, être trop simple pour saisir le motif, c'est le « sous-apprentissage ».",
+"C'est facile à repérer : si l'erreur d'exercice est petite mais l'erreur de test grande, c'est du surapprentissage."
 ],
+"pt": "Avoir tout juste à l'exercice ne sert à rien si le test est raté. Plus de données réduit le surapprentissage.",
 "tool": [
 "over"
-],
-"wide": true
+]
 },
 {
 "h": "Les données biaisées",
 "p": [
-"Une IA n'apprend que ce qui se trouve dans ses données d'entraînement. Si un groupe y est presque absent, l'IA se trompe beaucoup pour ce groupe. On parle de « données biaisées (biais) ».",
-"L'outil ci-dessous est une IA qui distingue pommes et oranges par le poids et la rougeur. Si les pommes de l'entraînement sont presque toutes rouges, l'IA apprend « pas rouge = orange » et prend les pommes vertes pour des oranges.",
-"Le problème, c'est que l'exactitude globale le montre à peine. S'il y a peu de pommes vertes, même si elles sont toutes fausses, l'exactitude globale paraît élevée. Il est important de vérifier l'exactitude de chaque groupe séparément."
+"Une IA n'apprend que ce qui est dans ses données d'entraînement. Si un groupe y est presque absent, elle se trompe plus pour ce groupe. On parle de « données biaisées (biais) ».",
+"Le piège : l'exactitude globale le montre à peine. Vérifie l'exactitude de chaque groupe séparément."
 ],
+"pt": "Un groupe manque-t-il ? Quelle est l'exactitude de chaque groupe ? Vérifie les deux.",
 "tool": [
 "bias"
 ]
@@ -57,21 +52,21 @@
 {
 "h": "Le biais peut devenir un problème de société",
 "p": [
-"Les données biaisées ne concernent pas que les fruits. Une étude de 2018 a montré que des IA commerciales qui devinent le genre à partir d'un visage ne se trompaient presque jamais pour les hommes à la peau claire, mais se trompaient dans plus de 30 % des cas pour les femmes à la peau foncée. Le biais des données d'entraînement est considéré comme l'une des causes.",
-"La même année, on a appris qu'une grande entreprise avait arrêté une IA qui évaluait les candidatures. Elle avait appris à partir d'anciens candidats surtout masculins, et notait donc les femmes de façon injuste. L'IA apprend aussi les biais humains présents dans les données du passé.",
-"Quand on crée ou utilise une IA, il faut se demander : « Qui ou quoi manque dans ces données ? » et « Quel est le score de chaque groupe ? » Votre regard, avec vos origines venant de nombreux pays et langues, est une grande force pour repérer ces biais."
-]
+"Une étude de 2018 a montré que des IA commerciales qui devinent le genre à partir d'un visage se trompaient dans plus de 30 % des cas pour les femmes à la peau foncée. La même année, on a appris qu'une IA de recrutement, entraînée sur d'anciens candidats surtout masculins, notait les femmes injustement et avait été arrêtée.",
+"L'IA apprend aussi les biais humains présents dans ses données. Votre regard, venu de nombreux pays et langues, est une grande force pour repérer ces biais."
+],
+"pt": "Quand on crée ou utilise une IA, se demander : « Manque-t-il quelqu'un dans ces données ? »"
 }
 ],
 "summary": [
-"La vraie capacité d'une IA s'évalue avec des données de test non utilisées pour l'apprentissage",
-"L'exactitude ne suffit pas. Séparer oublis et fausses alertes avec la matrice de confusion, et regarder précision et rappel",
-"Coller trop aux données d'entraînement, c'est le surapprentissage : plus d'erreurs sur de nouvelles données",
-"Les données biaisées restent cachées si on n'évalue pas chaque groupe. Elles peuvent créer des problèmes de société"
+"La capacité d'une IA s'évalue avec des données de test non utilisées pour apprendre",
+"L'exactitude ne suffit pas : séparer oublis et fausses alertes",
+"Petite erreur d'exercice mais grande erreur de test = surapprentissage",
+"Les données biaisées restent cachées si on n'évalue pas chaque groupe"
 ],
 "quiz": [
 {
-"q": "Quelles données utilise-t-on pour évaluer la vraie capacité d'une IA ?",
+"q": "Quelles données utilise-t-on pour évaluer la capacité d'une IA ?",
 "o": [
 "Des classements sur Internet",
 "Les données d'entraînement utilisées pour apprendre",
@@ -93,15 +88,15 @@
 "e": "Elle a juste pour 98 % des mails, donc 98 % d'exactitude. Mais elle ne trouve aucun spam."
 },
 {
-"q": "Que signifie le « rappel » ?",
+"q": "Comment s'appelle l'erreur qui consiste à juger un spam « normal » ?",
 "o": [
-"Parmi les vrais spams, la part trouvée",
-"Parmi tous les mails, la part juste",
-"Parmi les mails jugés spam, la part qui l'était vraiment",
-"Le temps de calcul de l'IA"
+"Un oubli",
+"Une fausse alerte",
+"Le surapprentissage",
+"Une bonne réponse"
 ],
 "a": 0,
-"e": "Rappel = trouvés ÷ (trouvés + oublis). La 3e réponse décrit la précision."
+"e": "Manquer un vrai spam est un « oubli ». Classer un mail normal comme spam est une « fausse alerte »."
 },
 {
 "q": "Pour une IA de test médical, quelle erreur faut-il surtout éviter ?",
@@ -112,18 +107,18 @@
 "L'oubli : dire « pas malade » à une personne malade"
 ],
 "a": 3,
-"e": "Un oubli retarde le traitement : on cherche donc moins d'oublis (un meilleur rappel)."
+"e": "Un oubli retarde le traitement : on cherche donc moins d'oublis."
 },
 {
 "q": "Qu'est-ce que le surapprentissage ?",
 "o": [
-"De mauvais scores partout",
-"De bons scores sur l'entraînement mais de mauvais sur de nouvelles données",
+"Grande erreur à l'exercice et au test",
+"Petite erreur d'exercice mais grande erreur de test",
 "L'apprentissage prend trop de temps",
 "Il y a trop de données"
 ],
 "a": 1,
-"e": "L'IA a mémorisé même les petites variations de l'entraînement et ne convient plus aux nouvelles données. La 2e réponse est le sous-apprentissage."
+"e": "L'IA a appris l'entraînement par cœur et ne convient plus aux nouvelles données. La 2e réponse est le sous-apprentissage."
 },
 {
 "q": "Quelle méthode N'EST PAS bonne pour éviter le surapprentissage ?",
@@ -159,7 +154,7 @@
 "e": "Même avec une exactitude globale élevée, un petit groupe peut avoir un mauvais score."
 }
 ],
-"next": "Le cours 10 (après les vacances d'hiver) porte sur « le fonctionnement des réseaux de neurones ». Les idées d'aujourd'hui, apprendre en réduisant l'erreur et le surapprentissage, restent tout aussi importantes en apprentissage profond.",
+"next": "Le cours 10 (après les vacances d'hiver) porte sur « le fonctionnement des réseaux de neurones ». L'« erreur » et le « surapprentissage » d'aujourd'hui restent tout aussi importants en apprentissage profond.",
 "more": [
 [
 "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall",

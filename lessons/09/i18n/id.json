@@ -3,28 +3,25 @@
 "sub": "Apakah AI itu benar-benar pintar?",
 "goal": [
 "Menjelaskan bahwa AI dievaluasi dengan data uji yang tidak dipakai untuk belajar",
-"Menjelaskan mengapa akurasi saja tidak cukup, serta arti presisi dan recall",
-"Menjelaskan apa itu overfitting dan data yang bias, dan cara menyadarinya"
+"Menjelaskan mengapa akurasi saja tidak cukup, dengan memakai \"terlewat\" dan \"alarm palsu\"",
+"Menjelaskan apa itu overfitting dan data yang bias"
 ],
 "sec": [
 {
-"h": "AI juga perlu ujian",
+"h": "AI juga punya ujian",
 "p": [
-"Pertemuan lalu kita melihat bahwa machine learning mencari pola dari contoh (data). Lalu, bagaimana cara memastikan AI yang sudah belajar itu benar-benar pintar?",
-"Bayangkan ujian sekolah. Kalau soal ujian sama persis dengan buku latihan, orang yang hanya menghafal jawaban pun bisa dapat 100. Untuk melihat apakah seseorang benar-benar paham, kita harus memberi soal yang belum pernah dilihat.",
-"AI juga sama. Data yang dikumpulkan dibagi menjadi \"data latih\" (untuk latihan) dan \"data uji\" (untuk ujian sungguhan). Belajar hanya memakai data latih, dan evaluasi memakai data uji. Jawaban data uji tidak boleh dilihat saat belajar.",
-"AI selalu dipakai untuk data baru yang belum pernah dilihat. Karena itu, nilai pada data uji mendekati kemampuan AI yang sebenarnya."
-]
+"Kalau soal ujian sama persis dengan buku latihan, orang yang hanya menghafal jawaban pun bisa dapat 100. Untuk melihat kemampuan sebenarnya, perlu soal yang belum pernah dilihat.",
+"AI juga sama. Data dibagi menjadi \"data latih\" (untuk latihan) dan \"data uji\" (untuk ujian sungguhan). AI belajar hanya dari data latih dan dievaluasi dengan data uji."
+],
+"pt": "Kemampuan AI yang sebenarnya diukur dengan data uji yang tidak dipakai untuk belajar."
 },
 {
-"h": "Akurasi saja tidak cukup",
+"h": "Jebakan akurasi",
 "p": [
-"Nilai AI yang sering dipakai adalah \"akurasi\": berapa bagian dari semua yang benar. Mudah dimengerti, tetapi ada jebakannya.",
-"Misalnya 98% email adalah email biasa dan spam hanya 2%. AI yang tidak berpikir apa-apa dan menjawab \"semua biasa\" pun punya akurasi 98%. Tetapi tidak satu pun spam ditemukan.",
-"Karena itu kesalahan dihitung dalam dua jenis: melewatkan spam (terlewat) dan menganggap email biasa sebagai spam (alarm palsu). Tabel 4 kotak berisi 2 jenis benar dan 2 jenis salah disebut \"confusion matrix\".",
-"Dari confusion matrix kita bisa menghitung \"presisi\" (dari email yang dinilai spam, berapa bagian yang benar-benar spam) dan \"recall\" (dari spam yang sebenarnya, berapa bagian yang ditemukan). Pada alat di bawah, geser ambang batas dan lihat bagaimana kedua angka itu berubah.",
-"Kesalahan mana yang lebih buruk tergantung situasinya. Pada tes penyakit, terlewat itu berbahaya, jadi recall penting. Pada spam, kehilangan email penting itu merepotkan, jadi alarm palsu juga ingin dikurangi."
+"Kalau 98% email adalah email biasa, AI yang hanya menjawab \"semua biasa\" mendapat akurasi 98%. Tetapi tidak satu pun spam ditemukan.",
+"Karena itu kesalahan dihitung dalam dua jenis: \"terlewat\" (melewatkan spam) dan \"alarm palsu\" (menganggap email biasa sebagai spam). Mana yang lebih buruk tergantung situasinya. Pada tes penyakit, terlewat sangat berbahaya."
 ],
+"pt": "Jangan hanya melihat akurasi: lihat terlewat dan alarm palsu secara terpisah. (Di bagian perhitungan bisa dicek juga \"presisi\" dan \"recall\".)",
 "tool": [
 "cm"
 ],
@@ -33,23 +30,21 @@
 {
 "h": "Overfitting: jebakan menghafal",
 "p": [
-"Kalau AI terlalu menyesuaikan diri dengan data latih, AI ikut menghafal variasi kecil yang kebetulan. Akibatnya nilai pada data latih hampir sempurna, tetapi kesalahan pada data baru bertambah. Ini disebut \"overfitting\".",
-"Sebaliknya, kalau model terlalu sederhana sehingga tidak menangkap pola, disebut \"underfitting\". Titik terbaik adalah saat kesalahan pada data uji paling kecil.",
-"Pada alat di bawah, kamu bisa mengubah seberapa mudah garis melengkung (\"derajat\"-nya). Makin tinggi derajatnya, garis berusaha melewati semua titik latihan dan menjadi berliku. Bandingkan kesalahan pada data latihan dan data uji.",
-"Cara mencegah overfitting antara lain: menambah data, tidak membuat model lebih rumit dari yang perlu, dan memeriksa dengan data uji."
+"Kalau AI terlalu menyesuaikan diri dengan data latih, AI ikut menghafal variasi kebetulan dan lebih banyak salah pada data baru. Ini \"overfitting\". Sebaliknya, terlalu sederhana sehingga tidak menangkap pola disebut \"underfitting\".",
+"Cara mengenalinya mudah: kalau kesalahan latihan kecil tetapi kesalahan uji besar, itu overfitting."
 ],
+"pt": "Nilai sempurna saat latihan tidak ada artinya kalau ujiannya gagal. Data yang lebih banyak mengurangi overfitting.",
 "tool": [
 "over"
-],
-"wide": true
+]
 },
 {
 "h": "Data yang bias",
 "p": [
-"AI hanya bisa belajar dari apa yang ada di data latih. Kalau ada kelompok yang hampir tidak ada di data latih, AI banyak salah untuk kelompok itu. Ini disebut \"data yang bias (bias)\".",
-"Alat di bawah adalah AI yang membedakan apel dan jeruk dari berat dan kemerahan. Kalau apel di data latih hampir semuanya apel merah, AI belajar \"tidak merah = jeruk\" dan mengira apel hijau adalah jeruk.",
-"Masalahnya, akurasi keseluruhan hampir tidak menunjukkannya. Kalau apel hijau sedikit, walaupun semua apel hijau salah, akurasi keseluruhan tetap terlihat tinggi. Penting untuk memeriksa akurasi tiap kelompok secara terpisah."
+"AI hanya bisa belajar dari apa yang ada di data latih. Kalau ada kelompok yang hampir tidak ada di sana, kesalahan untuk kelompok itu bertambah. Ini disebut \"data yang bias (bias)\".",
+"Yang merepotkan, akurasi keseluruhan hampir tidak menunjukkannya. Periksa akurasi tiap kelompok secara terpisah."
 ],
+"pt": "Apakah ada kelompok yang kurang? Bagaimana akurasi tiap kelompok? Periksa keduanya.",
 "tool": [
 "bias"
 ]
@@ -57,21 +52,21 @@
 {
 "h": "Bias bisa menjadi masalah sosial",
 "p": [
-"Data yang bias bukan hanya soal buah. Sebuah penelitian tahun 2018 menemukan bahwa AI komersial yang menebak jenis kelamin dari foto wajah hampir tidak pernah salah pada pria berkulit terang, tetapi salah lebih dari 30% pada wanita berkulit gelap. Bias pada data latih dianggap sebagai salah satu penyebabnya.",
-"Pada tahun yang sama, diberitakan bahwa sebuah perusahaan besar berhenti memakai AI untuk menilai lamaran kerja. AI itu belajar dari pelamar masa lalu yang kebanyakan pria, sehingga menilai wanita secara tidak adil. AI juga ikut mempelajari bias manusia yang ada di data masa lalu.",
-"Saat membuat atau memakai AI, penting untuk bertanya: \"Siapa atau apa yang kurang di data ini?\" dan \"Bagaimana nilai tiap kelompok?\" Sudut pandang kalian, dengan latar belakang dari berbagai negara dan bahasa, adalah kekuatan besar untuk menyadari bias seperti ini."
-]
+"Penelitian tahun 2018 menemukan bahwa AI komersial yang menebak jenis kelamin dari foto wajah salah lebih dari 30% pada wanita berkulit gelap. Pada tahun yang sama, diberitakan bahwa AI perekrutan yang belajar dari pelamar masa lalu yang kebanyakan pria menilai wanita secara tidak adil dan dihentikan.",
+"AI juga ikut mempelajari bias manusia yang ada di datanya. Sudut pandang kalian, dengan latar belakang dari berbagai negara dan bahasa, adalah kekuatan besar untuk menyadari bias seperti ini."
+],
+"pt": "Saat membuat atau memakai AI, tanyakan: \"Apakah ada orang yang tidak terwakili di data ini?\""
 }
 ],
 "summary": [
-"Kemampuan AI yang sebenarnya dievaluasi dengan data uji yang tidak dipakai untuk belajar",
-"Akurasi saja tidak cukup. Pisahkan terlewat dan alarm palsu dengan confusion matrix, lihat juga presisi dan recall",
-"Terlalu menyesuaikan dengan data latih adalah overfitting, sehingga kesalahan pada data baru bertambah",
-"Data yang bias tidak terlihat kalau tidak dievaluasi per kelompok. Ini juga bisa menjadi masalah sosial"
+"Kemampuan AI dievaluasi dengan data uji yang tidak dipakai untuk belajar",
+"Akurasi saja tidak cukup. Lihat terlewat dan alarm palsu secara terpisah",
+"Kesalahan latihan kecil tetapi kesalahan uji besar = overfitting",
+"Data yang bias tidak terlihat kalau tidak dievaluasi per kelompok"
 ],
 "quiz": [
 {
-"q": "Data apa yang dipakai untuk mengevaluasi kemampuan AI yang sebenarnya?",
+"q": "Data apa yang dipakai untuk mengevaluasi kemampuan AI?",
 "o": [
 "Peringkat di internet",
 "Data latih yang dipakai untuk belajar",
@@ -93,15 +88,15 @@
 "e": "98% email dijawab benar, jadi akurasinya 98%. Tetapi tidak ada spam yang ditemukan."
 },
 {
-"q": "Apa arti \"recall\"?",
+"q": "Apa nama kesalahan menilai spam sebagai \"biasa\"?",
 "o": [
-"Dari spam yang sebenarnya, bagian yang ditemukan",
-"Dari semua email, bagian yang benar",
-"Dari email yang dinilai spam, bagian yang benar-benar spam",
-"Waktu yang dibutuhkan AI untuk menghitung"
+"Terlewat",
+"Alarm palsu",
+"Overfitting",
+"Benar"
 ],
 "a": 0,
-"e": "Recall = ditemukan ÷ (ditemukan + terlewat). Pilihan ke-3 adalah penjelasan presisi."
+"e": "Melewatkan spam yang sebenarnya disebut \"terlewat\". Menganggap email biasa sebagai spam disebut \"alarm palsu\"."
 },
 {
 "q": "Pada AI tes penyakit, kesalahan mana yang terutama ingin dikurangi?",
@@ -112,18 +107,18 @@
 "Terlewat: menyebut orang sakit \"tidak sakit\""
 ],
 "a": 3,
-"e": "Terlewat membuat pengobatan terlambat, jadi tes penyakit mengutamakan mengurangi yang terlewat (recall tinggi)."
+"e": "Terlewat membuat pengobatan terlambat, jadi tes penyakit mengutamakan mengurangi yang terlewat."
 },
 {
 "q": "Overfitting adalah keadaan seperti apa?",
 "o": [
-"Nilai buruk pada data latih dan data baru",
-"Nilai bagus pada data latih, tetapi buruk pada data baru",
+"Kesalahan latihan dan uji sama-sama besar",
+"Kesalahan latihan kecil tetapi kesalahan uji besar",
 "Belajar memakan waktu terlalu lama",
 "Datanya terlalu banyak"
 ],
 "a": 1,
-"e": "AI menghafal sampai variasi kecil di data latih sehingga tidak cocok dengan data baru. Pilihan ke-2 adalah underfitting."
+"e": "AI menghafal data latih sehingga tidak cocok dengan data baru. Pilihan ke-2 adalah underfitting."
 },
 {
 "q": "Mana yang BUKAN cara yang baik untuk mencegah overfitting?",
@@ -159,7 +154,7 @@
 "e": "Walaupun akurasi keseluruhan tinggi, kelompok kecil bisa punya nilai buruk."
 }
 ],
-"next": "Pertemuan 10 (setelah libur musim dingin) membahas \"Cara kerja jaringan saraf\". Ide hari ini, belajar dengan memperkecil kesalahan dan overfitting, tetap sama pentingnya dalam deep learning.",
+"next": "Pertemuan 10 (setelah libur musim dingin) membahas \"Cara kerja jaringan saraf\". \"Kesalahan\" dan \"overfitting\" hari ini tetap sama pentingnya dalam deep learning.",
 "more": [
 [
 "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall",
