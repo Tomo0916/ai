@@ -456,3 +456,33 @@ button.ne-row:hover{background:#2a7de11a}
 .ex-box{background:#2a7de112;border-left:4px solid #2a7de1;border-radius:8px}
 .ex-box p{margin:2px 0}
 .ex-box .terms{margin:4px 0 0}
+/* lesson 9 brush-up: fishing net, calculation drill, word list */
+.fi-plot{padding:6px}
+.fi-key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin:8px 0;align-items:center}
+.fi-key span{display:inline-flex;align-items:center;gap:6px}
+.fi-key i{display:inline-block;width:14px;height:14px;border-radius:50%}
+.fi-key .k-tp{background:#2fa36b88}.fi-key .k-fp{background:#d23a2f88}.fi-key .k-fn{border:2.5px dashed #e07000;width:11px;height:11px}
+.fi-out small,.dr-tbl small{display:block;font-size:12px;color:var(--sub);font-weight:400}
+.fi-out small{display:inline;font-size:15px}
+.dr-card{background:var(--card);border-radius:12px;padding:12px 16px;margin:10px 0}
+.dr-no{margin:0;font-weight:700;color:var(--acctext);font-size:14px}
+.dr-story{font-size:17px;line-height:1.85;margin:6px 0}
+.dr-q{font-size:19px;font-weight:700;margin:8px 0}
+.dr-ans{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.dr-in{width:7em;min-height:44px;font:inherit;font-size:20px;padding:0 10px;border-radius:10px;border:1px solid var(--rule);background:var(--bg);color:var(--ink)}
+.dr-unit{font-size:18px;font-weight:700}
+.dr-fb{min-height:1.6em;font-weight:700;font-size:17px;margin:8px 0}
+.dr-fb.ok{color:var(--ok)}.dr-fb.ng{color:var(--ng)}
+.dr-tbl-wrap{overflow-x:auto;margin:6px 0}
+.dr-tbl{border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px}
+.dr-tbl th,.dr-tbl td{border:1px solid var(--rule);padding:6px 10px;text-align:center;vertical-align:middle}
+.dr-tbl th{font-size:13px;color:var(--sub);font-weight:700}
+.dr-tbl td{font-size:18px}
+.dr-tbl td.q{color:var(--acctext);font-weight:700}
+.dr-score{font-weight:700;margin:6px 0}
+.terms.gloss{display:grid;gap:6px 18px;margin:0}
+@container (min-width:720px){.terms.gloss{grid-template-columns:minmax(11em,auto) 1fr}.terms.gloss dd{margin:0}}
+.dr-calc .calc-body{max-height:none}
+.dr-tbl th.corner{font-size:11px;font-weight:600;text-align:left;line-height:1.5;white-space:nowrap}
+.dr-tbl th,.dr-tbl td{padding:6px 6px}
+@container (min-width:520px){.dr-tbl th{min-width:4.6em}.dr-tbl td{min-width:3.8em}.dr-tbl th,.dr-tbl td{padding:6px 10px}}

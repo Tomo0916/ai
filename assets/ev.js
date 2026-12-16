@@ -1,6 +1,9 @@
 /* ev.js — lesson 9 tools: evaluation, overfitting and biased data.
  * Each tool has a picture and "🧮 show the calculation" (ML.calcBox from ml.js) with the real numbers put in.
+ *   memo  : a memoriser vs. an AI that learned the rule, tested on practice questions and on new questions
  *   cm    : a spam filter's score and a threshold → the 4 boxes (confusion matrix) → accuracy, precision, recall
+ *   fish  : a fishing net in a pond → recall (fish caught ÷ all fish) and precision (fish ÷ everything in the net)
+ *   drill : a new word problem every time (spam, illness test, factory check) → the 4 boxes → the asked number
  *   over  : fit curves of degree 1–9 to practice data → error on practice data vs. error on test data
  *   bias  : k nearest neighbours (k = 3) trained with few or no green apples → accuracy for each group */
 window.EV = (function () {
@@ -82,6 +85,162 @@ window.EV = (function () {
     el.querySelector(".cm-new").onclick = () => { seed++; gen(); draw(); };
     grid.addEventListener("click", e => { const c = e.target.closest(".cm-m"); if (c) setTh(+c.title); });
     gen(); draw();
+  }
+
+  /* ---------- 3. precision and recall with a fishing net ---------- */
+  function fish(el, u) {
+    const W = 400, H = 260, NF = 12, NT = 18, MINR = 15, MAXR = 230;
+    let seed = 0, items = [], cx = 200, cy = 130, R = 70, drag = false;
+    const gen = () => {
+      const r = rng(41 + seed * 29); items = [];
+      const fx = 130 + r() * 140, fy = 95 + r() * 70;            // the fish swim together around one spot
+      const free = (x, y) => items.every(p => Math.hypot(p.x - x, p.y - y) > 24);
+      for (let g = 0; items.length < NF && g < 4000; g++) { const x = fx + gauss(r) * 62, y = fy + gauss(r) * 46; if (x > 16 && x < W - 16 && y > 16 && y < H - 16 && free(x, y)) items.push({ f: 1, x, y }); }
+      for (let g = 0; items.length < NF + NT && g < 8000; g++) { const x = 16 + r() * (W - 32), y = 16 + r() * (H - 32); if (free(x, y)) items.push({ f: 0, x, y }); }
+      cx = fx; cy = fy; R = 70;
+    };
+    el.innerHTML = `<h3>${rb(u.fiTitle)}</h3><p class="help">${rb(u.fiHelp)}</p>
+      <div class="ml-plot fi-plot"><svg viewBox="0 0 ${W} ${H}" class="ml-svg" role="img" aria-label="${esc(plain(u.fiTitle))}"></svg></div>
+      <div class="fi-key"><span><i class="k-tp"></i>${rb(u.fiTP)}</span><span><i class="k-fn"></i>${rb(u.fiFN)}</span><span><i class="k-fp"></i>${rb(u.fiFP)}</span></div>
+      <label class="ml-slide">${rb(u.fiSize)} <input type="range" min="${MINR}" max="${MAXR}" step="1" class="fi-r"></label>
+      <div class="ml-bar"><button type="button" class="btn fi-big">🕸️ ${rb(u.fiBig)}</button><button type="button" class="btn fi-small">🎯 ${rb(u.fiSmall)}</button><button type="button" class="btn fi-new">🎲 ${rb(u.fiNew)}</button></div>
+      <div class="readout fi-out" aria-live="polite"></div>
+      <div class="calc-host"></div>
+      <p class="note">${rb(u.fiNote)}</p>`;
+    const svg = el.querySelector("svg"), out = el.querySelector(".fi-out"), slider = el.querySelector(".fi-r");
+    const box = calcBox(el.querySelector(".calc-host"), u);
+    function draw() {
+      const inN = p => Math.hypot(p.x - cx, p.y - cy) <= R;
+      const TP = items.filter(p => p.f && inN(p)).length, FN = items.filter(p => p.f && !inN(p)).length;
+      const FP = items.filter(p => !p.f && inN(p)).length, TN = items.filter(p => !p.f && !inN(p)).length;
+      slider.value = R;
+      let h = `<defs><pattern id="fimesh" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0H12M0 0V12" stroke="#1d3c63" stroke-width="1.2" opacity=".35"/></pattern>
+        <linearGradient id="fiwater" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9e8f8"/><stop offset="1" stop-color="#86c6ea"/></linearGradient><clipPath id="ficlip"><rect x="0" y="0" width="${W}" height="${H}" rx="14"/></clipPath></defs>`;
+      h += `<rect x="0" y="0" width="${W}" height="${H}" rx="14" fill="url(#fiwater)"/>`;
+      h += `<g clip-path="url(#ficlip)"><circle cx="${cx}" cy="${cy}" r="${R}" fill="url(#fimesh)" stroke="#1d3c63" stroke-width="3" stroke-dasharray="7 5"/><circle cx="${cx}" cy="${cy}" r="${R}" fill="#ffffff" opacity=".18"/></g>`;
+      items.forEach(p => {
+        const i = inN(p);
+        if (i) h += `<circle cx="${p.x}" cy="${p.y}" r="14" fill="${p.f ? "#2fa36b" : "#d23a2f"}" opacity=".45"/>`;
+        else if (p.f) h += `<circle cx="${p.x}" cy="${p.y}" r="14" fill="none" stroke="#e07000" stroke-width="2.5" stroke-dasharray="4 3"/>`;
+        h += `<text x="${p.x}" y="${p.y + 7}" font-size="20" text-anchor="middle" opacity="${!p.f && !i ? .5 : 1}">${p.f ? "🐟" : "🥫"}</text>`;
+      });
+      svg.innerHTML = h;
+      out.innerHTML = `<span>${rb(u.cmRec)} <b>${pct(TP, TP + FN)}</b> <small>${TP} / ${TP + FN}</small></span><span>${rb(u.cmPre)} <b>${pct(TP, TP + FP)}</b> <small>${TP} / ${TP + FP}</small></span>`;
+      const m = s => `<p class="mono">${s}</p>`;
+      box.set([
+        `<p class="cs-h">${rb(u.fiStep1)}</p>` + m(`🐟 ${esc(plain(u.fiTP))} = ${TP}　🐟 ${esc(plain(u.fiFN))} = ${FN}`) + m(`🥫 ${esc(plain(u.fiFP))} = ${FP}　🥫 ${esc(plain(u.fiTN))} = ${TN}`),
+        `<p class="cs-h">${rb(u.fiStep2)}</p>` + m(`${TP} ÷ (${TP} + ${FN}) = <b>${pct(TP, TP + FN)}</b>`),
+        `<p class="cs-h">${rb(u.fiStep3)}</p>` + (TP + FP ? m(`${TP} ÷ (${TP} + ${FP}) = <b>${pct(TP, TP + FP)}</b>`) : `<p>${rb(u.fiZero)}</p>`),
+        `<p class="cs-h">${rb(u.fiStep4)}</p><p>${rb(u.fiMap)}</p>`
+      ]);
+    }
+    const toSvg = e => { const b = svg.getBoundingClientRect(); return [(e.clientX - b.left) / b.width * W, (e.clientY - b.top) / b.height * H]; };
+    const moveTo = e => { [cx, cy] = toSvg(e); cx = Math.max(0, Math.min(W, cx)); cy = Math.max(0, Math.min(H, cy)); draw(); };
+    svg.addEventListener("pointerdown", e => { drag = true; svg.setPointerCapture(e.pointerId); moveTo(e); });
+    svg.addEventListener("pointermove", e => { if (drag) moveTo(e); });
+    svg.addEventListener("pointerup", () => { drag = false; });
+    slider.addEventListener("input", () => { R = +slider.value; draw(); });
+    el.querySelector(".fi-big").onclick = () => {   // centre of the fish, just big enough for every fish
+      const F = items.filter(p => p.f); cx = F.reduce((s, p) => s + p.x, 0) / F.length; cy = F.reduce((s, p) => s + p.y, 0) / F.length;
+      R = Math.min(MAXR, Math.ceil(Math.max(...F.map(p => Math.hypot(p.x - cx, p.y - cy)))) + 2); draw();
+    };
+    el.querySelector(".fi-small").onclick = () => {   // the spot where the most fish are close together, with a small net
+      const F = items.filter(p => p.f), rr = 42;
+      let best = F[0], bn = -1;
+      F.forEach(p => { const n = F.filter(q => Math.hypot(q.x - p.x, q.y - p.y) <= rr).length - items.filter(q => !q.f && Math.hypot(q.x - p.x, q.y - p.y) <= rr).length * 2; if (n > bn) { bn = n; best = p; } });
+      cx = best.x; cy = best.y; R = rr; draw();
+    };
+    el.querySelector(".fi-new").onclick = () => { seed++; gen(); draw(); };
+    gen(); draw();
+  }
+
+  /* ---------- 4. practice: a new calculation problem every time ---------- */
+  function drill(el, u) {
+    const CTX = ["spam", "ill", "fac"], KIND = ["acc", "acc", "rec", "rec", "rec", "pre", "pre", "pre", "fn", "fp"];   // recall and precision come up most often
+    const RF = [[1, 2], [3, 5], [3, 4], [4, 5], [9, 10], [1, 1]], PF = [[1, 2], [3, 5], [3, 4], [4, 5], [1, 1]];   // recall and precision come out as whole %
+    const gcd = (a, b) => (b ? gcd(b, a % b) : a), lcm = (a, b) => a / gcd(a, b) * b;
+    const pick = a => a[Math.floor(Math.random() * a.length)];
+    const EX = { ctx: "spam", N: 100, P: 16, Q: 15, TP: 12, kind: "rec" };   // the worked example comes first
+    let pb = EX, no = 0, done = false, shown = false;
+    const score = { ok: 0, n: 0 };
+    function make() {
+      for (let g = 0; g < 500; g++) {
+        const [rn, rd] = pick(RF), [pn, pd] = pick(PF);
+        if (rn === rd && pn === pd) continue;
+        const base = lcm(rn, pn), ms = [];
+        for (let m = 1; base * m <= 40; m++) if (base * m >= 4) ms.push(m);
+        if (!ms.length) continue;
+        const TP = base * pick(ms), P = TP * rd / rn, Q = TP * pd / pn;
+        if (P + Q - TP > 60) continue;
+        const N = P + Q - TP <= 22 && Math.random() < 0.4 ? 50 : 100;
+        const p = { ctx: pick(CTX), N, P, Q, TP, kind: pick(KIND) };
+        if (p.kind === pb.kind) continue;
+        return p;
+      }
+      return EX;
+    }
+    const solve = p => {
+      const FN = p.P - p.TP, FP = p.Q - p.TP, TN = p.N - p.TP - FN - FP;
+      const v = { acc: (p.TP + TN) / p.N * 100, rec: p.TP / p.P * 100, pre: p.TP / p.Q * 100, fn: FN, fp: FP }[p.kind];
+      return { FN, FP, TN, v: Math.round(v * 10) / 10 };
+    };
+    const isPct = k => k === "acc" || k === "rec" || k === "pre";
+    el.innerHTML = `<h3>${rb(u.drTitle)}</h3><p class="help">${rb(u.drHelp)}</p>
+      <div class="dr-card"><p class="dr-no"></p><p class="dr-story"></p><p class="dr-q"></p>
+        <div class="dr-ans"><input type="text" inputmode="decimal" autocomplete="off" class="dr-in"><span class="dr-unit"></span><button type="button" class="btn primary dr-check">${rb(u.drCheck)}</button></div>
+        <p class="dr-fb" aria-live="polite"></p>
+        <div class="ml-bar"><button type="button" class="btn dr-hint" aria-expanded="false">💡 ${rb(u.drHint)}</button><button type="button" class="btn dr-how">🧮 ${rb(u.drHow)}</button><button type="button" class="btn dr-next">${rb(u.drNext)} ▶</button></div>
+        <div class="dr-tbl-wrap" hidden></div></div>
+      <p class="dr-score" aria-live="polite"></p>
+      <div class="calc-host dr-calc"></div>
+      <p class="note">${rb(u.drNote)}</p>`;
+    const $ = s => el.querySelector(s), input = $(".dr-in"), fb = $(".dr-fb"), tbl = $(".dr-tbl-wrap");
+    const box = calcBox($(".calc-host"), u);
+    const table = (p, s, full) => {
+      const pos = u["drPos_" + p.ctx], neg = u["drNeg_" + p.ctx], q = v => (full ? `<b>${v}</b>` : "？");
+      return `<table class="dr-tbl"><tr><th class="corner">${rb(u.drSays)}<br>${rb(u.drReal)}</th><th>${rb(pos)}</th><th>${rb(neg)}</th><th>${rb(u.drTotal)}</th></tr>
+        <tr><th>${rb(pos)}</th><td>${p.TP}<small>${rb(u.cmTP)}</small></td><td class="q">${q(s.FN)}<small>${rb(u.cmFN)}</small></td><td>${p.P}</td></tr>
+        <tr><th>${rb(neg)}</th><td class="q">${q(s.FP)}<small>${rb(u.cmFP)}</small></td><td class="q">${q(s.TN)}<small>${rb(u.drTN)}</small></td><td>${full ? p.N - p.P : "？"}</td></tr>
+        <tr><th>${rb(u.drTotal)}</th><td>${p.Q}</td><td>${full ? p.N - p.Q : "？"}</td><td>${p.N}</td></tr></table>`;
+    };
+    const unit = p => (isPct(p.kind) ? "%" : u["drUnit_" + p.ctx]);
+    function steps() {
+      const p = pb, s = solve(p), m = x => `<p class="mono">${x}</p>`, n = k => esc(plain(u[k]));
+      const s1 = `<p class="cs-h">${rb(u.drS1)}</p>` + m(`${n("cmFN")} = ${p.P} − ${p.TP} = <b>${s.FN}</b>`) + m(`${n("cmFP")} = ${p.Q} − ${p.TP} = <b>${s.FP}</b>`) + m(`${n("drTN")} = ${p.N} − ${p.TP} − ${s.FN} − ${s.FP} = <b>${s.TN}</b>`) + `<div class="dr-tbl-wrap">${table(p, s, true)}</div>`;
+      const f = { acc: `(${p.TP} + ${s.TN}) ÷ ${p.N} = <b>${s.v}%</b>`, rec: `${p.TP} ÷ ${p.P} = <b>${s.v}%</b>`, pre: `${p.TP} ÷ ${p.Q} = <b>${s.v}%</b>`, fn: `${p.P} − ${p.TP} = <b>${s.v}</b>`, fp: `${p.Q} − ${p.TP} = <b>${s.v}</b>` }[p.kind];
+      return [s1, `<p class="cs-h">${rb(u.drS2)}</p><p>${rb(u["drF_" + p.kind])}</p>` + m(f)];
+    }
+    const reveal = () => { shown = true; box.set(steps()); $(".calc").open = true; };
+    function draw() {
+      const p = pb, s = solve(p);
+      $(".dr-no").innerHTML = no ? rb(fill(u.drPr, { n: no })) : rb(u.drEx);
+      $(".dr-story").innerHTML = rb(fill(u["drStory_" + p.ctx], { N: p.N, P: p.P, Q: p.Q, TP: p.TP }));
+      $(".dr-q").innerHTML = rb(u["drQ_" + p.kind]);
+      $(".dr-unit").innerHTML = rb(unit(p));
+      input.setAttribute("aria-label", plain(u["drQ_" + p.kind]));
+      tbl.innerHTML = table(p, s, false);
+      $(".dr-score").innerHTML = score.n ? rb(fill(u.drScore, { a: score.ok, n: score.n })) : "";
+      if (!shown) box.set([`<p>${rb(u.drAfter)}</p>`]);
+    }
+    function check() {
+      const raw = input.value.replace(/[０-９．，]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0)).replace(",", ".").replace(/[%％\s]/g, "");
+      if (raw === "" || isNaN(+raw)) { fb.className = "dr-fb ng"; fb.innerHTML = rb(u.drEmpty); input.focus(); return; }
+      const s = solve(pb), ok = Math.abs(+raw - s.v) < 0.51;
+      if (!done) { score.n++; if (ok) score.ok++; done = true; }
+      fb.className = "dr-fb " + (ok ? "ok" : "ng");
+      fb.innerHTML = ok ? "✓ " + rb(u.drRight) : "✗ " + rb(fill(u.drWrong, { a: s.v + plain(unit(pb)) }));
+      reveal(); draw();
+    }
+    $(".dr-check").onclick = check;
+    input.addEventListener("keydown", e => { if (e.key === "Enter") check(); });
+    $(".dr-hint").onclick = () => { tbl.hidden = !tbl.hidden; $(".dr-hint").setAttribute("aria-expanded", String(!tbl.hidden)); };
+    $(".dr-how").onclick = reveal;
+    $(".dr-next").onclick = () => {
+      pb = make(); no++; done = false; shown = false;
+      input.value = ""; fb.className = "dr-fb"; fb.innerHTML = ""; tbl.hidden = true; $(".dr-hint").setAttribute("aria-expanded", "false"); $(".calc").open = false;
+      draw();
+    };
+    draw();
   }
 
   /* ---------- 2. overfitting: memorising the practice data ---------- */
@@ -221,5 +380,5 @@ window.EV = (function () {
     draw();
   }
 
-  return { memo, cm, over, bias };
+  return { memo, cm, fish, drill, over, bias };
 })();
