@@ -402,3 +402,22 @@ html[data-board=right] body::after,html[data-board=both] body::after{right:var(-
 .bs-bar i{display:block;height:100%;border-radius:7px;transition:width .25s}
 .bs-row b{text-align:right;font-variant-numeric:tabular-nums}
 .bs-row small{color:var(--sub);font-variant-numeric:tabular-nums}
+.cm-key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin:8px 0;align-items:center}
+.cm-key span{display:inline-flex;align-items:center;gap:6px}
+.cm-key i{display:inline-block;width:14px;height:14px;border-radius:3px}
+.cm-key .k-no{background:#5b84b133;border:1px solid #5b84b1}.cm-key .k-sp{background:#e0473c40;border:1px solid #e0473c}.cm-key .k-ng{border:2.5px solid currentColor}
+.cm-grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;background:var(--card);border-radius:12px;padding:8px}
+@container (min-width:720px){.cm-grid{grid-template-columns:repeat(20,minmax(0,1fr))}}
+.cm-m{position:relative;aspect-ratio:1;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:11px;cursor:pointer;font-variant-numeric:tabular-nums}
+.cm-m.no{background:#5b84b133;color:#3c628c}.cm-m.sp{background:#e0473c40;color:#a5281f;font-weight:700}
+.cm-m.ng{outline:2.5px solid var(--ink);outline-offset:-2.5px}
+.cm-m b{position:absolute;right:-2px;top:-6px;font-size:13px}
+.ov-modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.ov-mode{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 6px;border-radius:12px;border:2px solid var(--rule);background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+.ov-mode .em{font-size:28px}.ov-mode small{color:var(--sub);font-size:12px}
+.ov-mode[aria-pressed=true]{border-color:var(--acc);background:var(--accsoft)}
+.ov-bars{display:grid;gap:8px;margin:12px 0}
+.ov-verdict{margin:0;font-weight:700;font-size:16px}
+.ov-bars .bs-row{grid-template-columns:minmax(9em,auto) 1fr 5em}
+.point{background:var(--accsoft);border-left:4px solid var(--acc);border-radius:8px;padding:10px 14px;font-weight:600}
+.point b{display:block;font-size:13px;color:var(--acc);margin-bottom:2px}
