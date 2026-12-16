@@ -421,3 +421,19 @@ html[data-board=right] body::after,html[data-board=both] body::after{right:var(-
 .ov-bars .bs-row{grid-template-columns:minmax(9em,auto) 1fr 5em}
 .point{background:var(--accsoft);border-left:4px solid var(--acc);border-radius:8px;padding:10px 14px;font-weight:600}
 .point b{display:block;font-size:13px;color:var(--acc);margin-bottom:2px}
+/* lesson 10: neural networks */
+.nn-sl span{min-width:2em;font-weight:700;font-family:ui-monospace,Menlo,monospace}
+.ne-tab{display:grid;gap:2px;margin:10px 0;font-variant-numeric:tabular-nums}
+.ne-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) 3em 2em;gap:4px;align-items:center;text-align:right;padding:4px 8px;border-radius:8px;font:inherit;font-size:14px;color:var(--ink);background:none;border:0;cursor:pointer}
+.ne-row.th{font-weight:700;color:var(--sub);font-size:12px;cursor:default;border-bottom:1px solid var(--rule);border-radius:0}
+button.ne-row:hover{background:#2a7de11a}
+.ne-row.on{background:var(--accsoft);box-shadow:inset 3px 0 0 var(--acc)}
+.ne-out{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:baseline;font-size:16px}
+.ne-out b{font-size:22px}
+.pa-layers{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px;margin:10px 0}
+.pa-l{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--sub);font-weight:700}
+.pa-l input{width:6.5em;min-height:40px;font:inherit;font-size:17px;padding:0 8px;border-radius:8px;border:1px solid var(--rule);background:var(--card);color:var(--ink)}
+.pa-arrow{font-size:20px;color:var(--sub);padding-bottom:8px}
+.pa-out b{font-size:26px}
+.nt-grid{max-width:760px}
+.nt-net{max-height:300px;width:100%}
