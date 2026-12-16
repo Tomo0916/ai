@@ -122,7 +122,7 @@
 "Saat ambang batas digeser, sering kali yang satu naik dan yang lain turun. Kita memilih keseimbangan yang pas sesuai situasi."
 ],
 "ex": [
-"Bayangkan jaring untuk menangkap ikan di kolam. Kalau ada 10 ikan dan tertangkap 8, recall-nya 8 ÷ 10 = 80%. Kalau isi jaring 8 ikan dan 2 kaleng kosong, presisinya 8 ÷ 10 = 80%. Jaring yang lebih besar menangkap lebih banyak ikan (recall ↑) tetapi sampahnya juga bertambah (presisi ↓)."
+"Bayangkan jaring untuk menangkap ikan di kolam. Kalau ada 10 ikan dan tertangkap 8, recall-nya 8 ÷ 10 = 80%. Kalau isi jaring 8 ikan dan 2 kaleng kosong, presisinya 8 ÷ 10 = 80%. Jaring yang lebih besar menangkap lebih banyak ikan (recall ↑) tetapi sampahnya juga bertambah (presisi ↓). Geser jaring di alatnya untuk mengecek."
 ],
 "terms": [
 [
@@ -140,6 +140,29 @@
 "Ada 20 spam. AI menilai 25 email sebagai spam, dan 15 di antaranya benar-benar spam. Berapa recall dan presisinya?",
 "Recall = 15 ÷ 20 = 75%. Presisi = 15 ÷ 25 = 60%. Terlewat 20 − 15 = 5 email, alarm palsu 25 − 15 = 10 email."
 ]
+],
+"tool": [
+"fish"
+]
+},
+{
+"h": "Latihan: hitung sendiri",
+"p": [
+"Ayo berlatih perhitungan yang sudah dipelajari dalam berbagai situasi. Bukan hanya spam: untuk tes penyakit atau pemeriksaan produk di pabrik, cara berpikirnya sama persis.",
+"Kuncinya, masukkan dulu angka-angka ke \"4 kotak\". Kalau sudah tahu ditemukan, terlewat, alarm palsu, dan benar \"tidak\", akurasi, recall, dan presisi semuanya bisa dihitung dengan pembagian."
+],
+"ex": [
+"Untuk tes penyakit: menilai orang sakit \"mungkin sakit\" = ditemukan; melewatkan orang sakit = terlewat; menilai orang sehat \"mungkin sakit\" = alarm palsu; menilai orang sehat \"tidak sakit\" = benar \"tidak\"."
+],
+"pt": "Masukkan dulu ke 4 kotak → sisanya tinggal membagi.",
+"think": [
+[
+"Apa yang terjadi kalau AI pemeriksa di pabrik melewatkan produk cacat? Bagaimana kalau alarm palsu?",
+"Kalau terlewat, produk rusak sampai ke tangan pelanggan. Kalau alarm palsu, produk bagus dibuang sia-sia atau harus diperiksa lagi. Mana yang lebih buruk tergantung produknya. Misalnya untuk rem mobil, terlewat sangat berbahaya."
+]
+],
+"tool": [
+"drill"
 ]
 },
 {
@@ -181,7 +204,7 @@
 "h": "Cara mencegah overfitting",
 "p": [
 "Ada beberapa cara mencegah overfitting. Pertama, menambah data. Dengan banyak contoh, AI tidak mudah terbawa variasi kebetulan.",
-"Kedua, tidak membuat model lebih rumit dari yang perlu. Di alat di bawah pun, garis mengalami overfitting saat terlalu mudah melengkung. Ketiga, memeriksa nilai di tengah proses belajar dan berhenti saat nilai uji mulai turun.",
+"Kedua, tidak membuat model lebih rumit dari yang perlu. Di alat \"Overfitting: jebakan menghafal\" pun, garis mengalami overfitting saat terlalu mudah melengkung. Ketiga, memeriksa nilai di tengah proses belajar dengan data yang tidak dipakai untuk belajar, lalu berhenti saat nilainya mulai turun (early stopping).",
 "Dalam pengembangan nyata, data sering dibagi tiga: \"latih\", \"validasi\", dan \"uji\". Model disetel berulang kali dengan data validasi, dan data uji dipakai hanya sekali di akhir. Dengan begitu model juga tidak disesuaikan dengan data uji."
 ],
 "ex": [
@@ -191,12 +214,16 @@
 [
 "Data validasi",
 "Data terpisah dari data latih yang dipakai untuk menyetel model. Seperti try out."
+],
+[
+"Early stopping (berhenti lebih awal)",
+"Memeriksa nilai di tengah proses belajar dan berhenti saat nilainya mulai turun."
 ]
 ],
 "pt": "Tambah data, buat model sederhana, periksa dengan data validasi.",
 "think": [
 [
-"Di alat overfitting di bawah, apa yang terjadi pada garis \"Penghafal\" kalau data latihan dinaikkan dari 10 menjadi 30?",
+"Di alat \"Overfitting: jebakan menghafal\", tetap pada \"🤓 Penghafal\" lalu ubah data latihan dari 10 menjadi 30. Apa yang terjadi pada garisnya?",
 "Garis menjadi tenang dan kesalahan uji turun, karena data yang lebih banyak mengurangi overfitting."
 ]
 ]
@@ -206,7 +233,7 @@
 "p": [
 "AI hanya bisa belajar dari apa yang ada di data latih. Kalau ada kelompok yang hampir tidak ada di data latih, AI tidak mengenal kelompok itu dan mudah salah. Ini disebut \"data yang bias (bias)\".",
 "Yang merepotkan, akurasi keseluruhan hampir tidak menunjukkannya. Walaupun semua jawaban untuk kelompok kecil salah, akurasi keseluruhan hampir tidak turun kalau kelompoknya kecil.",
-"Karena itu penting memeriksa akurasi tiap kelompok secara terpisah. Buat data latih sendiri di alat di bawah dan coba."
+"Karena itu penting memeriksa akurasi tiap kelompok secara terpisah. Buat data latih sendiri di alatnya dan coba."
 ],
 "ex": [
 "AI pengenal tulisan tangan yang hanya belajar dari tulisan tangan Jepang mungkin mudah salah membaca kebiasaan menulis orang dari negara lain. AI pengenal suara yang hanya belajar dari suara orang dewasa mungkin sulit mendengar suara anak-anak."
@@ -312,6 +339,28 @@
 ],
 "a": 1,
 "e": "Recall = ditemukan ÷ spam sebenarnya = 6 ÷ 10 = 60%."
+},
+{
+"q": "Dari 20 email yang dinilai spam oleh AI, 15 benar-benar spam. Berapa presisinya?",
+"o": [
+"15%",
+"25%",
+"20%",
+"75%"
+],
+"a": 3,
+"e": "Presisi = ditemukan ÷ email yang dinilai spam = 15 ÷ 20 = 75%."
+},
+{
+"q": "Saat menangkap ikan di kolam, biasanya apa yang terjadi kalau jaringnya dibuat sangat besar?",
+"o": [
+"Recall naik, tetapi presisi cenderung turun",
+"Recall dan presisi pasti menjadi 100%",
+"Recall turun dan presisi naik",
+"Tidak ada yang berubah"
+],
+"a": 0,
+"e": "Hampir semua ikan tertangkap (recall ↑), tetapi sampah juga banyak masuk (presisi ↓). Sama seperti menurunkan ambang batas."
 },
 {
 "q": "Pada AI tes penyakit, kesalahan mana yang terutama ingin dikurangi?",

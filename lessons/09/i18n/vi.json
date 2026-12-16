@@ -122,7 +122,7 @@
 "Khi dịch ngưỡng, thường cái này tăng thì cái kia giảm. Ta chọn điểm cân bằng phù hợp với tình huống."
 ],
 "ex": [
-"Hãy nghĩ đến tấm lưới bắt cá trong ao. Ao có 10 con cá, bắt được 8 con thì recall là 8 ÷ 10 = 80%. Trong lưới có 8 con cá và 2 vỏ lon thì precision là 8 ÷ 10 = 80%. Lưới to hơn bắt được nhiều cá hơn (recall ↑) nhưng rác cũng nhiều hơn (precision ↓)."
+"Hãy nghĩ đến tấm lưới bắt cá trong ao. Ao có 10 con cá, bắt được 8 con thì recall là 8 ÷ 10 = 80%. Trong lưới có 8 con cá và 2 vỏ lon thì precision là 8 ÷ 10 = 80%. Lưới to hơn bắt được nhiều cá hơn (recall ↑) nhưng rác cũng nhiều hơn (precision ↓). Hãy di chuyển lưới trong công cụ để kiểm tra."
 ],
 "terms": [
 [
@@ -140,6 +140,29 @@
 "Có 20 thư rác. AI coi 25 thư là rác, trong đó 15 thư thật sự là rác. Recall và precision là bao nhiêu?",
 "Recall = 15 ÷ 20 = 75%. Precision = 15 ÷ 25 = 60%. Bỏ sót 20 − 15 = 5 thư, báo nhầm 25 − 15 = 10 thư."
 ]
+],
+"tool": [
+"fish"
+]
+},
+{
+"h": "Luyện tập: tự tính",
+"p": [
+"Hãy luyện các phép tính đã học trong nhiều tình huống khác nhau. Không chỉ thư rác: với xét nghiệm bệnh hay kiểm tra sản phẩm trong nhà máy, cách suy nghĩ hoàn toàn giống nhau.",
+"Bí quyết là trước hết sắp các con số vào \"4 ô\". Khi đã biết tìm ra, bỏ sót, báo nhầm và đúng là \"không\", ta tính được độ chính xác, recall và precision chỉ bằng phép chia."
+],
+"ex": [
+"Với xét nghiệm bệnh: nói người bệnh \"có thể bị bệnh\" = tìm ra; bỏ qua người bệnh = bỏ sót; nói người khỏe \"có thể bị bệnh\" = báo nhầm; nói người khỏe \"không bệnh\" = đúng là \"không\"."
+],
+"pt": "Trước hết sắp vào 4 ô → sau đó chỉ cần chia.",
+"think": [
+[
+"Nếu AI kiểm tra trong nhà máy bỏ sót sản phẩm lỗi thì sao? Nếu báo nhầm thì sao?",
+"Nếu bỏ sót, sản phẩm hỏng sẽ đến tay khách hàng. Nếu báo nhầm, sản phẩm tốt bị bỏ phí hoặc phải kiểm tra lại, tốn công. Lỗi nào tệ hơn tùy sản phẩm: ví dụ với phanh ô tô, bỏ sót rất nguy hiểm."
+]
+],
+"tool": [
+"drill"
 ]
 },
 {
@@ -181,7 +204,7 @@
 "h": "Cách tránh quá khớp",
 "p": [
 "Có vài cách tránh quá khớp. Thứ nhất là thêm dữ liệu. Có nhiều ví dụ thì AI ít bị dao động tình cờ kéo theo.",
-"Thứ hai là không làm mô hình phức tạp hơn mức cần. Ở công cụ bên dưới, đường cũng quá khớp khi uốn quá dễ. Thứ ba là kiểm tra điểm trong lúc học và dừng lại khi điểm kiểm tra bắt đầu giảm.",
+"Thứ hai là không làm mô hình phức tạp hơn mức cần. Ở công cụ của \"Quá khớp: cái bẫy học thuộc lòng\", đường cũng quá khớp khi uốn quá dễ. Thứ ba là trong lúc học, kiểm tra điểm bằng dữ liệu không dùng để học và dừng lại khi điểm bắt đầu giảm (dừng sớm).",
 "Trong thực tế, dữ liệu thường được chia làm ba: \"huấn luyện\", \"thẩm định\" và \"kiểm tra\". Mô hình được điều chỉnh nhiều lần bằng dữ liệu thẩm định, còn dữ liệu kiểm tra chỉ dùng một lần ở cuối. Như vậy cũng tránh được việc làm mô hình khớp với dữ liệu kiểm tra."
 ],
 "ex": [
@@ -191,12 +214,16 @@
 [
 "Dữ liệu thẩm định (validation)",
 "Dữ liệu tách riêng khỏi huấn luyện, dùng để điều chỉnh mô hình. Giống kỳ thi thử."
+],
+[
+"Dừng sớm (early stopping)",
+"Kiểm tra điểm trong lúc học và dừng lại khi điểm bắt đầu giảm."
 ]
 ],
 "pt": "Thêm dữ liệu, giữ mô hình đơn giản, kiểm tra bằng dữ liệu thẩm định.",
 "think": [
 [
-"Trong công cụ quá khớp bên dưới, khi tăng dữ liệu luyện tập từ 10 lên 30, đường của AI \"Học thuộc\" thay đổi thế nào?",
+"Ở công cụ của \"Quá khớp: cái bẫy học thuộc lòng\", giữ \"🤓 Học thuộc\" và đổi dữ liệu luyện tập từ 10 lên 30. Đường thay đổi thế nào?",
 "Đường bớt ngoằn ngoèo và sai số kiểm tra giảm, vì thêm dữ liệu giúp giảm quá khớp."
 ]
 ]
@@ -206,7 +233,7 @@
 "p": [
 "AI chỉ học được những gì có trong dữ liệu huấn luyện. Nếu một nhóm hầu như không có trong dữ liệu huấn luyện, AI không biết về nhóm đó và dễ sai. Đây gọi là \"dữ liệu thiên lệch (bias)\".",
 "Điều khó là độ chính xác tổng thể hầu như không cho thấy điều này. Dù sai hết với một nhóm nhỏ, nếu nhóm đó ít thì độ chính xác tổng thể gần như không giảm.",
-"Vì vậy việc kiểm tra độ chính xác của từng nhóm riêng rất quan trọng. Hãy tự tạo dữ liệu huấn luyện trong công cụ bên dưới và thử xem."
+"Vì vậy việc kiểm tra độ chính xác của từng nhóm riêng rất quan trọng. Hãy tự tạo dữ liệu huấn luyện trong công cụ và thử xem."
 ],
 "ex": [
 "AI nhận diện chữ viết tay chỉ học chữ viết tay của người Nhật có thể dễ đọc sai nét chữ đặc trưng của người nước khác. AI nhận diện giọng nói chỉ học giọng người lớn có thể khó nghe giọng trẻ em."
@@ -312,6 +339,28 @@
 ],
 "a": 1,
 "e": "Recall = tìm ra ÷ thư rác thật = 6 ÷ 10 = 60%."
+},
+{
+"q": "Trong 20 thư AI coi là thư rác, có 15 thư thật sự là rác. Precision là bao nhiêu?",
+"o": [
+"15%",
+"25%",
+"20%",
+"75%"
+],
+"a": 3,
+"e": "Precision = tìm ra ÷ số thư AI coi là rác = 15 ÷ 20 = 75%."
+},
+{
+"q": "Khi bắt cá trong ao, nếu làm lưới thật to thì thường sẽ thế nào?",
+"o": [
+"Recall tăng nhưng precision dễ giảm",
+"Recall và precision chắc chắn đều thành 100%",
+"Recall giảm và precision tăng",
+"Không có gì thay đổi"
+],
+"a": 0,
+"e": "Bắt được gần hết cá (recall ↑) nhưng cũng vớt nhiều rác (precision ↓). Giống như hạ ngưỡng."
 },
 {
 "q": "Với AI xét nghiệm bệnh, lỗi nào đặc biệt cần giảm?",

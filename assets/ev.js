@@ -164,18 +164,20 @@ window.EV = (function () {
     let pb = EX, no = 0, done = false, shown = false;
     const score = { ok: 0, n: 0 };
     function make() {
+      let kind = pick(KIND);
+      while (kind === pb.kind) kind = pick(KIND);   // the same kind of question never comes twice in a row
       for (let g = 0; g < 500; g++) {
         const [rn, rd] = pick(RF), [pn, pd] = pick(PF);
         if (rn === rd && pn === pd) continue;
+        if ((kind === "fn" && rn === rd) || (kind === "fp" && pn === pd)) continue;   // "0 misses" / "0 false alarms" is too easy
+        if ((rn === rd || pn === pd) && Math.random() < 0.6) continue;   // 100% is allowed, but only now and then
         const base = lcm(rn, pn), ms = [];
         for (let m = 1; base * m <= 40; m++) if (base * m >= 4) ms.push(m);
         if (!ms.length) continue;
         const TP = base * pick(ms), P = TP * rd / rn, Q = TP * pd / pn;
         if (P + Q - TP > 60) continue;
         const N = P + Q - TP <= 22 && Math.random() < 0.4 ? 50 : 100;
-        const p = { ctx: pick(CTX), N, P, Q, TP, kind: pick(KIND) };
-        if (p.kind === pb.kind) continue;
-        return p;
+        return { ctx: pick(CTX), N, P, Q, TP, kind };
       }
       return EX;
     }
@@ -228,7 +230,7 @@ window.EV = (function () {
       const s = solve(pb), ok = Math.abs(+raw - s.v) < 0.51;
       if (!done) { score.n++; if (ok) score.ok++; done = true; }
       fb.className = "dr-fb " + (ok ? "ok" : "ng");
-      fb.innerHTML = ok ? "✓ " + rb(u.drRight) : "✗ " + rb(fill(u.drWrong, { a: s.v + plain(unit(pb)) }));
+      fb.innerHTML = ok ? "✓ " + rb(u.drRight) : "✗ " + rb(fill(u.drWrong, { a: isPct(pb.kind) ? s.v + "%" : s.v + (u.drSp != null ? u.drSp : " ") + plain(unit(pb)) }));
       reveal(); draw();
     }
     $(".dr-check").onclick = check;

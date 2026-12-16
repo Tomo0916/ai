@@ -122,7 +122,7 @@
 "When you move the threshold, one of them often goes up while the other goes down. We choose a good balance for the situation."
 ],
 "ex": [
-"Think of a net for catching fish in a pond. If the pond has 10 fish and you catch 8, recall is 8 ÷ 10 = 80%. If the net holds 8 fish and 2 empty cans, precision is 8 ÷ 10 = 80%. A bigger net catches more fish (recall ↑) but also more rubbish (precision ↓)."
+"Think of a net for catching fish in a pond. If the pond has 10 fish and you catch 8, recall is 8 ÷ 10 = 80%. If the net holds 8 fish and 2 empty cans, precision is 8 ÷ 10 = 80%. A bigger net catches more fish (recall ↑) but also more rubbish (precision ↓). Move the net in the tool and check it."
 ],
 "terms": [
 [
@@ -140,6 +140,29 @@
 "There are 20 spam mails. The AI judged 25 mails as spam, and 15 of them really were spam. What are recall and precision?",
 "Recall = 15 ÷ 20 = 75%. Precision = 15 ÷ 25 = 60%. Misses: 20 − 15 = 5 mails; false alarms: 25 − 15 = 10 mails."
 ]
+],
+"tool": [
+"fish"
+]
+},
+{
+"h": "Practice: calculate it yourself",
+"p": [
+"Let's practise the calculations so far in different situations. Not only for spam: for a medical test or for checking products in a factory, the way of thinking is exactly the same.",
+"The trick is to sort the numbers into the \"4 boxes\" first. Once you know found, missed, false alarm and correctly \"no\", you can calculate accuracy, recall and precision with simple division."
+],
+"ex": [
+"For a medical test: judging a sick person \"maybe ill\" = found; overlooking a sick person = missed; judging a healthy person \"maybe ill\" = false alarm; judging a healthy person \"not ill\" = correctly \"no\"."
+],
+"pt": "First sort into the 4 boxes → then it is just division.",
+"think": [
+[
+"What happens if a factory's inspection AI misses a defective product? What if it gives a false alarm?",
+"If it misses one, a broken product reaches a customer. With a false alarm, good products are thrown away or have to be checked again. Which is worse depends on the product: for car brakes, for example, a miss is very dangerous."
+]
+],
+"tool": [
+"drill"
 ]
 },
 {
@@ -181,7 +204,7 @@
 "h": "How to prevent overfitting",
 "p": [
 "There are several ways to prevent overfitting. The first is to get more data. With many examples, the AI is less pulled by random variation.",
-"The second is not to make the model more complex than needed. In the tool below, too, the line overfitted when it could bend too easily. The third is to check the score during learning and stop when the test score starts to fall.",
+"The second is not to make the model more complex than needed. In the tool of \"Overfitting: the memorising trap\", too, the line overfitted when it could bend too easily. The third is to check the score during learning with data not used for learning, and to stop when the score starts to fall (early stopping).",
 "In real development, data is often split into three: \"training\", \"validation\" and \"test\". The model is tuned again and again with the validation data, and the test data is used only once at the end. This also prevents fitting the model to the test data."
 ],
 "ex": [
@@ -191,12 +214,16 @@
 [
 "Validation data",
 "Data separate from training, used to tune the model. Like a mock exam."
+],
+[
+"Early stopping",
+"Checking the score during learning and stopping when the score starts to fall."
 ]
 ],
 "pt": "Get more data, keep the model simple, check with validation data.",
 "think": [
 [
-"In the overfitting tool below, what happens to the Memoriser's line when practice data goes from 10 to 30 points?",
+"In the tool of \"Overfitting: the memorising trap\", keep \"🤓 Memoriser\" and change the practice data from 10 to 30 points. What happens to the line?",
 "The line calms down and the test error drops, because more data makes overfitting less likely."
 ]
 ]
@@ -206,7 +233,7 @@
 "p": [
 "An AI can only learn what is in its training data. If a group hardly appears in the training data, the AI does not know that group and easily makes mistakes. This is called \"biased data (bias)\".",
 "The tricky part is that the overall accuracy hardly shows it. Even if every case of a small group is wrong, the overall accuracy barely drops when the group is small.",
-"So it is important to check the accuracy for each group separately. Build your own training data in the tool below and try it."
+"So it is important to check the accuracy for each group separately. Build your own training data in the tool and try it."
 ],
 "ex": [
 "A handwriting AI trained only on Japanese handwriting might misread the handwriting habits of people from other countries. A speech AI trained only on adult voices might have trouble with children's voices."
@@ -312,6 +339,28 @@
 ],
 "a": 1,
 "e": "Recall = found ÷ real spam = 6 ÷ 10 = 60%."
+},
+{
+"q": "Of the 20 mails the AI judged as spam, 15 really were spam. What is the precision?",
+"o": [
+"15%",
+"25%",
+"20%",
+"75%"
+],
+"a": 3,
+"e": "Precision = found ÷ mails judged as spam = 15 ÷ 20 = 75%."
+},
+{
+"q": "When catching fish in a pond, what usually happens if you make the net very big?",
+"o": [
+"Recall goes up, but precision tends to go down",
+"Recall and precision both always become 100%",
+"Recall goes down and precision goes up",
+"Nothing changes"
+],
+"a": 0,
+"e": "You catch almost all the fish (recall ↑), but also lots of rubbish (precision ↓). It is the same as lowering the threshold."
 },
 {
 "q": "For an AI that tests for an illness, which mistake should be especially rare?",

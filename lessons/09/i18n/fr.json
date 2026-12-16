@@ -122,7 +122,7 @@
 "Quand on déplace le seuil, souvent l'un monte pendant que l'autre baisse. On choisit le bon équilibre selon la situation."
 ],
 "ex": [
-"Pensez à un filet pour pêcher dans un étang. S'il y a 10 poissons et que vous en attrapez 8, le rappel est 8 ÷ 10 = 80 %. Si le filet contient 8 poissons et 2 canettes vides, la précision est 8 ÷ 10 = 80 %. Un plus grand filet attrape plus de poissons (rappel ↑) mais aussi plus de déchets (précision ↓)."
+"Pensez à un filet pour pêcher dans un étang. S'il y a 10 poissons et que vous en attrapez 8, le rappel est 8 ÷ 10 = 80 %. Si le filet contient 8 poissons et 2 canettes vides, la précision est 8 ÷ 10 = 80 %. Un plus grand filet attrape plus de poissons (rappel ↑) mais aussi plus de déchets (précision ↓). Déplace le filet dans l'outil pour vérifier."
 ],
 "terms": [
 [
@@ -140,6 +140,29 @@
 "Il y a 20 spams. L'IA a jugé 25 mails comme spam, dont 15 l'étaient vraiment. Quels sont le rappel et la précision ?",
 "Rappel = 15 ÷ 20 = 75 %. Précision = 15 ÷ 25 = 60 %. Oublis : 20 − 15 = 5 mails ; fausses alertes : 25 − 15 = 10 mails."
 ]
+],
+"tool": [
+"fish"
+]
+},
+{
+"h": "Exercice : calcule toi-même",
+"p": [
+"Entraînons-nous aux calculs vus jusqu'ici, dans différentes situations. Pas seulement pour les spams : pour un test médical ou le contrôle de produits en usine, le raisonnement est exactement le même.",
+"L'astuce : ranger d'abord les nombres dans les « 4 cases ». Dès que l'on connaît les trouvés, les oublis, les fausses alertes et les « non » corrects, on peut calculer l'exactitude, le rappel et la précision par de simples divisions."
+],
+"ex": [
+"Pour un test médical : dire « peut-être malade » à une personne malade = trouvé ; manquer une personne malade = oubli ; dire « peut-être malade » à une personne en bonne santé = fausse alerte ; dire « pas malade » à une personne en bonne santé = « non » correct."
+],
+"pt": "D'abord ranger dans les 4 cases → ensuite, il suffit de diviser.",
+"think": [
+[
+"Que se passe-t-il si l'IA de contrôle d'une usine manque un produit défectueux ? Et en cas de fausse alerte ?",
+"Si elle en manque un, un produit cassé arrive chez un client. Avec une fausse alerte, on jette de bons produits ou on doit les vérifier encore une fois. L'erreur la plus grave dépend du produit : pour des freins de voiture, par exemple, un oubli est très dangereux."
+]
+],
+"tool": [
+"drill"
 ]
 },
 {
@@ -181,7 +204,7 @@
 "h": "Comment éviter le surapprentissage",
 "p": [
 "Il existe plusieurs façons d'éviter le surapprentissage. La première : avoir plus de données. Avec beaucoup d'exemples, l'IA se laisse moins entraîner par le hasard.",
-"La deuxième : ne pas rendre le modèle plus complexe que nécessaire. Dans l'outil ci-dessous aussi, la courbe surapprenait quand elle se pliait trop facilement. La troisième : vérifier la note pendant l'apprentissage et arrêter quand la note de test commence à baisser.",
+"La deuxième : ne pas rendre le modèle plus complexe que nécessaire. Dans l'outil de « Le surapprentissage : le piège du par cœur » aussi, la courbe surapprenait quand elle se pliait trop facilement. La troisième : vérifier la note pendant l'apprentissage avec des données non utilisées pour apprendre, et arrêter quand la note commence à baisser (arrêt précoce).",
 "Dans le vrai développement, on sépare souvent les données en trois : « entraînement », « validation » et « test ». On ajuste le modèle plusieurs fois avec la validation, et on n'utilise le test qu'une seule fois à la fin. Cela évite aussi d'adapter le modèle au test."
 ],
 "ex": [
@@ -191,12 +214,16 @@
 [
 "Données de validation",
 "Données séparées de l'entraînement, utilisées pour ajuster le modèle. Comme un examen blanc."
+],
+[
+"Arrêt précoce (early stopping)",
+"Vérifier la note pendant l'apprentissage et arrêter quand la note commence à baisser."
 ]
 ],
 "pt": "Plus de données, un modèle simple, vérifier avec des données de validation.",
 "think": [
 [
-"Dans l'outil de surapprentissage ci-dessous, que devient la courbe de l'IA « Par cœur » quand on passe de 10 à 30 points d'exercice ?",
+"Dans l'outil de « Le surapprentissage : le piège du par cœur », garde « 🤓 Par cœur » et passe de 10 à 30 points d'exercice. Que devient la courbe ?",
 "La courbe se calme et l'erreur de test baisse, car plus de données réduit le surapprentissage."
 ]
 ]
@@ -206,7 +233,7 @@
 "p": [
 "Une IA n'apprend que ce qui est dans ses données d'entraînement. Si un groupe y est presque absent, l'IA ne connaît pas ce groupe et se trompe facilement. On parle de « données biaisées (biais) ».",
 "Le piège, c'est que l'exactitude globale le montre à peine. Même si toutes les réponses pour un petit groupe sont fausses, l'exactitude globale baisse très peu quand le groupe est petit.",
-"Il faut donc vérifier l'exactitude de chaque groupe séparément. Crée tes propres données d'entraînement dans l'outil ci-dessous et essaie."
+"Il faut donc vérifier l'exactitude de chaque groupe séparément. Crée tes propres données d'entraînement dans l'outil et essaie."
 ],
 "ex": [
 "Une IA d'écriture manuscrite entraînée seulement sur l'écriture japonaise risque de mal lire les habitudes d'écriture de personnes d'autres pays. Une IA vocale entraînée seulement sur des voix d'adultes risque de mal comprendre les voix d'enfants."
@@ -312,6 +339,28 @@
 ],
 "a": 1,
 "e": "Rappel = trouvés ÷ vrais spams = 6 ÷ 10 = 60 %."
+},
+{
+"q": "Sur les 20 mails que l'IA a jugés comme spams, 15 en étaient vraiment. Quelle est la précision ?",
+"o": [
+"15 %",
+"25 %",
+"20 %",
+"75 %"
+],
+"a": 3,
+"e": "Précision = trouvés ÷ mails jugés spam = 15 ÷ 20 = 75 %."
+},
+{
+"q": "Quand on pêche dans un étang, que se passe-t-il en général si on prend un très grand filet ?",
+"o": [
+"Le rappel monte, mais la précision a tendance à baisser",
+"Le rappel et la précision deviennent toujours 100 %",
+"Le rappel baisse et la précision monte",
+"Rien ne change"
+],
+"a": 0,
+"e": "On attrape presque tous les poissons (rappel ↑), mais aussi beaucoup de déchets (précision ↓). C'est comme baisser le seuil."
 },
 {
 "q": "Pour une IA de test médical, quelle erreur faut-il surtout éviter ?",
