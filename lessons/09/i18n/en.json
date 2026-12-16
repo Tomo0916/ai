@@ -3,48 +3,227 @@
 "sub": "Is that AI really smart?",
 "goal": [
 "Explain that an AI is evaluated with test data that was not used for learning",
-"Explain why accuracy is not enough, using misses and false alarms",
-"Explain what overfitting and biased data are"
+"Calculate accuracy, misses, false alarms, precision and recall",
+"Explain what overfitting and biased data are, and how to prevent them"
 ],
 "sec": [
 {
-"h": "AI has tests too",
+"h": "How do we measure an AI's \"grade\"?",
 "p": [
-"If a test has exactly the same questions as the workbook, even someone who only memorised the answers gets 100 points. To see real ability, you need questions you have never seen.",
-"AI is the same. We split the data into \"training data\" (for practice) and \"test data\" (for the real test). The AI learns only from the training data and is evaluated with the test data."
+"In class 8 we saw that an AI learns patterns from examples (data). So how can we check whether an AI that has finished learning is \"really smart\"?",
+"The answer is a \"test\", just like at school. But there is an important rule: the test must use new data that the AI did not see while learning.",
+"So at the start we split the collected data in two: \"training data\" for learning, and \"test data\" kept aside to measure the grade. A common split is about 80% training and 20% test."
 ],
-"pt": "An AI's real ability is measured with test data that was not used for learning."
+"ex": [
+"If a driving test used only the exact course you practised on at driving school, nobody would know whether you can really drive. We want to see if you can drive on roads you do not know. AI is the same: its real ability is \"is it right on new data too?\""
+],
+"terms": [
+[
+"Training data",
+"Data the AI uses for learning. Like a workbook."
+],
+[
+"Test data",
+"Data not used for learning, only for measuring the grade. Like the real exam."
+],
+[
+"Evaluation",
+"Measuring an AI's grade with numbers."
+]
+],
+"pt": "An AI's real ability is measured with \"test data\" that was not used for learning.",
+"think": [
+[
+"You have 1000 data items. If you split them 80% training and 20% test, how many are in each?",
+"800 training items and 200 test items."
+],
+[
+"To raise the test score, the test data was also used for learning. What is the problem?",
+"It is like seeing the test questions in advance: you can no longer know the real ability (the score on new data). Check it with \"cheating\" in the tool below."
+]
+],
+"tool": [
+"memo"
+],
+"wide": true
 },
 {
-"h": "The accuracy trap",
+"h": "The most basic grade: accuracy",
 "p": [
-"If 98% of mails are ordinary, an AI that just says \"all ordinary\" gets 98% accuracy. But it has not found a single spam mail.",
-"So we count mistakes in two kinds: \"misses\" (overlooking a spam mail) and \"false alarms\" (calling an ordinary mail spam). Which one is worse depends on the situation. In a medical test, a miss is especially dangerous."
+"The grade used most often for AI is \"accuracy\": the share of the test data that the AI got right.",
+"The calculation is simple: accuracy = number right ÷ total number. For example, if an AI judges 91 of 100 mails correctly, its accuracy is 91 ÷ 100 = 91%."
 ],
-"pt": "Do not look only at accuracy: look at misses and false alarms separately. (You can also check \"precision\" and \"recall\" in the calculation.)",
+"ex": [
+"An AI that sorts 10 photos into \"dog\" or \"cat\" got 8 right and 2 wrong. Its accuracy is 8 ÷ 10 = 80%."
+],
+"terms": [
+[
+"Accuracy",
+"The share that was right out of all. Number right ÷ total."
+]
+],
+"pt": "Accuracy = number right ÷ total number.",
+"think": [
+[
+"With 200 test items, the AI got 150 right. What is the accuracy?",
+"150 ÷ 200 = 0.75, that is 75%."
+]
+]
+},
+{
+"h": "The accuracy trap: misses and false alarms",
+"p": [
+"Accuracy is easy to understand, but it has a big trap: when one group in the data is very small.",
+"For example, suppose 98% of mails are ordinary and only 2% are spam. An AI that thinks about nothing and says \"all ordinary\" still gets 98% accuracy. But it has not found a single spam mail. Such an AI is useless.",
+"So we count mistakes in two kinds: a \"miss\" (overlooking a mail that really is spam) and a \"false alarm\" (calling an ordinary mail spam). The table that sorts results into 4 boxes, 2 kinds of right and 2 kinds of wrong, is called a \"confusion matrix\"."
+],
+"ex": [
+"Think of a fire alarm. If there is a fire and it does not ring (a miss), lives are in danger. If it rings because of cooking smoke (a false alarm), it is noisy but not dangerous. Which mistake is worse depends on the situation."
+],
+"terms": [
+[
+"Miss",
+"Judging \"no\" when the answer really is \"yes\" (spam, illness, fire)."
+],
+[
+"False alarm",
+"Judging \"yes\" when the answer really is \"no\"."
+],
+[
+"Confusion matrix",
+"A table that counts results in 4 boxes by combining \"the real answer\" and \"the AI's judgement\"."
+],
+[
+"Threshold",
+"The score where we decide \"from here up, it is spam\"."
+]
+],
+"pt": "Do not look only at accuracy: count misses and false alarms separately.",
+"think": [
+[
+"For an AI that tests for an illness, which is worse: a miss or a false alarm?",
+"Usually a miss. Missing an illness delays treatment. A false alarm can be cleared up with a more detailed test."
+],
+[
+"If you lower the threshold (call it spam if it looks even a little suspicious), how do misses and false alarms change?",
+"Misses go down and false alarms go up. Check it in the tool."
+]
+],
 "tool": [
 "cm"
 ],
 "wide": true
 },
 {
+"h": "Precision and recall",
+"p": [
+"With a confusion matrix we can calculate two more important numbers besides accuracy: \"precision\" and \"recall\".",
+"Recall is \"what % of the real spam mails were found\". The fewer misses, the higher it is. Precision is \"of the mails the AI called spam, what % really were spam\". The fewer false alarms, the higher it is.",
+"When you move the threshold, one of them often goes up while the other goes down. We choose a good balance for the situation."
+],
+"ex": [
+"Think of a net for catching fish in a pond. If the pond has 10 fish and you catch 8, recall is 8 ÷ 10 = 80%. If the net holds 8 fish and 2 empty cans, precision is 8 ÷ 10 = 80%. A bigger net catches more fish (recall ↑) but also more rubbish (precision ↓)."
+],
+"terms": [
+[
+"Recall",
+"Of the real \"yes\" cases, the share that were found. Found ÷ (found + missed)."
+],
+[
+"Precision",
+"Of the cases the AI called \"yes\", the share that really were \"yes\". Found ÷ (found + false alarms)."
+]
+],
+"pt": "Recall = few misses, precision = few false alarms. Look at both.",
+"think": [
+[
+"There are 20 spam mails. The AI judged 25 mails as spam, and 15 of them really were spam. What are recall and precision?",
+"Recall = 15 ÷ 20 = 75%. Precision = 15 ÷ 25 = 60%. Misses: 20 − 15 = 5 mails; false alarms: 25 − 15 = 10 mails."
+]
+]
+},
+{
 "h": "Overfitting: the memorising trap",
 "p": [
-"If an AI fits the training data too closely, it also memorises random variation, and makes more mistakes on new data. This is \"overfitting\". The opposite, being too simple to catch the pattern, is \"underfitting\".",
-"It is easy to spot: if the practice error is small but the test error is large, it is overfitting."
+"Someone who memorised only the answers of past exam papers gets full marks on exactly the same questions, but cannot solve a slightly different one. The same thing happens to AI.",
+"If an AI fits the training data too closely, it also memorises the random variation (noise). Then it gets almost full marks on the training data, but makes more mistakes on new data. This is called \"overfitting\".",
+"The opposite, when the model is too simple to catch the pattern, is \"underfitting\". Both give a bad score on the test data. The right point is where the test error is the smallest."
 ],
-"pt": "Full marks in practice mean nothing if the test score is bad. More data makes overfitting less likely.",
+"ex": [
+"It is easy to tell them apart. High practice score but low test score → overfitting. Low practice and test scores → underfitting. High practice and test scores → just right."
+],
+"terms": [
+[
+"Overfitting",
+"Fitting the training data too closely, so mistakes increase on new data."
+],
+[
+"Underfitting",
+"The model is too simple to catch even the pattern in the training data."
+],
+[
+"Noise",
+"Random variation contained in data."
+]
+],
+"pt": "Small practice error but large test error = overfitting.",
+"think": [
+[
+"An AI has 99% accuracy on the training data and 60% on the test data. What is happening?",
+"Overfitting. It memorised the training data and cannot handle new data."
+]
+],
 "tool": [
 "over"
 ]
 },
 {
+"h": "How to prevent overfitting",
+"p": [
+"There are several ways to prevent overfitting. The first is to get more data. With many examples, the AI is less pulled by random variation.",
+"The second is not to make the model more complex than needed. In the tool below, too, the line overfitted when it could bend too easily. The third is to check the score during learning and stop when the test score starts to fall.",
+"In real development, data is often split into three: \"training\", \"validation\" and \"test\". The model is tuned again and again with the validation data, and the test data is used only once at the end. This also prevents fitting the model to the test data."
+],
+"ex": [
+"It is the same with studying: do many workbooks (more data), learn the way of thinking instead of the answers (a simple rule), check your level with mock exams (validation data), and take the real exam only once (test data)."
+],
+"terms": [
+[
+"Validation data",
+"Data separate from training, used to tune the model. Like a mock exam."
+]
+],
+"pt": "Get more data, keep the model simple, check with validation data.",
+"think": [
+[
+"In the overfitting tool below, what happens to the Memoriser's line when practice data goes from 10 to 30 points?",
+"The line calms down and the test error drops, because more data makes overfitting less likely."
+]
+]
+},
+{
 "h": "Biased data",
 "p": [
-"An AI can only learn what is in its training data. If a group hardly appears there, the AI makes more mistakes for that group. This is called \"biased data (bias)\".",
-"What makes it tricky is that the overall accuracy hardly shows it. Check the accuracy for each group separately."
+"An AI can only learn what is in its training data. If a group hardly appears in the training data, the AI does not know that group and easily makes mistakes. This is called \"biased data (bias)\".",
+"The tricky part is that the overall accuracy hardly shows it. Even if every case of a small group is wrong, the overall accuracy barely drops when the group is small.",
+"So it is important to check the accuracy for each group separately. Build your own training data in the tool below and try it."
+],
+"ex": [
+"A handwriting AI trained only on Japanese handwriting might misread the handwriting habits of people from other countries. A speech AI trained only on adult voices might have trouble with children's voices."
+],
+"terms": [
+[
+"Biased data (bias)",
+"The proportions of groups in the training data are unbalanced. This causes more mistakes for small groups."
+]
 ],
 "pt": "Is any group missing? What is the accuracy for each group? Check both.",
+"think": [
+[
+"When is an AI with 95% overall accuracy still not safe to trust?",
+"When a small group has very low accuracy. It is hidden in the overall number."
+]
+],
 "tool": [
 "bias"
 ]
@@ -52,17 +231,31 @@
 {
 "h": "Bias can become a social problem",
 "p": [
-"A 2018 study found that commercial AIs that guess gender from face images were wrong more than 30% of the time for darker-skinned women. In the same year, it was reported that a hiring AI that learned from past applicants who were mostly men rated women unfairly and was stopped.",
-"AI also learns the human bias that is in its data. Your perspective, with backgrounds from many countries and languages, is a great strength for noticing such bias."
+"Biased data is not only about fruit. A 2018 study found that commercial AIs that guess gender from face images made almost no mistakes for lighter-skinned men, but got more than 30% wrong for darker-skinned women.",
+"Also in 2018, it was reported that a large company stopped using an AI that rated job applications. It had learned from past applicants who were mostly men, so it rated women unfairly. AI also learns the human bias contained in past data.",
+"Ways to reduce bias include collecting data from many kinds of people, checking the score for each group, and having humans check the AI's judgements. Your perspective, with backgrounds from many countries and languages, is a great strength for noticing such bias."
 ],
-"pt": "When making or using AI, ask: \"Is anyone missing from this data?\""
+"terms": [
+[
+"Fairness",
+"AI not treating people unfairly because of gender, skin colour, country and so on."
+]
+],
+"pt": "When making or using AI, ask: \"Is anyone missing from this data?\"",
+"think": [
+[
+"Do you think faces, voices and the language of people from your country are well represented in the training data of the world's AIs? Think about the reasons too.",
+"There is no single right answer. Data for languages with fewer speakers, or for countries with less information on the internet, tends to be small. As a result, AI may make more mistakes for those languages and people."
+]
+]
 }
 ],
 "summary": [
 "An AI's ability is evaluated with test data not used for learning",
-"Accuracy alone is not enough. Look at misses and false alarms separately",
-"Small practice error but large test error = overfitting",
-"Biased data stays hidden unless you evaluate each group"
+"Accuracy = number right ÷ total. But it cannot be trusted when a group is small",
+"Split mistakes into misses and false alarms. Recall = few misses, precision = few false alarms",
+"Small practice error but large test error = overfitting. More data, a simpler model, and validation data help",
+"Biased data stays hidden unless you evaluate each group. It can also lead to social problems"
 ],
 "quiz": [
 {
@@ -77,80 +270,102 @@
 "e": "To know the score on new data, we evaluate with test data not used for learning."
 },
 {
+"q": "With 50 test items, the AI got 40 right. What is the accuracy?",
+"o": [
+"40%",
+"80%",
+"50%",
+"90%"
+],
+"a": 1,
+"e": "40 ÷ 50 = 0.8, so 80%."
+},
+{
 "q": "If 98% of mails are ordinary, what is the accuracy of an AI that says \"all ordinary\"?",
 "o": [
-"About 2%",
 "About 98%",
+"About 2%",
 "50%",
 "0%"
 ],
-"a": 1,
-"e": "It is right for 98% of the mails, so accuracy is 98%. But it finds no spam at all."
+"a": 0,
+"e": "It is right for 98% of the mails, so 98%. But it finds no spam at all."
 },
 {
 "q": "What is the mistake of judging a spam mail as \"ordinary\"?",
 "o": [
-"A miss",
+"A correct answer",
 "A false alarm",
 "Overfitting",
-"A correct answer"
+"A miss"
 ],
-"a": 0,
-"e": "Overlooking a real spam mail is a \"miss\". Calling an ordinary mail spam is a \"false alarm\"."
+"a": 3,
+"e": "Overlooking a real spam mail is a \"miss\"."
+},
+{
+"q": "Of 10 real spam mails, the AI found 6. What is the recall?",
+"o": [
+"40%",
+"60%",
+"10%",
+"100%"
+],
+"a": 1,
+"e": "Recall = found ÷ real spam = 6 ÷ 10 = 60%."
 },
 {
 "q": "For an AI that tests for an illness, which mistake should be especially rare?",
 "o": [
-"Mistakes do not matter",
-"A false alarm: telling a healthy person to get checked",
 "Both are the same",
-"A miss: calling a sick person \"not sick\""
+"A false alarm: telling a healthy person to get checked",
+"A miss: calling a sick person \"not sick\"",
+"Mistakes do not matter"
 ],
-"a": 3,
-"e": "A miss delays treatment, so a medical test puts weight on fewer misses."
+"a": 2,
+"e": "A miss delays treatment, so a medical test puts weight on fewer misses (higher recall)."
 },
 {
-"q": "What is overfitting?",
+"q": "Training accuracy 99%, test accuracy 60%. What is happening?",
 "o": [
-"Large error in both practice and test",
-"Small practice error but large test error",
-"Learning takes too long",
-"There is too much data"
+"Nothing is wrong",
+"Underfitting",
+"Biased data",
+"Overfitting"
 ],
-"a": 1,
-"e": "The AI memorised the training data and no longer fits new data. The second option is underfitting."
+"a": 3,
+"e": "High in practice but low in the test means the AI memorised the training data: overfitting."
 },
 {
 "q": "Which is NOT a good way to prevent overfitting?",
 "o": [
-"Not making the model more complex than needed",
-"Getting more data",
 "Learning while looking at the answers of the test data",
-"Checking with test data"
+"Getting more data",
+"Not making the model more complex than needed",
+"Checking with validation data"
 ],
-"a": 2,
+"a": 0,
 "e": "If the test answers are used for learning, you can no longer know the real ability."
 },
 {
 "q": "If the training data has almost no green apples, what is likely to happen?",
 "o": [
-"Oranges can no longer be guessed",
 "Red apples are often wrong",
+"Green apples are often wrong",
 "Every fruit is guessed correctly",
-"Green apples are often wrong"
+"Oranges can no longer be guessed"
 ],
-"a": 3,
+"a": 1,
 "e": "An AI only learns what is in its training data, so mistakes increase for small groups."
 },
 {
 "q": "What is important for noticing biased data?",
 "o": [
-"Checking the accuracy for each group separately",
-"Looking only at the overall accuracy",
 "Using less data",
+"Looking only at the overall accuracy",
+"Checking the accuracy for each group separately",
 "Always trusting the AI's judgement"
 ],
-"a": 0,
+"a": 2,
 "e": "Even when overall accuracy is high, a small group can have a bad score."
 }
 ],

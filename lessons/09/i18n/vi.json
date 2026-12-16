@@ -3,48 +3,227 @@
 "sub": "AI đó có thật sự thông minh không?",
 "goal": [
 "Giải thích được rằng AI được đánh giá bằng dữ liệu kiểm tra không dùng để học",
-"Giải thích được vì sao chỉ độ chính xác là chưa đủ, bằng \"bỏ sót\" và \"báo nhầm\"",
-"Giải thích được quá khớp và dữ liệu thiên lệch là gì"
+"Tính được độ chính xác, bỏ sót, báo nhầm, precision và recall",
+"Giải thích được quá khớp và dữ liệu thiên lệch là gì, và cách phòng tránh"
 ],
 "sec": [
 {
-"h": "AI cũng có bài kiểm tra",
+"h": "Đo \"điểm số\" của AI bằng cách nào?",
 "p": [
-"Nếu đề thi giống hệt sách bài tập, người chỉ học thuộc đáp án cũng được 100 điểm. Muốn thấy năng lực thật, cần những câu chưa từng gặp.",
-"AI cũng vậy. Dữ liệu được chia thành \"dữ liệu huấn luyện\" (để luyện tập) và \"dữ liệu kiểm tra\" (để thi thật). AI chỉ học từ dữ liệu huấn luyện và được đánh giá bằng dữ liệu kiểm tra."
+"Ở buổi 8, chúng ta thấy AI học quy luật từ ví dụ (dữ liệu). Vậy làm sao biết một AI đã học xong có \"thật sự thông minh\" không?",
+"Câu trả lời là \"bài kiểm tra\", giống như ở trường. Nhưng có một quy tắc quan trọng: bài kiểm tra phải dùng dữ liệu mới mà AI chưa thấy khi học.",
+"Vì vậy, ngay từ đầu ta chia dữ liệu thu thập được làm hai: \"dữ liệu huấn luyện\" để học, và \"dữ liệu kiểm tra\" để dành đo điểm. Cách chia phổ biến là khoảng 80% huấn luyện và 20% kiểm tra."
 ],
-"pt": "Năng lực thật của AI được đo bằng dữ liệu kiểm tra không dùng để học."
+"ex": [
+"Nếu thi bằng lái chỉ chạy đúng đoạn đường đã tập ở trường dạy lái, ta không biết người đó có thật sự lái được không. Ta muốn xem họ có lái được trên đường lạ không. AI cũng vậy: năng lực thật là \"có đúng cả với dữ liệu mới không?\""
+],
+"terms": [
+[
+"Dữ liệu huấn luyện",
+"Dữ liệu AI dùng để học. Giống sách bài tập."
+],
+[
+"Dữ liệu kiểm tra",
+"Dữ liệu không dùng để học, chỉ dùng để đo điểm. Giống bài thi thật."
+],
+[
+"Đánh giá",
+"Đo điểm số của AI bằng con số."
+]
+],
+"pt": "Năng lực thật của AI được đo bằng \"dữ liệu kiểm tra\" không dùng để học.",
+"think": [
+[
+"Có 1000 dữ liệu. Chia 80% huấn luyện, 20% kiểm tra thì mỗi phần bao nhiêu?",
+"800 dữ liệu huấn luyện và 200 dữ liệu kiểm tra."
+],
+[
+"Để điểm kiểm tra cao hơn, người ta dùng cả dữ liệu kiểm tra để học. Vấn đề là gì?",
+"Giống như xem trước đề thi, ta không còn biết năng lực thật (điểm trên dữ liệu mới). Hãy thử \"gian lận\" trong công cụ bên dưới."
+]
+],
+"tool": [
+"memo"
+],
+"wide": true
 },
 {
-"h": "Cái bẫy của độ chính xác",
+"h": "Điểm cơ bản nhất: độ chính xác",
 "p": [
-"Nếu 98% thư là thư thường, AI chỉ cần trả lời \"tất cả là thư thường\" là có độ chính xác 98%. Nhưng nó không tìm được thư rác nào.",
-"Vì vậy ta đếm lỗi theo hai loại: \"bỏ sót\" (bỏ qua thư rác) và \"báo nhầm\" (coi thư thường là thư rác). Lỗi nào tệ hơn tùy tình huống. Trong xét nghiệm bệnh, bỏ sót đặc biệt nguy hiểm."
+"Điểm hay dùng nhất cho AI là \"độ chính xác\": tỉ lệ dữ liệu kiểm tra mà AI đoán đúng.",
+"Cách tính đơn giản: độ chính xác = số câu đúng ÷ tổng số. Ví dụ, nếu AI phán đoán đúng 91 trong 100 thư, độ chính xác là 91 ÷ 100 = 91%."
 ],
-"pt": "Đừng chỉ nhìn độ chính xác: hãy xem riêng bỏ sót và báo nhầm. (Phần tính toán còn cho thấy \"precision\" và \"recall\".)",
+"ex": [
+"Một AI phân loại 10 tấm ảnh thành \"chó\" hay \"mèo\", đúng 8 và sai 2. Độ chính xác là 8 ÷ 10 = 80%."
+],
+"terms": [
+[
+"Độ chính xác (Accuracy)",
+"Tỉ lệ đúng trên tổng số. Số đúng ÷ tổng số."
+]
+],
+"pt": "Độ chính xác = số đúng ÷ tổng số.",
+"think": [
+[
+"Với 200 dữ liệu kiểm tra, AI đúng 150. Độ chính xác là bao nhiêu?",
+"150 ÷ 200 = 0,75, tức là 75%."
+]
+]
+},
+{
+"h": "Cái bẫy của độ chính xác: bỏ sót và báo nhầm",
+"p": [
+"Độ chính xác dễ hiểu nhưng có một cái bẫy lớn: khi một nhóm trong dữ liệu rất ít.",
+"Ví dụ, 98% thư là thư thường và chỉ 2% là thư rác. Một AI không suy nghĩ gì, trả lời \"tất cả là thư thường\" vẫn đạt độ chính xác 98%. Nhưng nó không tìm được thư rác nào. AI như vậy là vô dụng.",
+"Vì thế ta đếm lỗi theo hai loại: \"bỏ sót\" (bỏ qua thư thật ra là rác) và \"báo nhầm\" (coi thư thường là thư rác). Bảng chia kết quả thành 4 ô, 2 loại đúng và 2 loại sai, gọi là \"ma trận nhầm lẫn\"."
+],
+"ex": [
+"Hãy nghĩ đến chuông báo cháy. Có cháy mà chuông không kêu (bỏ sót) thì nguy hiểm đến tính mạng. Chuông kêu vì khói nấu ăn (báo nhầm) thì ồn nhưng không nguy hiểm. Lỗi nào tệ hơn tùy vào tình huống."
+],
+"terms": [
+[
+"Bỏ sót",
+"Phán đoán \"không có\" khi thật ra \"có\" (thư rác, bệnh, cháy)."
+],
+[
+"Báo nhầm",
+"Phán đoán \"có\" khi thật ra \"không có\"."
+],
+[
+"Ma trận nhầm lẫn",
+"Bảng đếm kết quả trong 4 ô theo tổ hợp \"đáp án thật\" và \"phán đoán của AI\"."
+],
+[
+"Ngưỡng",
+"Điểm ranh giới để quyết định \"từ đây trở lên là thư rác\"."
+]
+],
+"pt": "Đừng chỉ nhìn độ chính xác: hãy đếm riêng bỏ sót và báo nhầm.",
+"think": [
+[
+"Với AI xét nghiệm bệnh, lỗi nào tệ hơn: bỏ sót hay báo nhầm?",
+"Thường là bỏ sót. Bỏ sót bệnh làm chậm điều trị. Báo nhầm thì xét nghiệm kỹ thêm lần nữa là rõ."
+],
+[
+"Nếu hạ ngưỡng (hơi đáng ngờ là coi là thư rác), bỏ sót và báo nhầm thay đổi thế nào?",
+"Bỏ sót giảm, báo nhầm tăng. Hãy kiểm tra bằng công cụ."
+]
+],
 "tool": [
 "cm"
 ],
 "wide": true
 },
 {
+"h": "Precision và recall",
+"p": [
+"Với ma trận nhầm lẫn, ngoài độ chính xác ta còn tính được hai con số quan trọng: \"precision\" và \"recall\".",
+"Recall là \"tìm được bao nhiêu % thư rác thật\". Càng ít bỏ sót, recall càng cao. Precision là \"trong các thư AI gọi là rác, bao nhiêu % thật sự là rác\". Càng ít báo nhầm, precision càng cao.",
+"Khi dịch ngưỡng, thường cái này tăng thì cái kia giảm. Ta chọn điểm cân bằng phù hợp với tình huống."
+],
+"ex": [
+"Hãy nghĩ đến tấm lưới bắt cá trong ao. Ao có 10 con cá, bắt được 8 con thì recall là 8 ÷ 10 = 80%. Trong lưới có 8 con cá và 2 vỏ lon thì precision là 8 ÷ 10 = 80%. Lưới to hơn bắt được nhiều cá hơn (recall ↑) nhưng rác cũng nhiều hơn (precision ↓)."
+],
+"terms": [
+[
+"Recall",
+"Trong các trường hợp \"có\" thật, tỉ lệ được tìm ra. Tìm ra ÷ (tìm ra + bỏ sót)."
+],
+[
+"Precision",
+"Trong các trường hợp AI nói \"có\", tỉ lệ thật sự \"có\". Tìm ra ÷ (tìm ra + báo nhầm)."
+]
+],
+"pt": "Recall = ít bỏ sót, precision = ít báo nhầm. Hãy xem cả hai.",
+"think": [
+[
+"Có 20 thư rác. AI coi 25 thư là rác, trong đó 15 thư thật sự là rác. Recall và precision là bao nhiêu?",
+"Recall = 15 ÷ 20 = 75%. Precision = 15 ÷ 25 = 60%. Bỏ sót 20 − 15 = 5 thư, báo nhầm 25 − 15 = 10 thư."
+]
+]
+},
+{
 "h": "Quá khớp: cái bẫy học thuộc lòng",
 "p": [
-"Nếu AI khớp quá sát dữ liệu huấn luyện, nó nhớ cả dao động tình cờ và sai nhiều hơn trên dữ liệu mới. Đó là \"quá khớp\". Ngược lại, quá đơn giản nên không nắm được quy luật là \"chưa khớp\".",
-"Rất dễ nhận ra: sai số luyện tập nhỏ nhưng sai số kiểm tra lớn thì là quá khớp."
+"Người chỉ học thuộc đáp án đề thi các năm trước sẽ được điểm tối đa nếu gặp đúng câu đó, nhưng không giải được câu hơi khác. AI cũng gặp chuyện tương tự.",
+"Nếu AI khớp quá sát dữ liệu huấn luyện, nó nhớ cả dao động tình cờ (nhiễu). Khi đó nó gần như đạt điểm tối đa trên dữ liệu huấn luyện nhưng sai nhiều hơn trên dữ liệu mới. Đây gọi là \"quá khớp\".",
+"Ngược lại, khi mô hình quá đơn giản, không nắm được quy luật, gọi là \"chưa khớp\". Cả hai đều cho điểm kiểm tra kém. Điểm vừa đúng là nơi sai số kiểm tra nhỏ nhất."
 ],
-"pt": "Luyện tập đạt điểm tối đa mà thi không đạt thì vô nghĩa. Thêm dữ liệu giúp giảm quá khớp.",
+"ex": [
+"Rất dễ phân biệt. Điểm luyện tập cao nhưng điểm kiểm tra thấp → quá khớp. Cả hai đều thấp → chưa khớp. Cả hai đều cao → vừa đúng."
+],
+"terms": [
+[
+"Quá khớp (overfitting)",
+"Khớp quá sát dữ liệu huấn luyện nên sai nhiều hơn trên dữ liệu mới."
+],
+[
+"Chưa khớp (underfitting)",
+"Mô hình quá đơn giản, ngay cả quy luật của dữ liệu huấn luyện cũng chưa nắm được."
+],
+[
+"Nhiễu",
+"Dao động tình cờ có trong dữ liệu."
+]
+],
+"pt": "Sai số luyện tập nhỏ nhưng sai số kiểm tra lớn = quá khớp.",
+"think": [
+[
+"Một AI có độ chính xác 99% trên dữ liệu huấn luyện và 60% trên dữ liệu kiểm tra. Chuyện gì đang xảy ra?",
+"Quá khớp. Nó đã học thuộc dữ liệu huấn luyện và không xử lý được dữ liệu mới."
+]
+],
 "tool": [
 "over"
 ]
 },
 {
+"h": "Cách tránh quá khớp",
+"p": [
+"Có vài cách tránh quá khớp. Thứ nhất là thêm dữ liệu. Có nhiều ví dụ thì AI ít bị dao động tình cờ kéo theo.",
+"Thứ hai là không làm mô hình phức tạp hơn mức cần. Ở công cụ bên dưới, đường cũng quá khớp khi uốn quá dễ. Thứ ba là kiểm tra điểm trong lúc học và dừng lại khi điểm kiểm tra bắt đầu giảm.",
+"Trong thực tế, dữ liệu thường được chia làm ba: \"huấn luyện\", \"thẩm định\" và \"kiểm tra\". Mô hình được điều chỉnh nhiều lần bằng dữ liệu thẩm định, còn dữ liệu kiểm tra chỉ dùng một lần ở cuối. Như vậy cũng tránh được việc làm mô hình khớp với dữ liệu kiểm tra."
+],
+"ex": [
+"Học bài cũng vậy: làm nhiều sách bài tập (thêm dữ liệu), nhớ cách suy nghĩ chứ không nhớ đáp án (quy tắc đơn giản), kiểm tra năng lực bằng thi thử (dữ liệu thẩm định), thi thật chỉ một lần (dữ liệu kiểm tra)."
+],
+"terms": [
+[
+"Dữ liệu thẩm định (validation)",
+"Dữ liệu tách riêng khỏi huấn luyện, dùng để điều chỉnh mô hình. Giống kỳ thi thử."
+]
+],
+"pt": "Thêm dữ liệu, giữ mô hình đơn giản, kiểm tra bằng dữ liệu thẩm định.",
+"think": [
+[
+"Trong công cụ quá khớp bên dưới, khi tăng dữ liệu luyện tập từ 10 lên 30, đường của AI \"Học thuộc\" thay đổi thế nào?",
+"Đường bớt ngoằn ngoèo và sai số kiểm tra giảm, vì thêm dữ liệu giúp giảm quá khớp."
+]
+]
+},
+{
 "h": "Dữ liệu thiên lệch",
 "p": [
-"AI chỉ học được những gì có trong dữ liệu huấn luyện. Nếu một nhóm hầu như không có ở đó, lỗi với nhóm đó sẽ tăng. Đây gọi là \"dữ liệu thiên lệch (bias)\".",
-"Điều khó là độ chính xác tổng thể hầu như không cho thấy điều này. Hãy kiểm tra độ chính xác của từng nhóm riêng."
+"AI chỉ học được những gì có trong dữ liệu huấn luyện. Nếu một nhóm hầu như không có trong dữ liệu huấn luyện, AI không biết về nhóm đó và dễ sai. Đây gọi là \"dữ liệu thiên lệch (bias)\".",
+"Điều khó là độ chính xác tổng thể hầu như không cho thấy điều này. Dù sai hết với một nhóm nhỏ, nếu nhóm đó ít thì độ chính xác tổng thể gần như không giảm.",
+"Vì vậy việc kiểm tra độ chính xác của từng nhóm riêng rất quan trọng. Hãy tự tạo dữ liệu huấn luyện trong công cụ bên dưới và thử xem."
+],
+"ex": [
+"AI nhận diện chữ viết tay chỉ học chữ viết tay của người Nhật có thể dễ đọc sai nét chữ đặc trưng của người nước khác. AI nhận diện giọng nói chỉ học giọng người lớn có thể khó nghe giọng trẻ em."
+],
+"terms": [
+[
+"Dữ liệu thiên lệch (bias)",
+"Tỉ lệ các nhóm trong dữ liệu huấn luyện bị lệch. Đây là nguyên nhân khiến nhóm nhỏ bị sai nhiều hơn."
+]
 ],
 "pt": "Có nhóm nào bị thiếu không? Độ chính xác của từng nhóm thế nào? Hãy kiểm tra cả hai.",
+"think": [
+[
+"Khi nào một AI có độ chính xác tổng thể 95% vẫn chưa thể yên tâm?",
+"Khi độ chính xác của một nhóm nhỏ rất thấp. Nó bị che khuất trong con số tổng thể."
+]
+],
 "tool": [
 "bias"
 ]
@@ -52,17 +231,31 @@
 {
 "h": "Thiên lệch có thể thành vấn đề xã hội",
 "p": [
-"Một nghiên cứu năm 2018 cho thấy AI thương mại đoán giới tính từ ảnh khuôn mặt sai hơn 30% với phụ nữ da sẫm. Cùng năm đó, có tin một AI tuyển dụng học từ các ứng viên trước đây phần lớn là nam đã đánh giá bất lợi cho phụ nữ và bị ngừng dùng.",
-"AI cũng học luôn thiên kiến của con người có trong dữ liệu. Góc nhìn của các bạn, với nền tảng từ nhiều quốc gia và ngôn ngữ, là sức mạnh lớn để nhận ra những thiên lệch như vậy."
+"Dữ liệu thiên lệch không chỉ là chuyện trái cây. Một nghiên cứu năm 2018 cho thấy các AI thương mại đoán giới tính từ ảnh khuôn mặt hầu như không sai với nam giới da sáng, nhưng sai hơn 30% với phụ nữ da sẫm.",
+"Cũng năm 2018, có tin một công ty lớn ngừng dùng AI chấm hồ sơ xin việc. AI này học từ các ứng viên trước đây phần lớn là nam, nên đánh giá bất lợi cho phụ nữ. AI cũng học luôn cả thiên kiến của con người có trong dữ liệu quá khứ.",
+"Cách giảm thiên lệch gồm: thu thập dữ liệu của nhiều kiểu người, kiểm tra điểm của từng nhóm, để con người xem lại phán đoán của AI. Góc nhìn của các bạn, với nền tảng từ nhiều quốc gia và ngôn ngữ, là sức mạnh lớn để nhận ra những thiên lệch như vậy."
 ],
-"pt": "Khi làm hay dùng AI, hãy hỏi: \"Dữ liệu này có thiếu ai không?\""
+"terms": [
+[
+"Công bằng",
+"AI không đối xử bất công với con người vì giới tính, màu da, quốc gia, v.v."
+]
+],
+"pt": "Khi làm hay dùng AI, hãy hỏi: \"Dữ liệu này có thiếu ai không?\"",
+"think": [
+[
+"Bạn có nghĩ khuôn mặt, giọng nói và ngôn ngữ của người nước mình có đủ trong dữ liệu huấn luyện của các AI trên thế giới không? Hãy nghĩ cả lý do.",
+"Không có một đáp án duy nhất. Dữ liệu của những ngôn ngữ ít người nói, hay những nước có ít thông tin trên mạng, thường ít hơn. Kết quả là AI có thể sai nhiều hơn với những ngôn ngữ và con người đó."
+]
+]
 }
 ],
 "summary": [
 "Năng lực AI được đánh giá bằng dữ liệu kiểm tra không dùng để học",
-"Chỉ độ chính xác là chưa đủ. Hãy xem riêng bỏ sót và báo nhầm",
-"Sai số luyện tập nhỏ nhưng sai số kiểm tra lớn = quá khớp",
-"Dữ liệu thiên lệch bị che khuất nếu không đánh giá theo từng nhóm"
+"Độ chính xác = số đúng ÷ tổng số. Nhưng không đáng tin khi có nhóm quá nhỏ",
+"Chia lỗi thành bỏ sót và báo nhầm. Recall = ít bỏ sót, precision = ít báo nhầm",
+"Sai số luyện tập nhỏ nhưng sai số kiểm tra lớn = quá khớp. Thêm dữ liệu, giữ mô hình đơn giản, dùng dữ liệu thẩm định",
+"Dữ liệu thiên lệch bị che khuất nếu không đánh giá theo từng nhóm. Nó cũng có thể thành vấn đề xã hội"
 ],
 "quiz": [
 {
@@ -77,80 +270,102 @@
 "e": "Để biết kết quả trên dữ liệu mới, ta đánh giá bằng dữ liệu kiểm tra không dùng để học."
 },
 {
+"q": "Với 50 dữ liệu kiểm tra, AI đúng 40. Độ chính xác là bao nhiêu?",
+"o": [
+"40%",
+"80%",
+"50%",
+"90%"
+],
+"a": 1,
+"e": "40 ÷ 50 = 0,8, tức là 80%."
+},
+{
 "q": "Nếu 98% thư là thư thường, độ chính xác của AI trả lời \"tất cả là thư thường\" là bao nhiêu?",
 "o": [
-"Khoảng 2%",
 "Khoảng 98%",
+"Khoảng 2%",
 "50%",
 "0%"
 ],
-"a": 1,
-"e": "Nó đúng với 98% số thư nên độ chính xác là 98%. Nhưng nó không tìm được thư rác nào."
+"a": 0,
+"e": "Nó đúng với 98% số thư nên là 98%. Nhưng nó không tìm được thư rác nào."
 },
 {
 "q": "Lỗi coi thư rác là \"thư thường\" gọi là gì?",
 "o": [
-"Bỏ sót",
+"Đúng",
 "Báo nhầm",
 "Quá khớp",
-"Đúng"
+"Bỏ sót"
 ],
-"a": 0,
-"e": "Bỏ qua thư rác thật là \"bỏ sót\". Coi thư thường là thư rác là \"báo nhầm\"."
+"a": 3,
+"e": "Bỏ qua thư rác thật là \"bỏ sót\"."
+},
+{
+"q": "Trong 10 thư rác thật, AI tìm được 6. Recall là bao nhiêu?",
+"o": [
+"40%",
+"60%",
+"10%",
+"100%"
+],
+"a": 1,
+"e": "Recall = tìm ra ÷ thư rác thật = 6 ÷ 10 = 60%."
 },
 {
 "q": "Với AI xét nghiệm bệnh, lỗi nào đặc biệt cần giảm?",
 "o": [
-"Không cần quan tâm đến lỗi",
-"Báo nhầm: bảo người khỏe đi khám",
 "Cả hai như nhau",
-"Bỏ sót: nói người bệnh là \"không bệnh\""
+"Báo nhầm: bảo người khỏe đi khám",
+"Bỏ sót: nói người bệnh là \"không bệnh\"",
+"Không cần quan tâm đến lỗi"
 ],
-"a": 3,
-"e": "Bỏ sót làm chậm điều trị, nên xét nghiệm bệnh coi trọng việc giảm bỏ sót."
+"a": 2,
+"e": "Bỏ sót làm chậm điều trị, nên xét nghiệm bệnh coi trọng việc giảm bỏ sót (recall cao)."
 },
 {
-"q": "Quá khớp là trạng thái thế nào?",
+"q": "Độ chính xác huấn luyện 99%, kiểm tra 60%. Chuyện gì đang xảy ra?",
 "o": [
-"Sai số luyện tập và kiểm tra đều lớn",
-"Sai số luyện tập nhỏ nhưng sai số kiểm tra lớn",
-"Học mất quá nhiều thời gian",
-"Có quá nhiều dữ liệu"
+"Không có vấn đề",
+"Chưa khớp",
+"Dữ liệu thiên lệch",
+"Quá khớp"
 ],
-"a": 1,
-"e": "AI học thuộc dữ liệu huấn luyện nên không hợp với dữ liệu mới. Đáp án 2 là chưa khớp."
+"a": 3,
+"e": "Luyện tập cao mà kiểm tra thấp nghĩa là AI học thuộc dữ liệu huấn luyện: quá khớp."
 },
 {
 "q": "Cách nào KHÔNG phù hợp để tránh quá khớp?",
 "o": [
-"Không làm mô hình phức tạp hơn mức cần",
-"Thêm dữ liệu",
 "Vừa học vừa xem đáp án của dữ liệu kiểm tra",
-"Kiểm tra bằng dữ liệu kiểm tra"
+"Thêm dữ liệu",
+"Không làm mô hình phức tạp hơn mức cần",
+"Kiểm tra bằng dữ liệu thẩm định"
 ],
-"a": 2,
+"a": 0,
 "e": "Nếu dùng đáp án kiểm tra để học, ta không còn biết năng lực thật."
 },
 {
 "q": "Nếu dữ liệu huấn luyện hầu như không có táo xanh, điều gì dễ xảy ra?",
 "o": [
-"Không đoán được cam nữa",
 "Táo đỏ dễ bị đoán sai",
+"Táo xanh dễ bị đoán sai",
 "Mọi loại quả đều đoán đúng",
-"Táo xanh dễ bị đoán sai"
+"Không đoán được cam nữa"
 ],
-"a": 3,
+"a": 1,
 "e": "AI chỉ học được những gì có trong dữ liệu, nên nhóm nhỏ bị sai nhiều hơn."
 },
 {
 "q": "Điều gì quan trọng để nhận ra dữ liệu thiên lệch?",
 "o": [
-"Kiểm tra độ chính xác của từng nhóm riêng",
-"Chỉ xem độ chính xác tổng thể",
 "Giảm dữ liệu",
+"Chỉ xem độ chính xác tổng thể",
+"Kiểm tra độ chính xác của từng nhóm riêng",
 "Luôn tin vào phán đoán của AI"
 ],
-"a": 0,
+"a": 2,
 "e": "Dù độ chính xác tổng thể cao, một nhóm nhỏ vẫn có thể có kết quả kém."
 }
 ],

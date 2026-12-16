@@ -3,48 +3,227 @@
 "sub": "Cette IA est-elle vraiment intelligente ?",
 "goal": [
 "Expliquer qu'une IA s'évalue avec des données de test non utilisées pour l'apprentissage",
-"Expliquer, avec les oublis et les fausses alertes, pourquoi l'exactitude ne suffit pas",
-"Expliquer ce que sont le surapprentissage et les données biaisées"
+"Calculer l'exactitude, les oublis, les fausses alertes, la précision et le rappel",
+"Expliquer ce que sont le surapprentissage et les données biaisées, et comment les éviter"
 ],
 "sec": [
 {
-"h": "L'IA passe aussi des examens",
+"h": "Comment mesurer la « note » d'une IA ?",
 "p": [
-"Si l'examen contient exactement les questions du cahier d'exercices, même quelqu'un qui a seulement appris les réponses par cœur aura 100 points. Pour voir la vraie capacité, il faut des questions jamais vues.",
-"C'est pareil pour l'IA. On sépare les données en « données d'entraînement » (pour s'exercer) et « données de test » (pour le vrai examen). L'IA apprend seulement avec l'entraînement et est évaluée avec le test."
+"Au cours 8, nous avons vu qu'une IA apprend des motifs à partir d'exemples (données). Mais comment vérifier qu'une IA qui a fini d'apprendre est « vraiment intelligente » ?",
+"La réponse, comme à l'école, c'est un « examen ». Mais il y a une règle importante : l'examen doit utiliser des données nouvelles que l'IA n'a pas vues pendant l'apprentissage.",
+"Pour cela, on sépare d'abord les données en deux : les « données d'entraînement » pour apprendre, et les « données de test » gardées de côté pour mesurer la note. On utilise souvent environ 80 % pour l'entraînement et 20 % pour le test."
 ],
-"pt": "La vraie capacité d'une IA se mesure avec des données de test non utilisées pour apprendre."
+"ex": [
+"Si l'examen du permis de conduire se faisait seulement sur le circuit exact de l'auto-école, on ne saurait pas si la personne sait vraiment conduire. On veut voir si elle sait conduire sur des routes inconnues. Pour l'IA, c'est pareil : la vraie capacité, c'est « a-t-elle juste aussi sur des données nouvelles ? »"
+],
+"terms": [
+[
+"Données d'entraînement",
+"Données que l'IA utilise pour apprendre. Comme un cahier d'exercices."
+],
+[
+"Données de test",
+"Données non utilisées pour apprendre, seulement pour mesurer la note. Comme le vrai examen."
+],
+[
+"Évaluation",
+"Mesurer la note d'une IA avec des nombres."
+]
+],
+"pt": "La vraie capacité d'une IA se mesure avec des « données de test » non utilisées pour apprendre.",
+"think": [
+[
+"Vous avez 1000 données. Avec 80 % d'entraînement et 20 % de test, combien y en a-t-il dans chaque partie ?",
+"800 données d'entraînement et 200 données de test."
+],
+[
+"Pour améliorer la note, on a aussi utilisé les données de test pour apprendre. Quel est le problème ?",
+"C'est comme voir les questions de l'examen à l'avance : on ne connaît plus la vraie capacité (la note sur des données nouvelles). Vérifie-le avec la « triche » dans l'outil ci-dessous."
+]
+],
+"tool": [
+"memo"
+],
+"wide": true
 },
 {
-"h": "Le piège de l'exactitude",
+"h": "La note la plus simple : l'exactitude",
 "p": [
-"Si 98 % des mails sont normaux, une IA qui répond simplement « tout est normal » a 98 % d'exactitude. Mais elle n'a trouvé aucun spam.",
-"On compte donc deux sortes d'erreurs : les « oublis » (manquer un spam) et les « fausses alertes » (classer un mail normal comme spam). La plus grave dépend de la situation. Pour un test médical, l'oubli est particulièrement dangereux."
+"La note la plus utilisée pour une IA est l'« exactitude » : la part des données de test que l'IA a bien classées.",
+"Le calcul est simple : exactitude = nombre de bonnes réponses ÷ nombre total. Par exemple, si l'IA juge correctement 91 mails sur 100, son exactitude est 91 ÷ 100 = 91 %."
 ],
-"pt": "Ne regarde pas seulement l'exactitude : sépare oublis et fausses alertes. (Le calcul montre aussi la « précision » et le « rappel ».)",
+"ex": [
+"Une IA qui classe 10 photos en « chien » ou « chat » en a 8 justes et 2 fausses. Son exactitude est 8 ÷ 10 = 80 %."
+],
+"terms": [
+[
+"Exactitude (Accuracy)",
+"La part de bonnes réponses sur le total. Bonnes réponses ÷ total."
+]
+],
+"pt": "Exactitude = bonnes réponses ÷ total.",
+"think": [
+[
+"Sur 200 données de test, l'IA en a 150 justes. Quelle est l'exactitude ?",
+"150 ÷ 200 = 0,75, soit 75 %."
+]
+]
+},
+{
+"h": "Le piège de l'exactitude : oublis et fausses alertes",
+"p": [
+"L'exactitude est facile à comprendre, mais elle cache un grand piège : quand un groupe des données est très petit.",
+"Par exemple, 98 % des mails sont normaux et seulement 2 % sont des spams. Une IA qui ne réfléchit pas et répond « tout est normal » a quand même 98 % d'exactitude. Mais elle n'a trouvé aucun spam. Une telle IA ne sert à rien.",
+"On compte donc deux sortes d'erreurs : l'« oubli » (manquer un vrai spam) et la « fausse alerte » (classer un mail normal comme spam). Le tableau qui range les résultats dans 4 cases, 2 sortes de bonnes réponses et 2 sortes d'erreurs, s'appelle la « matrice de confusion »."
+],
+"ex": [
+"Pensez à un détecteur d'incendie. S'il y a le feu et qu'il ne sonne pas (oubli), des vies sont en danger. S'il sonne à cause de la fumée de cuisine (fausse alerte), c'est bruyant mais pas dangereux. L'erreur la plus grave dépend de la situation."
+],
+"terms": [
+[
+"Oubli",
+"Répondre « non » alors que la réponse est vraiment « oui » (spam, maladie, incendie)."
+],
+[
+"Fausse alerte",
+"Répondre « oui » alors que la réponse est vraiment « non »."
+],
+[
+"Matrice de confusion",
+"Tableau qui compte les résultats dans 4 cases selon « la vraie réponse » et « le jugement de l'IA »."
+],
+[
+"Seuil",
+"Le score à partir duquel on décide « c'est un spam »."
+]
+],
+"pt": "Ne pas regarder seulement l'exactitude : compter séparément les oublis et les fausses alertes.",
+"think": [
+[
+"Pour une IA de test médical, qu'est-ce qui est le plus grave : un oubli ou une fausse alerte ?",
+"En général l'oubli. Manquer une maladie retarde le traitement. Une fausse alerte peut être corrigée par un examen plus précis."
+],
+[
+"Si on baisse le seuil (spam dès que c'est un peu suspect), comment changent les oublis et les fausses alertes ?",
+"Les oublis diminuent et les fausses alertes augmentent. Vérifie-le dans l'outil."
+]
+],
 "tool": [
 "cm"
 ],
 "wide": true
 },
 {
+"h": "Précision et rappel",
+"p": [
+"Avec la matrice de confusion, on peut calculer deux autres nombres importants en plus de l'exactitude : la « précision » et le « rappel ».",
+"Le rappel, c'est « quel % des vrais spams a été trouvé ». Moins il y a d'oublis, plus il est élevé. La précision, c'est « parmi les mails que l'IA a appelés spam, quel % en étaient vraiment ». Moins il y a de fausses alertes, plus elle est élevée.",
+"Quand on déplace le seuil, souvent l'un monte pendant que l'autre baisse. On choisit le bon équilibre selon la situation."
+],
+"ex": [
+"Pensez à un filet pour pêcher dans un étang. S'il y a 10 poissons et que vous en attrapez 8, le rappel est 8 ÷ 10 = 80 %. Si le filet contient 8 poissons et 2 canettes vides, la précision est 8 ÷ 10 = 80 %. Un plus grand filet attrape plus de poissons (rappel ↑) mais aussi plus de déchets (précision ↓)."
+],
+"terms": [
+[
+"Rappel (Recall)",
+"Parmi les vrais « oui », la part trouvée. Trouvés ÷ (trouvés + oublis)."
+],
+[
+"Précision (Precision)",
+"Parmi les « oui » de l'IA, la part vraiment « oui ». Trouvés ÷ (trouvés + fausses alertes)."
+]
+],
+"pt": "Rappel = peu d'oublis, précision = peu de fausses alertes. Regarder les deux.",
+"think": [
+[
+"Il y a 20 spams. L'IA a jugé 25 mails comme spam, dont 15 l'étaient vraiment. Quels sont le rappel et la précision ?",
+"Rappel = 15 ÷ 20 = 75 %. Précision = 15 ÷ 25 = 60 %. Oublis : 20 − 15 = 5 mails ; fausses alertes : 25 − 15 = 10 mails."
+]
+]
+},
+{
 "h": "Le surapprentissage : le piège du par cœur",
 "p": [
-"Si l'IA colle trop aux données d'entraînement, elle mémorise aussi les variations dues au hasard et se trompe plus sur de nouvelles données. C'est le « surapprentissage ». À l'inverse, être trop simple pour saisir le motif, c'est le « sous-apprentissage ».",
-"C'est facile à repérer : si l'erreur d'exercice est petite mais l'erreur de test grande, c'est du surapprentissage."
+"Quelqu'un qui a seulement appris par cœur les réponses des anciens sujets a tout juste aux mêmes questions, mais ne sait pas résoudre une question un peu différente. La même chose arrive à l'IA.",
+"Si une IA colle trop aux données d'entraînement, elle mémorise aussi les variations dues au hasard (le bruit). Elle a alors presque tout juste à l'entraînement, mais fait plus d'erreurs sur de nouvelles données. C'est le « surapprentissage ».",
+"À l'inverse, quand le modèle est trop simple pour saisir le motif, c'est le « sous-apprentissage ». Dans les deux cas, la note de test est mauvaise. Le bon point est celui où l'erreur de test est la plus petite."
 ],
-"pt": "Avoir tout juste à l'exercice ne sert à rien si le test est raté. Plus de données réduit le surapprentissage.",
+"ex": [
+"C'est facile à distinguer. Bonne note à l'exercice mais mauvaise au test → surapprentissage. Mauvaises notes aux deux → sous-apprentissage. Bonnes notes aux deux → juste bien."
+],
+"terms": [
+[
+"Surapprentissage",
+"Coller trop aux données d'entraînement, si bien que les erreurs augmentent sur de nouvelles données."
+],
+[
+"Sous-apprentissage",
+"Le modèle est trop simple pour saisir même le motif des données d'entraînement."
+],
+[
+"Bruit",
+"Variations dues au hasard contenues dans les données."
+]
+],
+"pt": "Petite erreur d'exercice mais grande erreur de test = surapprentissage.",
+"think": [
+[
+"Une IA a 99 % d'exactitude à l'entraînement et 60 % au test. Que se passe-t-il ?",
+"Du surapprentissage. Elle a appris l'entraînement par cœur et ne sait pas traiter de nouvelles données."
+]
+],
 "tool": [
 "over"
 ]
 },
 {
+"h": "Comment éviter le surapprentissage",
+"p": [
+"Il existe plusieurs façons d'éviter le surapprentissage. La première : avoir plus de données. Avec beaucoup d'exemples, l'IA se laisse moins entraîner par le hasard.",
+"La deuxième : ne pas rendre le modèle plus complexe que nécessaire. Dans l'outil ci-dessous aussi, la courbe surapprenait quand elle se pliait trop facilement. La troisième : vérifier la note pendant l'apprentissage et arrêter quand la note de test commence à baisser.",
+"Dans le vrai développement, on sépare souvent les données en trois : « entraînement », « validation » et « test ». On ajuste le modèle plusieurs fois avec la validation, et on n'utilise le test qu'une seule fois à la fin. Cela évite aussi d'adapter le modèle au test."
+],
+"ex": [
+"C'est pareil pour étudier : faire plusieurs cahiers d'exercices (plus de données), retenir la façon de raisonner plutôt que les réponses (une règle simple), vérifier son niveau avec des examens blancs (validation), passer le vrai examen une seule fois (test)."
+],
+"terms": [
+[
+"Données de validation",
+"Données séparées de l'entraînement, utilisées pour ajuster le modèle. Comme un examen blanc."
+]
+],
+"pt": "Plus de données, un modèle simple, vérifier avec des données de validation.",
+"think": [
+[
+"Dans l'outil de surapprentissage ci-dessous, que devient la courbe de l'IA « Par cœur » quand on passe de 10 à 30 points d'exercice ?",
+"La courbe se calme et l'erreur de test baisse, car plus de données réduit le surapprentissage."
+]
+]
+},
+{
 "h": "Les données biaisées",
 "p": [
-"Une IA n'apprend que ce qui est dans ses données d'entraînement. Si un groupe y est presque absent, elle se trompe plus pour ce groupe. On parle de « données biaisées (biais) ».",
-"Le piège : l'exactitude globale le montre à peine. Vérifie l'exactitude de chaque groupe séparément."
+"Une IA n'apprend que ce qui est dans ses données d'entraînement. Si un groupe y est presque absent, l'IA ne connaît pas ce groupe et se trompe facilement. On parle de « données biaisées (biais) ».",
+"Le piège, c'est que l'exactitude globale le montre à peine. Même si toutes les réponses pour un petit groupe sont fausses, l'exactitude globale baisse très peu quand le groupe est petit.",
+"Il faut donc vérifier l'exactitude de chaque groupe séparément. Crée tes propres données d'entraînement dans l'outil ci-dessous et essaie."
+],
+"ex": [
+"Une IA d'écriture manuscrite entraînée seulement sur l'écriture japonaise risque de mal lire les habitudes d'écriture de personnes d'autres pays. Une IA vocale entraînée seulement sur des voix d'adultes risque de mal comprendre les voix d'enfants."
+],
+"terms": [
+[
+"Données biaisées (biais)",
+"Les proportions des groupes dans les données d'entraînement sont déséquilibrées. Cela cause plus d'erreurs pour les petits groupes."
+]
 ],
 "pt": "Un groupe manque-t-il ? Quelle est l'exactitude de chaque groupe ? Vérifie les deux.",
+"think": [
+[
+"Quand une IA avec 95 % d'exactitude globale n'est-elle quand même pas fiable ?",
+"Quand un petit groupe a une exactitude très faible. C'est caché dans le chiffre global."
+]
+],
 "tool": [
 "bias"
 ]
@@ -52,17 +231,31 @@
 {
 "h": "Le biais peut devenir un problème de société",
 "p": [
-"Une étude de 2018 a montré que des IA commerciales qui devinent le genre à partir d'un visage se trompaient dans plus de 30 % des cas pour les femmes à la peau foncée. La même année, on a appris qu'une IA de recrutement, entraînée sur d'anciens candidats surtout masculins, notait les femmes injustement et avait été arrêtée.",
-"L'IA apprend aussi les biais humains présents dans ses données. Votre regard, venu de nombreux pays et langues, est une grande force pour repérer ces biais."
+"Les données biaisées ne concernent pas que les fruits. Une étude de 2018 a montré que des IA commerciales qui devinent le genre à partir d'un visage ne se trompaient presque jamais pour les hommes à la peau claire, mais se trompaient dans plus de 30 % des cas pour les femmes à la peau foncée.",
+"La même année, on a appris qu'une grande entreprise avait arrêté une IA qui évaluait les candidatures. Elle avait appris à partir d'anciens candidats surtout masculins, et notait donc les femmes de façon injuste. L'IA apprend aussi les biais humains présents dans les données du passé.",
+"Pour réduire les biais : collecter des données de personnes très variées, vérifier la note de chaque groupe, faire vérifier les décisions de l'IA par des humains. Votre regard, venu de nombreux pays et langues, est une grande force pour repérer ces biais."
 ],
-"pt": "Quand on crée ou utilise une IA, se demander : « Manque-t-il quelqu'un dans ces données ? »"
+"terms": [
+[
+"Équité",
+"Le fait qu'une IA ne traite pas les gens injustement selon le genre, la couleur de peau, le pays, etc."
+]
+],
+"pt": "Quand on crée ou utilise une IA, se demander : « Manque-t-il quelqu'un dans ces données ? »",
+"think": [
+[
+"Pensez-vous que les visages, les voix et la langue des gens de votre pays sont bien présents dans les données d'entraînement des IA du monde ? Réfléchissez aussi aux raisons.",
+"Il n'y a pas une seule bonne réponse. Les données des langues parlées par moins de personnes, ou des pays qui ont moins d'informations sur Internet, sont souvent peu nombreuses. L'IA peut alors se tromper davantage pour ces langues et ces personnes."
+]
+]
 }
 ],
 "summary": [
 "La capacité d'une IA s'évalue avec des données de test non utilisées pour apprendre",
-"L'exactitude ne suffit pas : séparer oublis et fausses alertes",
-"Petite erreur d'exercice mais grande erreur de test = surapprentissage",
-"Les données biaisées restent cachées si on n'évalue pas chaque groupe"
+"Exactitude = bonnes réponses ÷ total. Mais elle n'est pas fiable quand un groupe est petit",
+"Séparer les erreurs en oublis et fausses alertes. Rappel = peu d'oublis, précision = peu de fausses alertes",
+"Petite erreur d'exercice mais grande erreur de test = surapprentissage. Plus de données, un modèle simple et la validation aident",
+"Les données biaisées restent cachées si on n'évalue pas chaque groupe. Elles peuvent créer des problèmes de société"
 ],
 "quiz": [
 {
@@ -74,83 +267,105 @@
 "Des données créées par l'IA elle-même"
 ],
 "a": 2,
-"e": "Pour connaître le score sur de nouvelles données, on évalue avec des données de test non utilisées pour apprendre."
+"e": "Pour connaître la note sur de nouvelles données, on évalue avec des données de test non utilisées pour apprendre."
+},
+{
+"q": "Sur 50 données de test, l'IA en a 40 justes. Quelle est l'exactitude ?",
+"o": [
+"40 %",
+"80 %",
+"50 %",
+"90 %"
+],
+"a": 1,
+"e": "40 ÷ 50 = 0,8, donc 80 %."
 },
 {
 "q": "Si 98 % des mails sont normaux, quelle est l'exactitude d'une IA qui répond « tout est normal » ?",
 "o": [
-"Environ 2 %",
 "Environ 98 %",
+"Environ 2 %",
 "50 %",
 "0 %"
 ],
-"a": 1,
-"e": "Elle a juste pour 98 % des mails, donc 98 % d'exactitude. Mais elle ne trouve aucun spam."
+"a": 0,
+"e": "Elle a juste pour 98 % des mails, donc 98 %. Mais elle ne trouve aucun spam."
 },
 {
-"q": "Comment s'appelle l'erreur qui consiste à juger un spam « normal » ?",
+"q": "Comment s'appelle l'erreur de juger un spam « normal » ?",
 "o": [
-"Un oubli",
+"Une bonne réponse",
 "Une fausse alerte",
 "Le surapprentissage",
-"Une bonne réponse"
+"Un oubli"
 ],
-"a": 0,
-"e": "Manquer un vrai spam est un « oubli ». Classer un mail normal comme spam est une « fausse alerte »."
+"a": 3,
+"e": "Manquer un vrai spam est un « oubli »."
+},
+{
+"q": "Sur 10 vrais spams, l'IA en a trouvé 6. Quel est le rappel ?",
+"o": [
+"40 %",
+"60 %",
+"10 %",
+"100 %"
+],
+"a": 1,
+"e": "Rappel = trouvés ÷ vrais spams = 6 ÷ 10 = 60 %."
 },
 {
 "q": "Pour une IA de test médical, quelle erreur faut-il surtout éviter ?",
 "o": [
-"Les erreurs n'ont pas d'importance",
-"La fausse alerte : demander un examen à une personne en bonne santé",
 "Les deux sont pareilles",
-"L'oubli : dire « pas malade » à une personne malade"
+"La fausse alerte : demander un examen à une personne en bonne santé",
+"L'oubli : dire « pas malade » à une personne malade",
+"Les erreurs n'ont pas d'importance"
 ],
-"a": 3,
-"e": "Un oubli retarde le traitement : on cherche donc moins d'oublis."
+"a": 2,
+"e": "Un oubli retarde le traitement : on cherche donc moins d'oublis (un meilleur rappel)."
 },
 {
-"q": "Qu'est-ce que le surapprentissage ?",
+"q": "Exactitude d'entraînement 99 %, de test 60 %. Que se passe-t-il ?",
 "o": [
-"Grande erreur à l'exercice et au test",
-"Petite erreur d'exercice mais grande erreur de test",
-"L'apprentissage prend trop de temps",
-"Il y a trop de données"
+"Aucun problème",
+"Sous-apprentissage",
+"Données biaisées",
+"Surapprentissage"
 ],
-"a": 1,
-"e": "L'IA a appris l'entraînement par cœur et ne convient plus aux nouvelles données. La 2e réponse est le sous-apprentissage."
+"a": 3,
+"e": "Bonne à l'exercice mais mauvaise au test : l'IA a appris par cœur, c'est du surapprentissage."
 },
 {
 "q": "Quelle méthode N'EST PAS bonne pour éviter le surapprentissage ?",
 "o": [
-"Ne pas rendre le modèle plus complexe que nécessaire",
-"Avoir plus de données",
 "Apprendre en regardant les réponses du test",
-"Vérifier avec des données de test"
+"Avoir plus de données",
+"Ne pas rendre le modèle plus complexe que nécessaire",
+"Vérifier avec des données de validation"
 ],
-"a": 2,
+"a": 0,
 "e": "Si on utilise les réponses du test pour apprendre, on ne connaît plus la vraie capacité."
 },
 {
 "q": "S'il n'y a presque pas de pommes vertes dans l'entraînement, que risque-t-il de se passer ?",
 "o": [
-"On ne reconnaît plus les oranges",
 "Les pommes rouges sont souvent mal classées",
+"Les pommes vertes sont souvent mal classées",
 "Tous les fruits sont bien classés",
-"Les pommes vertes sont souvent mal classées"
+"On ne reconnaît plus les oranges"
 ],
-"a": 3,
+"a": 1,
 "e": "Une IA n'apprend que ce qui est dans ses données : les erreurs augmentent pour les petits groupes."
 },
 {
 "q": "Qu'est-ce qui est important pour repérer des données biaisées ?",
 "o": [
-"Vérifier l'exactitude de chaque groupe séparément",
-"Regarder seulement l'exactitude globale",
 "Utiliser moins de données",
+"Regarder seulement l'exactitude globale",
+"Vérifier l'exactitude de chaque groupe séparément",
 "Toujours croire l'IA"
 ],
-"a": 0,
+"a": 2,
 "e": "Même avec une exactitude globale élevée, un petit groupe peut avoir un mauvais score."
 }
 ],
