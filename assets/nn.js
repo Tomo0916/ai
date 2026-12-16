@@ -10,6 +10,7 @@ window.NN = (function () {
   const pct = (a, b) => (b ? Math.round(a / b * 100) + "%" : "—");
   const num = n => n.toLocaleString("en-US");
   const C_A = "#2a7de1", C_B = "#f08a00";
+  const pr = (v, d = 2) => (v < 0 ? `(${fmt(v, d)})` : fmt(v, d));   // a negative number inside a product gets brackets
 
   /* ---------- 1. one neuron: multiply, add, decide ---------- */
   function neuron(el, u) {
@@ -140,8 +141,8 @@ window.NN = (function () {
       out.innerHTML = `<span>${rb(u.ntEp)} <b>${ep}</b></span><span>${rb(u.neLoss)} <b>${fmt(la.L, 3)}</b></span><span>${rb(u.ntAcc)} <b>${pct(la.ok, data.length)}</b></span><span>${rb(u.ntParams)} <b>${nP}</b></span>`;
       const d = data[pick], f = fwd(d[0], d[1]), mono = s => `<p class="mono">${s}</p>`;
       const steps = [`<p class="cs-h">${rb(u.ntStep1)}</p>` + mono(`x₁ = ${fmt(d[0], 2)}　x₂ = ${fmt(d[1], 2)}　${esc(plain(u.neAns))} = ${d[2] ? "🔵" : "🟠"}`)];
-      if (H) steps.push(`<p class="cs-h">${rb(u.ntStep2)}</p>` + W.a.map((w, j) => mono(`h${j + 1} = tanh(${fmt(w[0], 2)}×${fmt(d[0], 2)} + ${fmt(w[1], 2)}×${fmt(d[1], 2)} + (${fmt(W.ab[j], 2)})) = tanh(${fmt(f.hz[j], 2)}) = <b>${fmt(f.h[j], 3)}</b>`)).join(""));
-      steps.push(`<p class="cs-h">${rb(u.ntStep3)}</p>` + mono(H ? `z = ${W.v.map((v, j) => `${fmt(v, 2)}×${fmt(f.h[j], 3)}`).join(" + ")} + (${fmt(W.c, 2)}) = <b>${fmt(f.z, 3)}</b>` : `z = ${fmt(W.v[0], 2)}×${fmt(d[0], 2)} + ${fmt(W.v[1], 2)}×${fmt(d[1], 2)} + (${fmt(W.c, 2)}) = <b>${fmt(f.z, 3)}</b>`) + mono(`y = 1 ÷ (1 + e<sup>−z</sup>) = <b>${fmt(f.o, 3)}</b> → ${f.o >= 0.5 ? "🔵" : "🟠"} ${(f.o >= 0.5) === !!d[2] ? "✓" : "✗"}`));
+      if (H) steps.push(`<p class="cs-h">${rb(u.ntStep2)}</p>` + W.a.map((w, j) => mono(`h${j + 1} = tanh(${fmt(w[0], 2)}×${pr(d[0])} + ${fmt(w[1], 2)}×${pr(d[1])} + (${fmt(W.ab[j], 2)})) = tanh(${fmt(f.hz[j], 2)}) = <b>${fmt(f.h[j], 3)}</b>`)).join(""));
+      steps.push(`<p class="cs-h">${rb(u.ntStep3)}</p>` + mono(H ? `z = ${W.v.map((v, j) => `${fmt(v, 2)}×${pr(f.h[j], 3)}`).join(" + ")} + (${fmt(W.c, 2)}) = <b>${fmt(f.z, 3)}</b>` : `z = ${fmt(W.v[0], 2)}×${pr(d[0])} + ${fmt(W.v[1], 2)}×${pr(d[1])} + (${fmt(W.c, 2)}) = <b>${fmt(f.z, 3)}</b>`) + mono(`y = 1 ÷ (1 + e<sup>−z</sup>) = <b>${fmt(f.o, 3)}</b> → ${f.o >= 0.5 ? "🔵" : "🟠"} ${(f.o >= 0.5) === !!d[2] ? "✓" : "✗"}`));
       steps.push(`<p class="cs-h">${rb(u.ntStep4)}</p><p>${rb(u.ntBack)}</p>`);
       box.set(steps);
     }

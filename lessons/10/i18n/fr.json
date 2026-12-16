@@ -1,0 +1,175 @@
+{
+"title": "Le fonctionnement des réseaux de neurones",
+"sub": "Relier beaucoup de petits calculs",
+"goal": [
+"Expliquer qu'un neurone est un calcul : multiplier, additionner, décider",
+"Expliquer qu'empiler des couches permet des séparations complexes",
+"Expliquer qu'apprendre, c'est corriger les poids petit à petit pour réduire l'erreur"
+],
+"sec": [
+{
+"h": "Un calcul inspiré du cerveau",
+"p": [
+"Le cerveau compte environ 86 milliards de cellules nerveuses (neurones) qui reçoivent des signaux et les transmettent. Un réseau de neurones est une façon de calculer inspirée de ce fonctionnement.",
+"Mais ce n'est pas la même chose que le cerveau. À l'intérieur, il n'y a qu'un calcul très simple, « multiplier beaucoup de nombres et les additionner », répété de nombreuses fois."
+],
+"pt": "Réseau de neurones = beaucoup de calculs simples (neurones) reliés entre eux."
+},
+{
+"h": "Un neurone : multiplier, additionner, décider",
+"p": [
+"Un neurone ne fait que trois choses : ① multiplier chaque entrée par un « poids », ② tout additionner et ajouter un « biais », ③ transformer ce nombre en une réponse entre 0 et 1.",
+"Un poids indique « l'importance de cette entrée ». Un poids positif pousse vers oui, un poids négatif vers non. Apprendre, c'est ajuster ces poids et ce biais jusqu'à la bonne valeur."
+],
+"pt": "Un neurone = additionner entrée × poids, puis décider. L'apprentissage corrige les poids et le biais.",
+"tool": [
+"neuron"
+]
+},
+{
+"h": "Empiler des couches",
+"p": [
+"Un seul neurone ne peut séparer qu'avec une ligne droite. On place donc des neurones côte à côte en « couche » et on empile les couches : couche d'entrée → couche cachée → couche de sortie.",
+"Chaque neurone caché trace une ligne différente et la couche de sortie les combine : on peut alors séparer même des cercles et des formes courbes. Un réseau avec beaucoup de couches cachées, c'est « l'apprentissage profond » (deep learning)."
+],
+"pt": "Empiler des couches combine des lignes droites en formes complexes.",
+"tool": [
+"net"
+],
+"wide": true
+},
+{
+"h": "Apprendre = renvoyer l'erreur en arrière pour corriger",
+"p": [
+"L'apprentissage fonctionne comme au cours 8. On calcule l'écart entre la prédiction et la réponse (l'erreur), puis on bouge un peu les poids dans le sens qui réduit l'erreur. On répète cela des centaines ou des milliers de fois.",
+"Avec beaucoup de couches, l'erreur de sortie est renvoyée « en arrière », de la couche de sortie vers les couches cachées, et tous les poids sont corrigés. C'est la « rétropropagation »."
+],
+"pt": "Apprendre = renvoyer l'erreur en arrière et corriger tous les poids petit à petit."
+},
+{
+"h": "Nombre de paramètres = taille de l'IA",
+"p": [
+"Les poids et les biais forment ensemble les « paramètres ». Ajouter des neurones et des couches fait vite grandir leur nombre.",
+"Plus il y a de paramètres, plus l'IA peut apprendre des choses complexes, mais il faut beaucoup de données et de calculs, et le surapprentissage (cours 9) arrive plus facilement. Une IA entraînée sur des visages et des voix peut aussi créer de fausses vidéos très réalistes (deepfakes), ce qui pose problème."
+],
+"pt": "Beaucoup de paramètres = apprendre des choses complexes, mais plus de données, de calculs et de prudence.",
+"tool": [
+"params"
+]
+}
+],
+"summary": [
+"Un neurone calcule « additionner entrée × poids, puis transformer en 0–1 »",
+"Empiler des couches combine des lignes droites pour séparer de façon complexe",
+"Apprendre, c'est corriger les poids petit à petit pour réduire l'erreur (rétropropagation)",
+"Le nombre de paramètres est la taille d'une IA. Plus il est grand, plus il faut de données et de calculs"
+],
+"quiz": [
+{
+"q": "Quel calcul fait un neurone ?",
+"o": [
+"Chercher la réponse sur Internet",
+"Multiplier les entrées par des poids, additionner, transformer en 0–1",
+"Renvoyer l'entrée telle quelle",
+"Demander la réponse à un humain"
+],
+"a": 1,
+"e": "Un neurone fait seulement un calcul simple : multiplier, additionner, décider."
+},
+{
+"q": "Quand un poids est négatif, comment agit cette entrée ?",
+"o": [
+"Elle provoque une erreur",
+"Elle pousse la réponse vers « oui »",
+"Elle n'a aucun effet",
+"Elle pousse la réponse vers « non »"
+],
+"a": 3,
+"e": "Un poids positif pousse vers oui, un poids négatif vers non."
+},
+{
+"q": "Que corrige l'ordinateur pendant l'apprentissage ?",
+"o": [
+"Les poids et les biais",
+"Les données d'entrée",
+"Les étiquettes correctes",
+"Le nombre de neurones"
+],
+"a": 0,
+"e": "L'apprentissage corrige les poids et les biais petit à petit pour réduire l'erreur."
+},
+{
+"q": "Avec un seul neurone sans couche cachée, quelle séparation est possible ?",
+"o": [
+"Toutes les formes",
+"Avec un cercle",
+"Seulement avec une ligne droite",
+"Aucune séparation"
+],
+"a": 2,
+"e": "La frontière d'un neurone est une droite. Les formes courbes demandent d'empiler des couches."
+},
+{
+"q": "Comment appelle-t-on l'apprentissage avec beaucoup de couches cachées ?",
+"o": [
+"L'apprentissage profond",
+"Les k plus proches voisins",
+"Les moindres carrés",
+"La recherche dichotomique"
+],
+"a": 0,
+"e": "Comme les couches sont empilées en profondeur, on parle d'apprentissage profond (deep learning)."
+},
+{
+"q": "Qu'est-ce que la rétropropagation ?",
+"o": [
+"Supprimer des neurones",
+"Trier les données à l'envers",
+"Lire la réponse depuis la fin",
+"Renvoyer l'erreur de sortie vers les couches précédentes pour corriger tous les poids"
+],
+"a": 3,
+"e": "L'erreur passe de la couche de sortie aux couches cachées pour corriger tous les poids."
+},
+{
+"q": "Combien de paramètres a un neurone à 2 entrées, 1 sortie et sans couche cachée ?",
+"o": [
+"2",
+"3 (2 poids + 1 biais)",
+"1",
+"4"
+],
+"a": 1,
+"e": "Un poids par entrée (2) plus un biais : 3 au total."
+},
+{
+"q": "Qu'est-ce qui est vrai pour une IA avec énormément de paramètres ?",
+"o": [
+"Le surapprentissage n'arrive jamais",
+"Elle apprend sans données",
+"Elle peut apprendre des choses complexes mais demande beaucoup de données et de calculs",
+"Elle est très rapide et n'a pas besoin d'électricité"
+],
+"a": 2,
+"e": "Plus l'IA est grande, plus il faut de données, de calculs et de prudence face au surapprentissage."
+}
+],
+"next": "Le cours 11 porte sur « la reconnaissance d'images, et représenter les mots par des nombres (vecteurs) ». Nous verrons comment un réseau de neurones trouve des lignes et des formes dans une image, et comment on transforme des mots en nombres.",
+"more": [
+[
+"https://playground.tensorflow.org/",
+"TensorFlow Playground",
+"TensorFlow Playground : faire fonctionner un réseau de neurones dans le navigateur (en anglais)"
+],
+[
+"https://www.youtube.com/playlist?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi",
+"3Blue1Brown: Neural networks",
+"Des vidéos qui expliquent les réseaux de neurones avec de belles animations (en anglais, sous-titres)"
+],
+[
+"https://developers.google.com/machine-learning/crash-course/neural-networks",
+"Google Machine Learning Crash Course",
+"Le chapitre sur les réseaux de neurones du cours d'apprentissage automatique de Google (en anglais)"
+]
+]
+}

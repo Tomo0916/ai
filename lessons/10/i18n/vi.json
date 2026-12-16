@@ -1,0 +1,175 @@
+{
+"title": "Cách mạng nơ-ron hoạt động",
+"sub": "Nối rất nhiều phép tính nhỏ lại với nhau",
+"goal": [
+"Giải thích được một nơ-ron là phép tính: nhân, cộng, quyết định",
+"Giải thích được chồng các lớp cho phép phân chia phức tạp",
+"Giải thích được học là sửa trọng số từng chút một để sai số nhỏ đi"
+],
+"sec": [
+{
+"h": "Phép tính lấy cảm hứng từ não",
+"p": [
+"Não có khoảng 86 tỷ tế bào thần kinh (nơ-ron) nhận tín hiệu rồi truyền tiếp. Mạng nơ-ron là cách tính toán lấy cảm hứng từ cơ chế này.",
+"Nhưng nó không giống hệt não. Bên trong chỉ là một phép tính rất đơn giản, \"nhân nhiều con số rồi cộng lại\", được lặp đi lặp lại."
+],
+"pt": "Mạng nơ-ron = nhiều phép tính đơn giản (nơ-ron) nối với nhau."
+},
+{
+"h": "Nơ-ron: nhân, cộng, quyết định",
+"p": [
+"Một nơ-ron chỉ làm 3 việc: ① nhân mỗi đầu vào với \"trọng số\", ② cộng tất cả rồi cộng thêm \"độ lệch\" (bias), ③ biến số đó thành câu trả lời từ 0 đến 1.",
+"Trọng số nghĩa là \"đầu vào này quan trọng đến mức nào\". Trọng số dương đẩy về phía có, âm đẩy về phía không. Học là sửa trọng số và độ lệch này cho đến khi vừa đúng."
+],
+"pt": "Một nơ-ron = cộng đầu vào × trọng số rồi quyết định. Học là sửa trọng số và độ lệch.",
+"tool": [
+"neuron"
+]
+},
+{
+"h": "Chồng các lớp",
+"p": [
+"Một nơ-ron chỉ chia được bằng đường thẳng. Vì vậy ta xếp các nơ-ron cạnh nhau thành \"lớp\" rồi chồng các lớp lên: lớp đầu vào → lớp ẩn → lớp đầu ra.",
+"Mỗi nơ-ron ẩn vẽ một đường khác nhau, lớp đầu ra kết hợp chúng lại, nên ngay cả hình tròn hay hình cong cũng chia được. Mạng có nhiều lớp ẩn chồng lên nhau gọi là \"học sâu\" (deep learning)."
+],
+"pt": "Chồng các lớp sẽ kết hợp các đường thẳng thành hình phức tạp.",
+"tool": [
+"net"
+],
+"wide": true
+},
+{
+"h": "Học = truyền sai số ngược lại để sửa",
+"p": [
+"Cách học giống buổi 8. Tính độ lệch giữa dự đoán và đáp án (sai số), rồi dịch trọng số một chút theo hướng làm sai số nhỏ đi. Lặp lại hàng trăm, hàng nghìn lần.",
+"Khi có nhiều lớp, sai số đầu ra được truyền \"ngược lại\" từ lớp đầu ra về lớp ẩn để sửa mọi trọng số. Đây gọi là \"lan truyền ngược\" (backpropagation)."
+],
+"pt": "Học = truyền sai số ngược lại và sửa mọi trọng số từng chút một."
+},
+{
+"h": "Số tham số = kích thước của AI",
+"p": [
+"Trọng số và độ lệch gộp lại gọi là \"tham số\". Thêm nơ-ron và lớp thì số tham số tăng rất nhanh.",
+"Càng nhiều tham số càng học được điều phức tạp, nhưng cần nhiều dữ liệu và tính toán, và quá khớp (buổi 9) cũng dễ xảy ra hơn. AI học từ khuôn mặt và giọng nói còn có thể tạo video giả rất giống thật (deepfake), đây cũng là một vấn đề."
+],
+"pt": "Nhiều tham số = học được điều phức tạp, nhưng cần nhiều dữ liệu, tính toán và cẩn trọng hơn.",
+"tool": [
+"params"
+]
+}
+],
+"summary": [
+"Một nơ-ron tính \"cộng đầu vào × trọng số rồi biến thành 0–1\"",
+"Chồng các lớp kết hợp đường thẳng để phân chia phức tạp",
+"Học là sửa trọng số từng chút một để sai số nhỏ đi (lan truyền ngược)",
+"Số tham số là kích thước của AI. Càng nhiều càng cần dữ liệu và tính toán"
+],
+"quiz": [
+{
+"q": "Một nơ-ron làm phép tính nào?",
+"o": [
+"Tìm đáp án trên mạng",
+"Nhân đầu vào với trọng số, cộng lại, rồi biến thành 0–1",
+"Đưa đầu vào ra y nguyên",
+"Hỏi con người đáp án"
+],
+"a": 1,
+"e": "Nơ-ron chỉ làm phép tính đơn giản: nhân, cộng, quyết định."
+},
+{
+"q": "Khi trọng số âm, đầu vào đó tác động thế nào?",
+"o": [
+"Gây lỗi",
+"Đẩy câu trả lời về phía \"có\"",
+"Không ảnh hưởng gì",
+"Đẩy câu trả lời về phía \"không\""
+],
+"a": 3,
+"e": "Trọng số dương đẩy về phía có, âm đẩy về phía không."
+},
+{
+"q": "Khi học, máy tính sửa cái gì?",
+"o": [
+"Trọng số và độ lệch",
+"Dữ liệu đầu vào",
+"Nhãn đáp án đúng",
+"Số nơ-ron"
+],
+"a": 0,
+"e": "Khi học, trọng số và độ lệch được sửa từng chút để sai số nhỏ đi."
+},
+{
+"q": "Một nơ-ron không có lớp ẩn chỉ chia được kiểu nào?",
+"o": [
+"Chia được mọi hình",
+"Chia bằng hình tròn",
+"Chỉ chia bằng đường thẳng",
+"Không chia được gì"
+],
+"a": 2,
+"e": "Ranh giới của một nơ-ron là đường thẳng. Hình cong cần chồng các lớp."
+},
+{
+"q": "Việc học của mạng nơ-ron có nhiều lớp ẩn gọi là gì?",
+"o": [
+"Học sâu",
+"k láng giềng gần nhất",
+"Bình phương tối thiểu",
+"Tìm kiếm nhị phân"
+],
+"a": 0,
+"e": "Vì các lớp chồng sâu (deep) nên gọi là học sâu."
+},
+{
+"q": "Lan truyền ngược là gì?",
+"o": [
+"Giảm số nơ-ron",
+"Sắp xếp dữ liệu theo thứ tự ngược",
+"Đọc đáp án từ cuối",
+"Truyền sai số đầu ra về các lớp trước để sửa mọi trọng số"
+],
+"a": 3,
+"e": "Sai số được truyền từ lớp đầu ra về lớp ẩn để sửa mọi trọng số."
+},
+{
+"q": "Nơ-ron có 2 đầu vào, 1 đầu ra, không có lớp ẩn có bao nhiêu tham số?",
+"o": [
+"2",
+"3 (2 trọng số + 1 độ lệch)",
+"1",
+"4"
+],
+"a": 1,
+"e": "Mỗi đầu vào một trọng số (2) cộng một độ lệch, tổng là 3."
+},
+{
+"q": "Điều nào đúng về AI có rất nhiều tham số?",
+"o": [
+"Không bao giờ quá khớp",
+"Học được mà không cần dữ liệu",
+"Học được điều phức tạp nhưng cần nhiều dữ liệu và tính toán",
+"Rất nhanh và không cần điện"
+],
+"a": 2,
+"e": "AI càng lớn càng cần nhiều dữ liệu, tính toán và cẩn trọng với quá khớp."
+}
+],
+"next": "Buổi 11 là \"Nhận diện hình ảnh, và biểu diễn từ ngữ bằng con số (vectơ)\". Chúng ta sẽ xem mạng nơ-ron tìm đường nét và hình dạng trong ảnh thế nào, và biến từ ngữ thành con số ra sao.",
+"more": [
+[
+"https://playground.tensorflow.org/",
+"TensorFlow Playground",
+"TensorFlow Playground: chạy mạng nơ-ron ngay trên trình duyệt (tiếng Anh)"
+],
+[
+"https://www.youtube.com/playlist?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi",
+"3Blue1Brown: Neural networks",
+"Video giải thích mạng nơ-ron bằng hoạt hình đẹp (tiếng Anh, có phụ đề)"
+],
+[
+"https://developers.google.com/machine-learning/crash-course/neural-networks",
+"Google Machine Learning Crash Course",
+"Chương mạng nơ-ron trong khóa học máy của Google (tiếng Anh)"
+]
+]
+}

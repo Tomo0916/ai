@@ -1,0 +1,175 @@
+{
+"title": "Cara kerja jaringan saraf",
+"sub": "Menghubungkan banyak perhitungan kecil",
+"goal": [
+"Menjelaskan bahwa satu neuron adalah perhitungan: kalikan, jumlahkan, putuskan",
+"Menjelaskan bahwa menumpuk lapisan memungkinkan pemisahan yang rumit",
+"Menjelaskan bahwa belajar berarti memperbaiki bobot sedikit demi sedikit agar kesalahan mengecil"
+],
+"sec": [
+{
+"h": "Perhitungan yang terinspirasi dari otak",
+"p": [
+"Otak memiliki sekitar 86 miliar sel saraf (neuron) yang menerima sinyal dan meneruskannya. Jaringan saraf adalah cara menghitung yang terinspirasi dari cara kerja ini.",
+"Tetapi jaringan saraf tidak sama dengan otak. Isinya hanyalah perhitungan yang sangat sederhana, \"kalikan banyak angka lalu jumlahkan\", yang diulang berkali-kali."
+],
+"pt": "Jaringan saraf = banyak perhitungan sederhana (neuron) yang saling terhubung."
+},
+{
+"h": "Neuron: kalikan, jumlahkan, putuskan",
+"p": [
+"Satu neuron hanya melakukan tiga hal: ① mengalikan setiap input dengan \"bobot\", ② menjumlahkan semuanya lalu menambah \"bias\", ③ mengubah angka itu menjadi jawaban antara 0 dan 1.",
+"Bobot berarti \"seberapa penting input itu\". Bobot plus mendorong ke arah ya, bobot minus ke arah tidak. Belajar berarti memperbaiki bobot dan bias ini sampai nilainya pas."
+],
+"pt": "Satu neuron = jumlahkan input × bobot, lalu putuskan. Yang diperbaiki saat belajar adalah bobot dan bias.",
+"tool": [
+"neuron"
+]
+},
+{
+"h": "Menumpuk lapisan",
+"p": [
+"Satu neuron hanya bisa memisahkan dengan garis lurus. Karena itu, neuron disusun berjajar menjadi \"lapisan\", lalu lapisan ditumpuk: lapisan input → lapisan tersembunyi → lapisan output.",
+"Tiap neuron tersembunyi menarik garis yang berbeda, dan lapisan output menggabungkannya, sehingga lingkaran dan bentuk melengkung pun bisa dipisahkan. Jaringan dengan banyak lapisan tersembunyi disebut \"deep learning\"."
+],
+"pt": "Menumpuk lapisan menggabungkan garis lurus menjadi bentuk yang rumit.",
+"tool": [
+"net"
+],
+"wide": true
+},
+{
+"h": "Belajar = mengirim kesalahan ke belakang untuk memperbaiki",
+"p": [
+"Cara belajarnya sama dengan pertemuan 8. Hitung selisih antara prediksi dan jawaban (kesalahan), lalu geser bobot sedikit ke arah yang memperkecil kesalahan. Ulangi ratusan sampai ribuan kali.",
+"Kalau lapisannya banyak, kesalahan output dikirim \"ke belakang\" dari lapisan output ke lapisan tersembunyi, lalu semua bobot diperbaiki. Ini disebut \"backpropagation\"."
+],
+"pt": "Belajar = mengirim kesalahan ke belakang dan memperbaiki semua bobot sedikit demi sedikit."
+},
+{
+"h": "Jumlah parameter = ukuran AI",
+"p": [
+"Bobot dan bias bersama-sama disebut \"parameter\". Menambah neuron dan lapisan membuat jumlah parameter bertambah dengan cepat.",
+"Makin banyak parameter, makin rumit hal yang bisa dipelajari, tetapi perlu banyak data dan perhitungan, dan overfitting (pertemuan 9) lebih mudah terjadi. AI yang belajar dari wajah dan suara juga bisa membuat video palsu yang sangat mirip aslinya (deepfake), dan ini menjadi masalah."
+],
+"pt": "Parameter banyak = bisa belajar hal rumit, tetapi perlu lebih banyak data, perhitungan, dan kehati-hatian.",
+"tool": [
+"params"
+]
+}
+],
+"summary": [
+"Satu neuron menghitung \"jumlahkan input × bobot, lalu ubah menjadi 0–1\"",
+"Menumpuk lapisan menggabungkan garis lurus untuk pemisahan yang rumit",
+"Belajar adalah memperbaiki bobot sedikit demi sedikit agar kesalahan mengecil (backpropagation)",
+"Jumlah parameter adalah ukuran AI. Makin banyak, makin perlu data dan perhitungan"
+],
+"quiz": [
+{
+"q": "Perhitungan apa yang dilakukan satu neuron?",
+"o": [
+"Mencari jawaban di internet",
+"Mengalikan input dengan bobot, menjumlahkan, lalu mengubah menjadi 0–1",
+"Mengeluarkan input apa adanya",
+"Bertanya jawaban kepada manusia"
+],
+"a": 1,
+"e": "Neuron hanya melakukan perhitungan sederhana: kalikan, jumlahkan, putuskan."
+},
+{
+"q": "Kalau bobotnya minus, bagaimana input itu bekerja?",
+"o": [
+"Menimbulkan error",
+"Mendorong jawaban ke arah \"ya\"",
+"Tidak berpengaruh sama sekali",
+"Mendorong jawaban ke arah \"tidak\""
+],
+"a": 3,
+"e": "Bobot plus mendorong ke arah ya, bobot minus ke arah tidak."
+},
+{
+"q": "Apa yang diperbaiki komputer saat belajar?",
+"o": [
+"Bobot dan bias",
+"Data input",
+"Label jawaban yang benar",
+"Jumlah neuron"
+],
+"a": 0,
+"e": "Saat belajar, bobot dan bias diperbaiki sedikit demi sedikit agar kesalahan mengecil."
+},
+{
+"q": "Dengan satu neuron tanpa lapisan tersembunyi, pemisahan apa yang bisa dilakukan?",
+"o": [
+"Bentuk apa pun",
+"Pemisahan dengan lingkaran",
+"Hanya pemisahan dengan garis lurus",
+"Tidak bisa memisahkan sama sekali"
+],
+"a": 2,
+"e": "Batas satu neuron adalah garis lurus. Bentuk melengkung memerlukan lapisan yang ditumpuk."
+},
+{
+"q": "Apa nama pembelajaran jaringan saraf dengan banyak lapisan tersembunyi?",
+"o": [
+"Deep learning",
+"k tetangga terdekat",
+"Kuadrat terkecil",
+"Pencarian biner"
+],
+"a": 0,
+"e": "Karena lapisannya ditumpuk dalam (deep), disebut deep learning."
+},
+{
+"q": "Apa itu backpropagation?",
+"o": [
+"Mengurangi neuron",
+"Mengurutkan data secara terbalik",
+"Membaca jawaban dari belakang",
+"Mengirim kesalahan output ke lapisan sebelumnya untuk memperbaiki semua bobot"
+],
+"a": 3,
+"e": "Kesalahan dikirim dari lapisan output ke lapisan tersembunyi untuk memperbaiki semua bobot."
+},
+{
+"q": "Berapa parameter neuron dengan 2 input, 1 output, tanpa lapisan tersembunyi?",
+"o": [
+"2",
+"3 (2 bobot + 1 bias)",
+"1",
+"4"
+],
+"a": 1,
+"e": "Satu bobot per input (2) ditambah satu bias, jadi 3."
+},
+{
+"q": "Mana yang benar tentang AI dengan parameter yang sangat banyak?",
+"o": [
+"Overfitting tidak pernah terjadi",
+"Bisa belajar tanpa data",
+"Bisa belajar hal rumit, tetapi perlu banyak data dan perhitungan",
+"Sangat cepat dan tidak perlu listrik"
+],
+"a": 2,
+"e": "Makin besar AI, makin banyak data, perhitungan, dan kehati-hatian terhadap overfitting yang diperlukan."
+}
+],
+"next": "Pertemuan 11 membahas \"Pengenalan gambar, dan menyatakan kata dengan angka (vektor)\". Kita akan melihat bagaimana jaringan saraf menemukan garis dan bentuk dalam gambar, dan bagaimana kata diubah menjadi angka.",
+"more": [
+[
+"https://playground.tensorflow.org/",
+"TensorFlow Playground",
+"TensorFlow Playground: menjalankan jaringan saraf di browser (bahasa Inggris)"
+],
+[
+"https://www.youtube.com/playlist?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi",
+"3Blue1Brown: Neural networks",
+"Video yang menjelaskan jaringan saraf dengan animasi yang indah (bahasa Inggris, ada subtitle)"
+],
+[
+"https://developers.google.com/machine-learning/crash-course/neural-networks",
+"Google Machine Learning Crash Course",
+"Bab jaringan saraf dalam kursus machine learning Google (bahasa Inggris)"
+]
+]
+}

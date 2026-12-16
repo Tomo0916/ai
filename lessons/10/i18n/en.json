@@ -1,0 +1,175 @@
+{
+"title": "How neural networks work",
+"sub": "Connecting many small calculations",
+"goal": [
+"Explain that one neuron is a calculation: multiply, add, decide",
+"Explain that stacking layers allows complex ways of splitting",
+"Explain that learning means fixing the weights little by little so the error gets smaller"
+],
+"sec": [
+{
+"h": "A calculation inspired by the brain",
+"p": [
+"The brain has about 86 billion nerve cells (neurons) that receive signals and pass them on. A neural network is a way of calculating that took a hint from this.",
+"But it is not the same as the brain. Inside, it is just a very simple calculation, \"multiply many numbers and add them\", repeated many times."
+],
+"pt": "Neural network = many simple calculations (neurons) connected together."
+},
+{
+"h": "A neuron: multiply, add, decide",
+"p": [
+"One neuron does only three things: ① multiply each input by a \"weight\", ② add everything and add a \"bias\", ③ turn that number into an answer between 0 and 1.",
+"A weight means \"how much this input matters\". A plus weight pushes towards yes, a minus weight towards no. Learning means fixing these weights and the bias until they are just right."
+],
+"pt": "One neuron = add up input × weight, then decide. Learning fixes the weights and the bias.",
+"tool": [
+"neuron"
+]
+},
+{
+"h": "Stacking layers",
+"p": [
+"One neuron can only split with a straight line. So we put neurons side by side in a \"layer\" and stack layers: input layer → hidden layer → output layer.",
+"Each hidden neuron draws a different line, and the output layer combines them, so even circles and curved shapes can be split. A network with many hidden layers stacked up is called \"deep learning\"."
+],
+"pt": "Stacking layers combines straight lines into complex shapes.",
+"tool": [
+"net"
+],
+"wide": true
+},
+{
+"h": "Learning = sending the error backwards to fix it",
+"p": [
+"Learning works the same way as in class 8. Calculate the gap between the prediction and the answer (the error), and move the weights a little in the direction that makes the error smaller. Repeat this hundreds or thousands of times.",
+"With many layers, the output error is sent \"backwards\" from the output layer to the hidden layers, and every weight is fixed. This is called \"backpropagation\"."
+],
+"pt": "Learning = sending the error backwards and fixing every weight little by little."
+},
+{
+"h": "Number of parameters = size of the AI",
+"p": [
+"Weights and biases together are called \"parameters\". Adding neurons and layers makes the number of parameters grow fast.",
+"More parameters can learn more complex things, but they need lots of data and calculation, and overfitting (class 9) happens more easily. AI trained on faces and voices can also make realistic fake videos (deepfakes), which is a problem."
+],
+"pt": "Many parameters = can learn complex things, but needs more data, more calculation and more care.",
+"tool": [
+"params"
+]
+}
+],
+"summary": [
+"One neuron calculates \"add up input × weight, then turn it into 0–1\"",
+"Stacking layers combines straight lines to split in complex ways",
+"Learning fixes the weights little by little so the error gets smaller (backpropagation)",
+"The number of parameters is the size of an AI. More needs more data and calculation"
+],
+"quiz": [
+{
+"q": "What calculation does one neuron do?",
+"o": [
+"Search the internet for the answer",
+"Multiply inputs by weights, add them, and turn the result into 0–1",
+"Output the input as it is",
+"Ask a human for the answer"
+],
+"a": 1,
+"e": "A neuron only does a simple calculation: multiply, add, decide."
+},
+{
+"q": "When a weight is minus, how does that input act?",
+"o": [
+"It causes an error",
+"It pushes the answer towards \"yes\"",
+"It has no effect at all",
+"It pushes the answer towards \"no\""
+],
+"a": 3,
+"e": "A plus weight pushes towards yes, a minus weight towards no."
+},
+{
+"q": "What does the computer fix while learning?",
+"o": [
+"The weights and biases",
+"The input data",
+"The correct labels",
+"The number of neurons"
+],
+"a": 0,
+"e": "Learning fixes the weights and biases little by little so the error gets smaller."
+},
+{
+"q": "With one neuron and no hidden layer, what kind of split is possible?",
+"o": [
+"Any shape",
+"A split with a circle",
+"Only a split with a straight line",
+"No split at all"
+],
+"a": 2,
+"e": "The border of one neuron is a straight line. Curved shapes need stacked layers."
+},
+{
+"q": "What is learning with neural networks that have many hidden layers called?",
+"o": [
+"Deep learning",
+"k nearest neighbours",
+"Least squares",
+"Binary search"
+],
+"a": 0,
+"e": "Because the layers are stacked deep, it is called deep learning."
+},
+{
+"q": "What is backpropagation?",
+"o": [
+"Removing neurons",
+"Sorting the data in reverse order",
+"Reading the answer from the end",
+"Sending the output error back to earlier layers to fix every weight"
+],
+"a": 3,
+"e": "The error is sent from the output layer to the hidden layers to fix every weight."
+},
+{
+"q": "How many parameters does a neuron with 2 inputs, 1 output and no hidden layer have?",
+"o": [
+"2",
+"3 (2 weights + 1 bias)",
+"1",
+"4"
+],
+"a": 1,
+"e": "One weight per input (2) plus one bias makes 3."
+},
+{
+"q": "Which is true about an AI with a huge number of parameters?",
+"o": [
+"Overfitting never happens",
+"It can learn without data",
+"It can learn complex things but needs lots of data and calculation",
+"It is very fast and needs no electricity"
+],
+"a": 2,
+"e": "The bigger the AI, the more data, calculation and care against overfitting it needs."
+}
+],
+"next": "Class 11 is \"Image recognition, and turning words into numbers (vectors)\". We will see how neural networks find lines and shapes in images, and how words are turned into numbers.",
+"more": [
+[
+"https://playground.tensorflow.org/",
+"TensorFlow Playground",
+"TensorFlow Playground: run a neural network in your browser"
+],
+[
+"https://www.youtube.com/playlist?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi",
+"3Blue1Brown: Neural networks",
+"Videos that explain neural networks with beautiful animations (subtitles available)"
+],
+[
+"https://developers.google.com/machine-learning/crash-course/neural-networks",
+"Google Machine Learning Crash Course",
+"The neural networks chapter of Google's machine learning course"
+]
+]
+}
